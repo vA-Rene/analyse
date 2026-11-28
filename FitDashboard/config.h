@@ -63,8 +63,8 @@
 #define PHONE_QUESTION_MAX   300                     // characters of a question
 
 // --- Firmware version and over-the-air updates (ota.h, tools/ota_release.py) ---
-#define FW_VERSION        "1.1.1"   // shown on the start screen and in the setup portal
-#define FW_BUILD          4         // +1 for every release; devices only install a higher build
+#define FW_VERSION        "1.1.2"   // shown on the start screen and in the setup portal
+#define FW_BUILD          5         // +1 for every release; devices only install a higher build
 // Checked on every data fetch (hourly and KEY1). Empty string = updates off.
 #define OTA_MANIFEST_URL  "https://github.com/vA-Rene/analyse/releases/latest/download/version.json"
 #define OTA_MIN_BATTERY   30        // % battery needed to start an update

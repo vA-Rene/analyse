@@ -277,7 +277,7 @@ inline void el_waterfall(Canvas& c, Node node, Box box) {
   for (Node s : steps.as<JsonArrayConst>()) {
     float v = num(s["value"], 0);
     // the fonts have no real minus sign, a hyphen stands in for it
-    items.push_back({str(s["name"]), sum, sum + v, v < 0 ? P_HATCHED : P_GRAY, (v > 0 ? "+" : "-") + waterfall_str(fabsf(v), whole)});
+    items.push_back({str(s["name"]), sum, sum + v, v < 0 ? P_HATCHED : P_GRAY, (v > 0 ? "+" : v < 0 ? "-" : "") + waterfall_str(fabsf(v), whole)});
     sum += v;
     top = fmaxf(top, sum);
   }

@@ -24,6 +24,9 @@ Spec structure
 - "header": {"label": short context in capitals, "title": the conclusion, max 45 characters, "right": optional small note}.
 - "content": either one element {"element": name, ...} or a layout {"columns": [...]} / {"rows": [...]}; layouts nest,
   "weight" sets relative size. A field should not be smaller than about 150x80 pixels: at most 3 columns, 2 rows.
+- A chart (line, bars, hbars, scatter, shares, timebars, table, week) needs the whole height of the content: put charts
+  beside each other in "columns", never on top of each other in "rows", and at most two of them on a screen. Rows are for
+  small elements such as "number" beside a chart.
 - "sentence": optional, at most about 110 characters.
 - Annotations in "line" and "bars" go in "annotate" and point at data indices or values, never at pixels.
 

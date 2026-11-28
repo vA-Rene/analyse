@@ -234,6 +234,7 @@ inline void el_shares(Canvas& c, Node node, Box box) {
   left += 12;
   float avail = y1 - y0 - 28;
   float rh = fminf(avail / n, 58), bh = fminf(28, rh - 26);
+  if (rh < 42) c.warning("shares: rows too tight (the field is too low: fewer rows, or no other field above or below it)");
   int i = 0;
   for (Node r : rows.as<JsonArrayConst>()) {
     float yy = y0 + rh * i++;
@@ -322,7 +323,9 @@ inline void el_week(Canvas& c, Node node, Box box) {
   Node days = node["days"];
   int n = count(days);
   if (n == 0) { c.text(x0, y0, "no data"); c.warning("week: no days"); return; }
-  float cw = (x1 - x0) / n;
+  float cw = (x1 - x0) / n, widest = 0;
+  for (Node d : days.as<JsonArrayConst>()) widest = fmaxf(widest, c.tw(str(d["day"]), 24, true));
+  if (widest + 14 > cw) c.warning("week: columns too narrow (give the week the full width)");
   int i = 0;
   for (Node d : days.as<JsonArrayConst>()) {
     float cx = x0 + cw * (i + 0.5f);

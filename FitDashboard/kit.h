@@ -17,6 +17,7 @@
  */
 #pragma once
 #include <math.h>
+#include <string.h>
 #include <functional>
 #include <string>
 #include <vector>
@@ -105,7 +106,7 @@ inline std::string fmt(float v, const std::string& f = "") {
   if (f == "h:mm") { long m = lroundf(v * 60); snprintf(b, sizeof(b), "%ld:%02ld", m / 60, m % 60); return b; }
   if (f == "clock") { long m = ((lroundf(v * 60) % 1440) + 1440) % 1440; snprintf(b, sizeof(b), "%ld:%02ld", m / 60, m % 60); return b; }
   size_t open = f.find('{'), close = f.find('}');
-  if (f.empty() || open == std::string::npos || close == std::string::npos || close < open) { snprintf(b, sizeof(b), "%.0f", (double)v); return b; }
+  if (f.empty() || open == std::string::npos || close == std::string::npos || close < open) { snprintf(b, sizeof(b), "%.0f", (double)v); return b[0] == '-' && b[1] == '0' ? b + 1 : b; }
   std::string spec = f.substr(open + 1, close - open - 1);
   bool plus = spec.find('+') != std::string::npos;
   size_t dot = spec.find('.');
@@ -117,8 +118,29 @@ inline std::string fmt(float v, const std::string& f = "") {
     int dec = dot != std::string::npos ? atoi(spec.c_str() + dot + 1) : 6;
     snprintf(b, sizeof(b), plus ? "%+.*f" : "%.*f", dec, (double)v);
   }
+  if (b[0] == '-' && !strpbrk(b, "123456789")) memmove(b, b + 1, strlen(b));   // "-0.0" is 0.0
   return f.substr(0, open) + b + f.substr(close + 1);
 }
+// Decimals a format prints: "{:.1f}" 1, "" and "{:d}" 0, "{}" as many as the number has (-1), times 0.
+inline int decimalsOf(const std::string& f) {
+  size_t open = f.find('{'), close = f.find('}');
+  if (open == std::string::npos || close == std::string::npos || close < open) return 0;
+  std::string spec = f.substr(open + 1, close - open - 1);
+  if (spec.empty() || spec == ":") return -1;
+  size_t dot = spec.find('.');
+  return dot == std::string::npos ? (spec.find('d') != std::string::npos ? 0 : 6) : atoi(spec.c_str() + dot + 1);
+}
+// The same format with another number of decimals; text before and after the braces stays.
+inline std::string withDecimals(const std::string& f, int decimals) {
+  size_t open = f.find('{'), close = f.find('}');
+  char b[16];
+  snprintf(b, sizeof(b), "{:.%df}", decimals);
+  if (open == std::string::npos || close == std::string::npos || close < open) return b;
+  bool plus = f.find('+', open) < close;
+  if (plus) snprintf(b, sizeof(b), "{:+.%df}", decimals);
+  return f.substr(0, open) + b + f.substr(close + 1);
+}
+inline bool isTime(const std::string& f) { return f == "m:ss" || f == "h:mm" || f == "clock"; }
 
 // ----------------------------------------------------------------- canvas
 struct Canvas {
@@ -347,23 +369,58 @@ inline int marksTop(Node marks) {
   }
   return 8;
 }
-// Which x labels to print so that they do not run into each other (always the last one).
+// Which x labels to print so that they do not run into each other: always the last and the first
+// one, between them every second, third, ... counted from the last.
 inline std::vector<int> pickLabels(Canvas& c, Node labels, Node show, const Scale& fx, int n) {
   std::vector<int> out;
   if (!show.isNull()) { for (Node i : show.as<JsonArrayConst>()) out.push_back((int)num(i, 0)); return out; }
-  if (count(labels) == 0) return out;
+  n = n < count(labels) ? n : count(labels);
+  if (n <= 0) return out;
   float widest = 0;
   for (Node l : labels.as<JsonArrayConst>()) widest = fmaxf(widest, c.tw(str(l)));
   float dx = n > 1 ? fabsf(fx(1) - fx(0)) : 999;
   int step = (int)fmaxf(1, ceilf((widest + 12) / fmaxf(dx, 1)));
-  for (int i = n - 1; i >= 0; i -= step) if (i < count(labels)) out.push_back(i);
+  for (int i = n - 1; i >= step; i -= step) out.push_back(i);   // keeps its distance to the first one
+  out.push_back(0);
   return out;
 }
+// The smallest round number (1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8 times a power of ten) that is not
+// below v. `whole`: the axis prints no decimals, so it must be a whole number.
+inline float roundUp(float v, bool whole) {
+  if (!(v > 0)) return 1;
+  float e = powf(10, floorf(log10f(v))), f = v / e, r = 10 * e;
+  static const float steps[] = {1, 1.2f, 1.5f, 2, 2.5f, 3, 4, 5, 6, 8, 10};
+  for (float st : steps) if (f <= st * 1.0001f) { r = st * e; break; }
+  return whole && r != floorf(r) ? ceilf(r) : r;
+}
+// Marks for an axis that was given none: two to four round values with the data between them.
+// Times step in minutes and hours, everything else in 1, 2, 2.5, 5 times a power of ten.
+inline std::vector<float> roundMarks(float lo, float hi, const std::string& format, bool whole) {
+  static const float HOURS[] = {1 / 12.0f, 0.25f, 0.5f, 1, 2, 3, 4, 6, 12, 24}, SECONDS[] = {5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600};
+  static const float PLAIN[] = {1, 2, 2.5f, 5};
+  std::vector<float> steps;
+  if (format == "clock" || format == "h:mm") steps.assign(HOURS, HOURS + 10);
+  else if (format == "m:ss") steps.assign(SECONDS, SECONDS + 11);
+  else {
+    float e = powf(10, floorf(log10f(fmaxf(hi - lo, 1e-6f) / 3)) - 1);
+    for (int k = 0; k < 4; k++, e *= 10) for (float m : PLAIN) if (!whole || m * e == floorf(m * e)) steps.push_back(m * e);
+  }
+  float step = steps.back();
+  for (float st : steps) if (ceilf(hi / st - 0.0001f) - floorf(lo / st + 0.0001f) <= 3) { step = st; break; }
+  float a = floorf(lo / step + 0.0001f) * step, b = ceilf(hi / step - 0.0001f) * step;
+  if (b <= a) b = a + step;
+  std::vector<float> marks;
+  for (float v = a; v <= b + step * 0.01f && marks.size() < 8; v += step) marks.push_back(v);
+  return marks;
+}
 struct Axis { std::vector<float> ticks; std::vector<std::string> labels; Box plot; };
-inline Axis yAxis(Canvas& c, Node y, float vmin, float vmax, Box box, float top) {
+// `own`: marks the element has chosen itself, used when the spec gives none. `format`: for those,
+// when the spec gives none either.
+inline Axis yAxis(Canvas& c, Node y, float vmin, float vmax, Box box, float top, const std::vector<float>& own = {}, const std::string& format = "") {
   Axis a;
-  std::string f = str(y["format"]);
+  std::string f = has(y, "format") ? str(y["format"]) : format;
   if (has(y, "marks")) { for (Node t : y["marks"].as<JsonArrayConst>()) a.ticks.push_back(num(t, 0)); }
+  else if (!own.empty()) a.ticks = own;
   else a.ticks = {vmin, vmax};
   float left = 0;
   for (size_t i = 0; i < a.ticks.size(); i++) {
@@ -374,6 +431,36 @@ inline Axis yAxis(Canvas& c, Node y, float vmin, float vmax, Box box, float top)
   }
   a.plot = {box.x0 + left + 8, box.y0 + top, box.x1 - 6, box.y1 - 26};
   return a;
+}
+// A chart whose plot area is too small is not drawn: the LLM gets told how to make room.
+inline bool tooSmall(Canvas& c, const char* element, const Box& plot, const Box& box) {
+  if (plot.h() >= 36 && plot.w() >= 90) return false;
+  char b[200];
+  snprintf(b, sizeof(b), "%s: the field is too small for a chart (%dx%d pixels, it needs about 250x130). Put fields beside each other in \"columns\" "
+                         "instead of in \"rows\", or show fewer of them", element, rnd(box.w()), rnd(box.h()));
+  c.warning(b);
+  c.text(box.x0, box.y0, "no room for the chart");
+  return true;
+}
+// Where the label of a mark goes: beside its line. On the base line it moves up, out of the way of the x labels.
+inline float tickY(float y, const Box& plot) { return y > plot.y1 - 9 ? plot.y1 - 20 : y - 12; }
+// The labels of the marks at the left of a plot, and their dotted lines (not on `solid`, the base line).
+// A label that would sit on another one is left out, with its line: the outer ones go first.
+inline void drawTicks(Canvas& c, const Axis& ax, const Scale& fy, float solid = NAN) {
+  const Box& p = ax.plot;
+  std::vector<size_t> order;
+  for (size_t i = 0; i < ax.ticks.size(); i++) order.push_back(i);
+  std::sort(order.begin(), order.end(), [&](size_t a, size_t b) { return fabsf(fy(ax.ticks[a]) - (p.y0 + p.y1) / 2) > fabsf(fy(ax.ticks[b]) - (p.y0 + p.y1) / 2); });
+  std::vector<float> used;
+  for (size_t i : order) {
+    float y = fy(ax.ticks[i]), ly = tickY(y, p);
+    bool free = true;
+    for (float u : used) if (fabsf(u - ly) < 17) free = false;
+    if (!free) continue;
+    used.push_back(ly);
+    if (isnan(solid) || ax.ticks[i] != solid) c.hdots(p.x0, p.x1, y);
+    c.text(p.x0 - 6, ly, ax.labels[i], 18, false, 'r');
+  }
 }
 struct LegendItem { std::string name; std::function<void(float, float)> draw; };
 // Right-aligned in the top line of the box.
@@ -388,10 +475,13 @@ inline void legend(Canvas& c, const std::vector<LegendItem>& items, Box box) {
   }
 }
 // Annotations of line and bars. phase 0 is drawn below the data, phase 1 on top.
+// `own`: the element draws circles, arrows and the texts of thresholds itself (bars with values above them).
 inline void drawMarks(Canvas& c, Node node, Node marks, int phase, Box plot, Box box, const Scale& fx, const Scale& fy, float half,
-                      const std::function<float(int, Node)>& valueAt) {
+                      const std::function<float(int, Node)>& valueAt, bool own = false) {
   for (Node m : marks.as<JsonArrayConst>()) {
     std::string art = str(m["type"]), text = str(m["text"]);
+    if (own && (art == "circle" || art == "arrow")) continue;
+    if (own && art == "threshold") text.clear();
     if (phase == 0) {
       if (art == "band") {
         float ya = fy(num(m["from"], 0)), yb = fy(num(m["to"], 0));
@@ -422,9 +512,13 @@ inline void drawMarks(Canvas& c, Node node, Node marks, int phase, Box plot, Box
         c.circle(x, y, r, 2);
         if (!text.empty()) c.label(x, is(m, "position", "below") ? y + r + 2 : y - r - 24, text, 'm', box.x0, box.x1, true);
       } else {
-        float dx = num(m["dx"], 40), dy = num(m["dy"], -34), tx = x + dx, ty = y + dy;
+        float dx = num(m["dx"], 40), dy = num(m["dy"], -34), tx = x + dx, ty = y + dy, textY = dy < 0 ? ty - 22 : ty;
+        if (dy < 0 && textY < box.y0) {   // no room above: a flatter arrow, its text beside the tail and inside the field
+          ty = fminf(y - 8, box.y0 + 12);
+          textY = fmaxf(ty - 12, box.y0);
+        }
         c.arrow(tx, ty, x + (dx > 0 ? 4 : -4), y + (dy < 0 ? -4 : 4));
-        if (!text.empty()) c.label(tx + (dx > 0 ? 4 : -4), dy < 0 ? ty - 22 : ty, text, dx > 0 ? 'l' : 'r', box.x0, box.x1, true);
+        if (!text.empty()) c.label(tx + (dx > 0 ? 4 : -4), textY, text, dx > 0 ? 'l' : 'r', box.x0, box.x1, true);
       }
     }
   }
@@ -457,9 +551,20 @@ inline void el_line(Canvas& c, Node node, Box box) {
   float lo = *std::min_element(vals.begin(), vals.end()), hi = *std::max_element(vals.begin(), vals.end());
   float span = hi - lo != 0 ? hi - lo : 1;
   float vmin = num(y["min"], lo - span * 0.1f), vmax = num(y["max"], hi + span * 0.1f);
+  // No axis given: round marks around the data instead of the odd values at its edges
+  std::vector<float> own;
+  std::string format = str(y["format"]);
+  if (!has(y, "min") && !has(y, "max") && !has(y, "marks")) {
+    bool whole = !isTime(format) && decimalsOf(format) == 0 && has(y, "format");
+    own = roundMarks(lo, hi, format, whole);
+    vmin = own.front(); vmax = own.back();
+    float step = own[1] - own[0];
+    if (!has(y, "format") && step != floorf(step)) format = step * 10 == floorf(step * 10 + 0.001f) ? "{:.1f}" : "{:.2f}";
+  }
   bool hasLegend = series.size() > 1 || !bands.empty();
-  Axis ax = yAxis(c, y, vmin, vmax, box, marksTop(marks) + (hasLegend ? 24 : 0));
+  Axis ax = yAxis(c, y, vmin, vmax, box, marksTop(marks) + (hasLegend ? 24 : 0), own, format);
   Box p = ax.plot;
+  if (tooSmall(c, "line", p, box)) return;
   bool flip = truthy(y, "reversed");
   Scale fx = [&](float i) { return p.x0 + 6 + (p.w() - 12) * (n > 1 ? i / (n - 1) : 0.5f); };
   Scale fy = [&](float v) { float t = (v - vmin) / (vmax - vmin); return flip ? p.y0 + p.h() * t : p.y1 - p.h() * t; };
@@ -479,10 +584,7 @@ inline void el_line(Canvas& c, Node node, Box box) {
       c.fillPoly(pts, node["area"].is<const char*>() ? pat(node, "area", P_LIGHT) : P_LIGHT);
     }
   }
-  for (size_t i = 0; i < ax.ticks.size(); i++) {
-    c.hdots(p.x0, p.x1, fy(ax.ticks[i]));
-    c.text(p.x0 - 6, fy(ax.ticks[i]) - 12, ax.labels[i], 18, false, 'r');
-  }
+  drawTicks(c, ax, fy);
   c.line(p.x0, p.y1, p.x1, p.y1);
   int k = 0;
   for (Node r : rows.as<JsonArrayConst>()) {
@@ -543,24 +645,73 @@ inline void el_bars(Canvas& c, Node node, Box box) {
   std::vector<float> totals(n, 0);
   for (auto& s : stacks) for (int i = 0; i < n && i < (int)s.v.size(); i++) if (!isnan(s.v[i])) totals[i] += s.v[i];
   float top = *std::max_element(totals.begin(), totals.end());
+  bool values = truthy(node, "show_values");
+  // With the values above the bars the text of a threshold goes into the legend: on its line it would sit on bars and values.
   std::vector<Node> lines;
   for (Node m : marks.as<JsonArrayConst>())
-    if (is(m, "type", "threshold")) { top = fmaxf(top, num(m["value"], 0)); if (truthy(m, "legend") && truthy(m, "text")) lines.push_back(m); }
-  float vmin = num(y["min"], 0), vmax = num(y["max"], top * 1.12f != 0 ? top * 1.12f : 1);
-  float head = fmaxf(marksTop(marks), truthy(node, "show_values") ? 22 : 0) + (stacks.size() > 1 || !lines.empty() ? 24 : 0);
-  Axis ax = yAxis(c, y, vmin, vmax, box, head);
-  Box p = ax.plot;
+    if (is(m, "type", "threshold")) { top = fmaxf(top, num(m["value"], 0)); if ((values || truthy(m, "legend")) && truthy(m, "text")) lines.push_back(m); }
+  // The values stand in for the scale: the highest bar goes up to the top and only the base line gets a mark.
+  // Without them the axis ends at a round number.
+  std::string yf = str(y["format"]);
+  bool whole = !isTime(yf) && decimalsOf(yf) == 0;
+  float vmin = num(y["min"], 0), vmax = num(y["max"], values ? (top != 0 ? top : 1) : roundUp(top, whole));
+  std::vector<float> own;
+  if (values) own.push_back(vmin);
+  const float room = values ? 22 : 0;   // for the values, between the bars and the annotations
+  float markHead = marksTop(marks);
+  if (values) for (Node m : marks.as<JsonArrayConst>()) if (is(m, "type", "arrow")) markHead = 42;   // text and arrow above the value
+  float head = markHead + room + (stacks.size() > 1 || !lines.empty() ? 24 : 0);
+  Axis ax = yAxis(c, y, vmin, vmax, box, head, own);
+  Box p = ax.plot, above = {p.x0, p.y0 - room, p.x1, p.y1};   // annotations start above the values
+  if (tooSmall(c, "bars", p, box)) return;
   float band = p.w() / n, bw = fmaxf(3, fminf(band * 0.72f, 60));
   Scale fx = [&](float i) { return p.x0 + band * (i + 0.5f); };
   Scale fy = [&](float v) { return p.y1 - p.h() * (v - vmin) / (vmax - vmin); };
-  auto valueAt = [&](int i, Node m) -> float { return has(m, "value") ? num(m["value"], 0) : (i >= 0 && i < n ? totals[i] : 0); };
-  drawMarks(c, node, marks, 0, p, box, fx, fy, band / 2, valueAt);
-  for (size_t i = 0; i < ax.ticks.size(); i++) {
-    if (ax.ticks[i] != vmin) c.hdots(p.x0, p.x1, fy(ax.ticks[i]));
-    c.text(p.x0 - 6, fy(ax.ticks[i]) - 12, ax.labels[i], 18, false, 'r');
+
+  // --- the values above the bars. None may touch another bar or another value. If they do not all
+  // fit: fewer decimals (large numbers only), then only the highest, the last and the lowest bar.
+  struct Tag { int i; std::string t; Box b; };
+  std::vector<Tag> tags;
+  std::string vf = has(node, "value_format") ? str(node["value_format"]) : yf;
+  auto barBox = [&](int j) { return Box{fx(j) - bw / 2, fy(totals[j]), fx(j) + bw / 2, p.y1}; };
+  auto hit = [](const Box& u, const Box& v, float m) { return u.x0 - m < v.x1 && v.x0 - m < u.x1 && u.y0 - m < v.y1 && v.y0 - m < u.y1; };
+  auto place = [&](int i, const std::string& f, std::vector<Tag>& out) {
+    for (auto& o : out) if (o.i == i) return true;
+    std::string t = fmt(totals[i], f);
+    float w = c.tw(t), x0 = fmaxf(fminf(fx(i) - w / 2, p.x1 - w), p.x0), yb = fy(totals[i]) - 4;   // the digits are 13 pixels high
+    Box b = {x0, yb - 13, x0 + w, yb};
+    for (int j = 0; j < n; j++) if (j != i && totals[j] > vmin && hit(b, barBox(j), 2)) return false;
+    for (auto& o : out) if (hit(b, o.b, 4)) return false;
+    out.push_back({i, t, b});
+    return true;
+  };
+  if (values) {
+    std::vector<int> shown;
+    for (int i = 0; i < n; i++) if (totals[i] != 0 && totals[i] > vmin) shown.push_back(i);
+    auto all = [&](const std::string& f) {
+      std::vector<Tag> out;
+      for (int i : shown) if (!place(i, f, out)) return false;
+      tags = out;
+      return true;
+    };
+    bool done = shown.empty() || all(vf);
+    float least = top;
+    for (int i : shown) least = fminf(least, fabsf(totals[i]));
+    if (!done && !isTime(vf) && least >= 10) for (int d = decimalsOf(vf) - 1; d >= 0 && !done; d--) done = all(withDecimals(vf, d));
+    if (!done) {
+      int hi = shown[0], lo = shown[0];
+      for (int i : shown) { if (totals[i] > totals[hi]) hi = i; if (totals[i] <= totals[lo]) lo = i; }
+      place(hi, vf, tags);
+      place(shown.back(), vf, tags);
+      place(lo, vf, tags);
+    }
   }
+  auto tagOf = [&](int i) -> const Tag* { for (auto& t : tags) if (t.i == i) return &t; return nullptr; };
+  auto valueAt = [&](int i, Node m) -> float { return has(m, "value") ? num(m["value"], 0) : (i >= 0 && i < n ? totals[i] : 0); };
+
+  drawMarks(c, node, marks, 0, above, box, fx, fy, band / 2, valueAt, values);
+  drawTicks(c, ax, fy, vmin);
   auto inList = [&](Node list, int i) { for (Node k : list.as<JsonArrayConst>()) if ((int)num(k, -1) == i) return true; return false; };
-  std::string vf = has(node, "value_format") ? str(node["value_format"]) : str(y["format"]);
   for (int i = 0; i < n; i++) {
     float base = 0;
     for (auto& s : stacks) {
@@ -574,19 +725,44 @@ inline void el_bars(Canvas& c, Node node, Box box) {
       base += v;
     }
     if (inList(node["missing"], i)) c.text(fx(i), p.y1 - 24, "?", 18, false, 'm');
-    if (truthy(node, "show_values") && totals[i] != 0) c.text(fx(i), fy(totals[i]) - 23, fmt(totals[i], vf), 18, false, 'm');
   }
   c.line(p.x0, p.y1, p.x1, p.y1);
   Node xl = node["x"];
   for (int i : pickLabels(c, xl, node["x_show"], fx, n)) c.text(fx(i), p.y1 + 3, str(xl[i]), 18, false, 'm', false, -1, box.x0, box.x1);
-  drawMarks(c, node, marks, 1, p, box, fx, fy, band / 2, valueAt);
+  drawMarks(c, node, marks, 1, above, box, fx, fy, band / 2, valueAt, values);
+  for (auto& t : tags) {   // after the lines of the annotations, on a white patch
+    c.block(t.b.x0 - 1, t.b.y0 - 1, t.b.x1 + 1, t.b.y1 + 1, false);
+    c.text(t.b.x0, t.b.y1 - 20, t.t);
+  }
+  if (values)
+    for (Node m : marks.as<JsonArrayConst>()) {
+      // A circle goes around the value, an arrow points down at it. Their text goes above everything
+      // that is below it: the neighbours may be higher than this bar.
+      bool circle = is(m, "type", "circle");
+      if (!circle && !is(m, "type", "arrow")) continue;
+      int i = indexOf(node, m["at"]);
+      if (i < 0 || i >= n) continue;
+      const Tag* t = tagOf(i);
+      Box r = t ? Box{t->b.x0 - 7, t->b.y0 - 5, t->b.x1 + 7, t->b.y1 + 5} : Box{fx(i) - 10, fy(totals[i]) - 10, fx(i) + 10, fy(totals[i]) + 10};
+      if (circle) c.ellipse(r.x0, r.y0, r.x1, r.y1, 0, 2);
+      std::string text = str(m["text"]);
+      float w = c.tw(text, 18, true), x0 = fmaxf(fminf(fx(i) - w / 2, box.x1 - w), box.x0), free = r.y0;
+      for (int j = 0; j < n; j++) {
+        Box o = barBox(j);
+        if (j == i || totals[j] <= vmin || o.x1 < x0 - 3 || o.x0 > x0 + w + 3) continue;
+        free = fminf(free, o.y0 - (tagOf(j) ? 22 : 3));
+      }
+      if (circle) { if (free < r.y0 - 6) c.vdots(fx(i), free - 2, r.y0, 3); }
+      else { free = fminf(free, r.y0 - 14); c.arrow(fx(i), free - 2, fx(i), t ? r.y0 + 3 : fy(totals[i]) - 3); }
+      if (!text.empty()) c.label(x0, free - 25, text, 'l', box.x0, box.x1, true);
+    }
   std::vector<LegendItem> items;
-  if (stacks.size() > 1) {
+  if (stacks.size() > 1)
     for (auto& s : stacks) {
       Pattern pt = s.pattern;
       items.push_back({s.name, [&c, pt](float x, float yy) { c.fill({x + 4, yy - 7, x + 24, yy + 7}, pt); c.rect({x + 4, yy - 7, x + 24, yy + 7}); }});
     }
-  } else for (Node m : lines) items.push_back({str(m["text"]), [&c](float x, float yy) { c.hdash(x, x + 24, yy); }});
+  for (Node m : lines) items.push_back({str(m["text"]), [&c](float x, float yy) { c.hdash(x, x + 24, yy); }});
   if (!items.empty()) legend(c, items, box);
 }
 
