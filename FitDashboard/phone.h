@@ -8,6 +8,7 @@
  * not send it: it has no key. The page fetches the request, sends it to the AI service with the key
  * it keeps in the browser of the phone, and brings the reply back. The display checks the reply,
  * may hand out a corrected request, and draws the answer. No audio and no key reach the display.
+ * With the answer on it, the display keeps listening for the next question (PHONE_NEXT_MS).
  *
  *   page()            the web page: text field, send button, the fixed questions to tap, the key
  *                     (saved in the browser, with a button that deletes it)
@@ -21,8 +22,9 @@
  * Without the page (a shortcut app on the phone), every request with the header "X-Fitdash":
  *   POST /ask     header value "1", the question as form field "q", as plain text or as JSON {"q": "..."}
  *                 -> {"ok":true,"id":"..."}; the id is the header value from here on
- *   GET /job      -> {"wait":true} | {"job":N,"request":{...}} | {"done":true,"answered":true|false}
+ *   GET /job      -> {"wait":true} | {"job":N,"request":{...}} | {"done":true,"answered":true|false,"next":S}
  *                 A request goes as JSON to https://COACH_HOST COACH_PATH (coach.h), header "x-goog-api-key".
+ *                 "next": the display listens S more seconds for another question (POST /ask as before).
  *   POST /answer  text/plain: first line "<N> <HTTP status>", then the reply of the AI service as it came
  */
 #pragma once
@@ -41,6 +43,9 @@
 #endif
 #ifndef PHONE_WINDOW_MAX_MS
 #define PHONE_WINDOW_MAX_MS (5UL * 60UL * 1000UL)
+#endif
+#ifndef PHONE_NEXT_MS
+#define PHONE_NEXT_MS       (5UL * 60UL * 1000UL)   // after an answer the display listens this long for the next question; 0 = one question per window
 #endif
 #ifndef PHONE_QUESTION_MAX
 #define PHONE_QUESTION_MAX  300
@@ -61,10 +66,14 @@
 
 namespace phone {
 
-// One listening window, and after the question the work on it. Times are millis(); the differences
+// One listening window, and after the question the work on it. Every question gets a window of its
+// own: the display opens the next one when the answer is drawn. Times are millis(); the differences
 // survive the counter's overflow.
 struct Window {
   unsigned long opened = 0, seen = 0;   // when it opened, when the phone last showed up
+  unsigned long stay = 0;               // it is open at least this long, whether or not the phone shows up
+  bool sign = false;                    // `seen` counts: the phone showed up, or the window is the one behind the address
+  unsigned long next = 0;               // after the answer the display listens this long for another question
   std::string question;                 // filled once, by the first question that arrives
   std::string id;                       // what the asking phone sends in PHONE_HEADER from then on
   // The request for the AI service that is on offer (the coach asks up to COACH_ROUNDS times, one after the other)
@@ -77,9 +86,14 @@ struct Window {
   int done = 0;                         // 1 = the answer is drawn, 2 = the screen that says why there is none
   bool told = false;                    // the phone has heard that it is done
 
-  // `random`: 64 bits nobody can guess (esp_random on the display)
-  void open(unsigned long now, unsigned long long random) {
+  // `random`: 64 bits nobody can guess (esp_random on the display). `stayOpen`: 0 for the window
+  // behind the address (it closes PHONE_WINDOW_MS after the phone's last sign), PHONE_NEXT_MS for
+  // the one behind an answer.
+  void open(unsigned long now, unsigned long long random, unsigned long stayOpen = 0) {
     opened = seen = now;
+    stay = stayOpen;
+    sign = stayOpen == 0;
+    next = 0;
     question.clear(); request.clear(); reply.clear();
     job = status = done = 0;
     taken = answered = told = false;
@@ -87,12 +101,15 @@ struct Window {
     snprintf(b, sizeof(b), "%016llx", random);
     id = b;
   }
-  void touch(unsigned long now) { seen = now; }
-  long left(unsigned long now) const {  // milliseconds until it closes, 0 = closed
-    unsigned long quiet = now - seen, total = now - opened;
-    if (quiet >= PHONE_WINDOW_MS || total >= PHONE_WINDOW_MAX_MS) return 0;
-    unsigned long a = PHONE_WINDOW_MS - quiet, b = PHONE_WINDOW_MAX_MS - total;
-    return (long)(a < b ? a : b);
+  void touch(unsigned long now) { seen = now; sign = true; }
+  // Milliseconds until it closes, 0 = closed. Open for `stay`, and for PHONE_WINDOW_MS after the
+  // phone's last sign (someone is typing), but never longer than PHONE_WINDOW_MAX_MS beyond `stay`.
+  long left(unsigned long now) const {
+    unsigned long quiet = now - seen, total = now - opened, longest = stay + PHONE_WINDOW_MAX_MS;
+    if (total >= longest) return 0;
+    unsigned long a = total < stay ? stay - total : 0, b = sign && quiet < PHONE_WINDOW_MS ? PHONE_WINDOW_MS - quiet : 0;
+    unsigned long most = a > b ? a : b, cap = longest - total;
+    return (long)(most < cap ? most : cap);
   }
   bool isOpen(unsigned long now) const { return left(now) > 0; }
 
@@ -107,7 +124,9 @@ struct Window {
   }
   // Still worth waiting for the reply to the request on offer.
   bool waiting(unsigned long now) const { return !answered && now - offered < (taken ? PHONE_ANSWER_MS : PHONE_FETCH_MS); }
-  void finish(bool drawn) { done = drawn ? 1 : 2; request.clear(); }
+  // The work on the question is over. `listenNext`: how long the display listens for another
+  // question from now on (the phone is told), 0 = it stops.
+  void finish(bool drawn, unsigned long listenNext = 0) { done = drawn ? 1 : 2; next = listenNext; request.clear(); }
 };
 
 // A question as it arrives over the network, made safe to draw and to send on: valid UTF-8 only,
@@ -238,7 +257,9 @@ label{display:block;font-weight:600;margin:0 0 6px}
   var key = '', id = '1', busy = false, lastPing = 0, trouble = '';
   var GONE = 'The display is not listening. Press KEY1 on it, wait until it shows this address, then send again. Your text stays here.';
   var LOST = 'The display stopped answering. Look at it: the answer may already be there.';
+  var MOVED = 'The display is no longer working on this question. Look at it: the answer may already be there.';
   function say(text, bad) { state.textContent = text; state.className = bad ? 'bad' : ''; }
+  function span(s) { return s >= 90 ? Math.round(s / 60) + ' minutes' : s + ' seconds'; }
   function pause(ms) { return new Promise(function (go) { setTimeout(go, ms); }); }
   function within(ms, o) {
     if (window.AbortController) {
@@ -316,13 +337,14 @@ label{display:block;font-weight:600;margin:0 0 6px}
   function work(misses) {
     return call('/job', null, null, 8000).then(function (j) {
       if (j.done) {
-        if (trouble) say(trouble, true);
-        else if (j.answered) say('Done. The answer is on the display. For another question press KEY1 on it again.');
-        else say('The display could not draw a clean answer. It says why.', true);
+        var on = j.next ? ' The display keeps listening for ' + span(j.next) : '';   // with the answer on it
+        if (trouble) say(trouble + (on ? on + '.' : ''), true);
+        else if (j.answered) say('Done. The answer is on the display.' + (on ? on + ': just ask the next question here.' : ' For another question press KEY1 on it again.'));
+        else say('The display could not draw a clean answer. It says why.' + (on ? on + '.' : ''), true);
         return;
       }
       if (j.request) return relay(j).then(function () { return work(0); });
-      if (!j.ok) { say(GONE, true); return; }
+      if (!j.ok) { say(MOVED, true); return; }   // it has opened a new window: a key was pressed, or it gave up on this phone
       return pause(600).then(function () { return work(0); });
     }, function () {
       if (misses >= 3) { say(trouble || LOST, true); return; }
@@ -339,7 +361,8 @@ label{display:block;font-weight:600;margin:0 0 6px}
     trouble = '';
     id = '1';
     say('Sending ...');
-    call('/ask', 'q=' + encodeURIComponent(text), 'application/x-www-form-urlencoded').then(function (j) {
+    // 12 s: right after an answer the display is deaf for a few seconds while it refreshes its panel
+    call('/ask', 'q=' + encodeURIComponent(text), 'application/x-www-form-urlencoded', 12000).then(function (j) {
       if (j.ok) {
         id = j.id;
         field.value = '';
@@ -377,7 +400,8 @@ struct Reply {
 // Answers one request of the window. `mark` is the value of the header PHONE_HEADER, empty when the
 // request has none. `q` is the form field "q", `body` the request body when it was not a form.
 // A question that arrives is left in w.question; the caller then lets the coach work, whose requests
-// for the AI service go out through w.offer() and come back in w.reply.
+// for the AI service go out through w.offer() and come back in w.reply. After w.finish() the caller
+// opens a new window (w.open) to listen for the next question.
 inline Reply handle(const std::string& method, const std::string& path, const std::string& mark, const std::string& q, const std::string& body,
                     Window& w, unsigned long now, const char* const* picks, int pickN) {
   Reply r;
@@ -411,7 +435,7 @@ inline Reply handle(const std::string& method, const std::string& path, const st
     w.touch(now);
     if (w.done) {
       w.told = true;
-      r.body = std::string("{\"ok\":true,\"done\":true,\"answered\":") + (w.done == 1 ? "true" : "false") + "}";
+      r.body = std::string("{\"ok\":true,\"done\":true,\"answered\":") + (w.done == 1 ? "true" : "false") + ",\"next\":" + std::to_string(w.next / 1000) + "}";
     } else if (w.job == 0 || w.answered) r.body = "{\"ok\":true,\"wait\":true}";   // the display is still thinking or checking
     else {
       if (!w.taken) { w.taken = true; w.offered = now; }

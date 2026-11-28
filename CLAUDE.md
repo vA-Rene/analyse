@@ -23,7 +23,7 @@ Alles läuft auf dem ESP32, kein eigener Server. Nur freie APIs. Kommunikation m
 
 XIAO ESP32-S3 Plus (8 MB PSRAM, 16 MB Flash), EE04-Board, 800×480 s/w (UC8179).
 Tasten: KEY1 (D1) Aktualisieren, KEY2 (D2) weiter, KEY3 (D4) zurück, 5× drücken = Setup-Portal.
-Vierter Screen „Coach“: dort geht das Gerät mit KEY1 ins WLAN, zeigt eine Adresse (`http://fitdash.local` und die IP) und wartet 90 s (`PHONE_WINDOW_MS`) auf eine Frage, die man auf dieser Seite am Handy diktiert und sendet (oder eine der festen Fragen aus `COACH_QUESTIONS` antippt). Das Gerät hat keinen Gemini-Key: die Seite fragt einmal danach, speichert ihn im Browser des Handys und stellt die Anfragen an Google. Jede Taste bricht ab.
+Vierter Screen „Coach“: dort geht das Gerät mit KEY1 ins WLAN, zeigt eine Adresse (`http://fitdash.local` und die IP) und wartet 90 s (`PHONE_WINDOW_MS`) auf eine Frage, die man auf dieser Seite am Handy diktiert und sendet (oder eine der festen Fragen aus `COACH_QUESTIONS` antippt). Das Gerät hat keinen Gemini-Key: die Seite fragt einmal danach, speichert ihn im Browser des Handys und stellt die Anfragen an Google. Nach jeder Antwort hört das Gerät weitere 5 min (`PHONE_NEXT_MS`) auf die nächste Frage, die Antwort bleibt dabei stehen. Jede Taste bricht ab; KEY1 unter einer Antwort zeigt wieder die Adresse.
 
 ## Bauen
 

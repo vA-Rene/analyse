@@ -499,36 +499,50 @@ struct PhoneButtons {
 // KEY1 on the coach screen: joins the Wi-Fi, shows the address of the page and waits for a question
 // (PHONE_WINDOW_MS, longer while someone is typing on the page). With the question the coach starts:
 // every request it has for the AI service is handed to the phone, which sends it with its key and
-// brings the reply back (one to three times), then the answer is drawn. A key on the display stops
-// all of it: KEY1 back to the coach screen as it was, KEY2/KEY3 to the next screen.
+// brings the reply back (one to three times), then the answer is drawn. With the answer on the
+// panel the display listens for the next question (PHONE_NEXT_MS), and so on after every answer,
+// until no question comes in that time.
+// A key on the display stops all of it: KEY2/KEY3 go to the next screen. KEY1 goes back to the coach
+// screen as it was; under an answer it does what the screen says ("ask by phone"): the address again.
 // No light sleep in here: Wi-Fi has to stay on.
 void listenForPhone() {
 #ifdef EPAPER_ENABLE
   if (!connectWiFi()) { coachFailed("Kein WLAN"); return; }
-  struct tm now;
-  getLocalTime(&now, 100);
-  computeNow();
   bool named = MDNS.begin(PHONE_HOSTNAME);
   if (named) MDNS.addService("http", "tcp", 80);
   phoneServer.begin();
-  phone::waitScreen(D, now, named ? PHONE_HOSTNAME ".local" : "", WiFi.localIP().toString().c_str());
-  epaper.update();
-  clockRefreshCount = 0;
-  phoneWindow.open(millis(), ((unsigned long long)esp_random() << 32) | esp_random());   // the time runs from the moment the address is readable
 
   PhoneButtons buttons;
   int key = 0;                  // the button that stopped it
-  while (!key && phoneWindow.question.empty() && phoneWindow.isOpen(millis())) {
-    phoneServer.handleClient();
-    key = buttons.pressed();
-    delay(10);
-  }
+  bool address = true;          // show the address before listening (false: the answer stays on the panel)
+  bool answerShown = false;     // the panel shows coachScreen: nothing to redraw at the end
+  for (;;) {
+    struct tm now;
+    getLocalTime(&now, 100);
+    computeNow();
+    if (address) {
+      phone::waitScreen(D, now, named ? PHONE_HOSTNAME ".local" : "", WiFi.localIP().toString().c_str());
+      epaper.update();
+      clockRefreshCount = 0;
+      answerShown = false;
+    }
+    // the time runs from the moment the address, or the answer, is readable
+    phoneWindow.open(millis(), ((unsigned long long)esp_random() << 32) | esp_random(), address ? 0 : PHONE_NEXT_MS);
+    key = 0;
+    while (!key && phoneWindow.question.empty() && phoneWindow.isOpen(millis())) {
+      phoneServer.handleClient();
+      key = buttons.pressed();
+      delay(10);
+    }
+    if (key == 1 && !address) { address = true; continue; }   // KEY1 under an answer
+    if (key || phoneWindow.question.empty()) break;            // stopped, or nobody asked in time
 
-  bool drawn = false;           // an answer, or the reason why there is none, is in the display buffer
-  if (!key && !phoneWindow.question.empty()) {
     const std::string question = phoneWindow.question;
+    getLocalTime(&now, 100);    // minutes may have passed since the window opened
+    computeNow();
     phone::workingScreen(D, now, question);
     epaper.update();
+    answerShown = false;
     coach::PostFn post = [&](const std::string& body, std::string& answer) {
       phoneWindow.offer(body, millis());
       while (!key && phoneWindow.waiting(millis())) {
@@ -545,13 +559,16 @@ void listenForPhone() {
       Serial.printf("[Coach] round %d: %u problems\n", round, (unsigned)problems.size());
       for (auto& p : problems) Serial.printf("[Coach]   %s\n", p.c_str());
     });
-    if (!key) {
-      if (r.httpStatus == PHONE_LOST) r.screen = phone::lostScreen(D, now, question, COACH_HINT);
-      coachScreen = r.screen;
-      drawn = true;
-      phoneWindow.finish(r.answered);
-      for (unsigned long t = millis(); !phoneWindow.told && millis() - t < 2500;) { phoneServer.handleClient(); delay(5); }   // the page asks about once a second how it went
-    }
+    if (key) break;             // stopped while the phone was asking: the coach screen stays as it was
+    if (r.httpStatus == PHONE_LOST) r.screen = phone::lostScreen(D, now, question, COACH_HINT);
+    coachScreen = r.screen;
+    phoneWindow.finish(r.answered, PHONE_NEXT_MS);
+    for (unsigned long t = millis(); !phoneWindow.told && millis() - t < 2500;) { phoneServer.handleClient(); delay(5); }   // the page asks about once a second how it went
+    epaper.update();            // the answer, or the reason why there is none
+    clockRefreshCount = 0;
+    answerShown = true;
+    address = false;
+    if (PHONE_NEXT_MS == 0) break;
   }
   for (unsigned long t = millis(); millis() - t < 300;) { phoneServer.handleClient(); delay(5); }   // let the last reply reach the phone
   phoneServer.stop();
@@ -561,12 +578,9 @@ void listenForPhone() {
   lastButtonPress = millis();
   rapidPressCount = 0;
   lastScreenChange = millis();
-  if (drawn) {
-    epaper.update();
-    clockRefreshCount = 0;
-  } else if (key == 2) changeScreen(1);
+  if (key == 2) changeScreen(1);
   else if (key == 3) changeScreen(-1);
-  else needsScreenUpdate = true;   // nobody asked, or KEY1 stopped it: back to the coach screen as it was
+  else if (!answerShown) needsScreenUpdate = true;   // the address or the question is on the panel: back to the coach screen as it was
 #endif
 }
 
