@@ -50,6 +50,23 @@ inline std::string clockOf(double hours) { return kit::fmt((float)hours, "clock"
 inline long mondayOf(long day) { return day - weekdayMon0(day); }
 inline long monthStart(long day) { std::string s = iso(day); return dayNumber(atoi(s.c_str()), atoi(s.c_str() + 5), 1); }
 inline std::string dayDot(long day) { std::string s = iso(day); char b[12]; snprintf(b, sizeof(b), "%d.%d.", atoi(s.c_str() + 8), atoi(s.c_str() + 5)); return b; }
+inline long yearStart(long day) { return dayNumber(atoi(iso(day).c_str()), 1, 1); }
+inline long nextMonth(long day) { return monthStart(monthStart(day) + 32); }
+// "Nov 26"
+inline std::string monthLabel(long day) { std::string s = iso(day); return std::string(MONTH[atoi(s.c_str() + 5) - 1]).substr(0, 3) + " " + s.substr(2, 2); }
+
+// The lists the coach reads: the long history, or the recent windows when nothing else was loaded.
+inline const std::vector<CoachNight>& nightsOf(const DashboardData& D) { return D.c.allNights.empty() ? D.c.nights : D.c.allNights; }
+inline const std::vector<CoachDay>& daysOf(const DashboardData& D) { return D.c.allDays.empty() ? D.c.days : D.c.allDays; }
+struct Acts { const Activity* first; int n; const Activity* begin() const { return first; } const Activity* end() const { return first + n; } };
+inline Acts actsOf(const DashboardData& D) { return D.c.allActs.empty() ? Acts{D.acts, D.actN} : Acts{D.c.allActs.data(), (int)D.c.allActs.size()}; }
+// The first day there are daily values for (sleep, resting HR, energy); today when there are none.
+inline long dailyReach(const DashboardData& D) {
+  long reach = D.todayNum;
+  for (auto& d : daysOf(D)) if (d.day >= 0 && d.day < reach) reach = d.day;
+  for (auto& s : nightsOf(D)) if (s.day >= 0 && s.day < reach) reach = s.day;
+  return reach;
+}
 
 struct Stats {
   int n = 0; double sum = 0, lo = 0, hi = 0;
@@ -66,19 +83,16 @@ struct Stats {
 // ----------------------------------------------------------------- facts
 // Everything about one stretch of days, already summed and averaged.
 inline void period(JsonObject out, const DashboardData& D, long first, long last, bool daily) {
-  const Coach& X = D.c;
   out["from"] = iso(first);
   out["to"] = iso(last);
   int n = (int)(last - first + 1);
-  long dataFrom = D.todayNum;   // first day with daily values (nights and days are loaded for COACH_DAYS only)
-  for (auto& d : X.days) if (d.day >= 0 && d.day < dataFrom) dataFrom = d.day;
-  for (auto& s : X.nights) if (s.day >= 0 && s.day < dataFrom) dataFrom = s.day;
-  bool covered = first >= dataFrom;
-  if (covered) {
+  long reach = dailyReach(D);
+  if (last >= reach) {   // a period that begins before the daily values do says from when they count
+    if (first < reach) out["daily_values_from"] = iso(reach);
     std::vector<const CoachNight*> night(n, nullptr);
     std::vector<const CoachDay*> day(n, nullptr);
-    for (auto& s : X.nights) if (s.day >= first && s.day <= last && s.sleepH > 0 && !s.incomplete()) night[s.day - first] = &s;
-    for (auto& d : X.days) if (d.day >= first && d.day <= last) day[d.day - first] = &d;
+    for (auto& s : nightsOf(D)) if (s.day >= first && s.day <= last && s.sleepH > 0 && !s.incomplete()) night[s.day - first] = &s;
+    for (auto& d : daysOf(D)) if (d.day >= first && d.day <= last) day[d.day - first] = &d;
     Stats sleep, bed, wake, rhr, high, low;
     for (int i = 0; i < n; i++) {
       if (night[i]) { sleep.add(night[i]->sleepH); if (night[i]->bedMin >= 0) bed.add(12 + night[i]->bedMin / 60.0); if (night[i]->wakeMin >= 0) wake.add(12 + night[i]->wakeMin / 60.0); }
@@ -109,7 +123,7 @@ inline void period(JsonObject out, const DashboardData& D, long first, long last
         if (day[i] && day[i]->bbMax >= 0) eh.add(day[i]->bbMax); else eh.add(nullptr);
         if (day[i] && day[i]->bbMin >= 0) el.add(day[i]->bbMin); else el.add(nullptr);
         double minutes = 0, load = 0;
-        for (int a = 0; a < D.actN; a++) if (D.acts[a].day == d) { minutes += D.acts[a].minutes; load += D.acts[a].load; }
+        for (const Activity& x : actsOf(D)) if (x.day == d) { minutes += x.minutes; load += x.load; }
         tm.add((long)lround(minutes));
         ld.add((long)lround(load));
       }
@@ -120,8 +134,7 @@ inline void period(JsonObject out, const DashboardData& D, long first, long last
   int sessions = 0;
   struct Sport { int n = 0; double minutes = 0, km = 0; const Activity* far = nullptr; };
   std::map<std::string, Sport> by;
-  for (int a = 0; a < D.actN; a++) {
-    const Activity& x = D.acts[a];
+  for (const Activity& x : actsOf(D)) {
     if (x.day < first || x.day > last) continue;
     sessions++; minutes += x.minutes; km += x.km; load += x.load;
     for (int z = 0; z < 5; z++) zone[z] += x.zoneMin[z];
@@ -155,8 +168,43 @@ inline void period(JsonObject out, const DashboardData& D, long first, long last
 
 inline double loadBetween(const DashboardData& D, long first, long last) {
   double sum = 0;
-  for (int a = 0; a < D.actN; a++) if (D.acts[a].day >= first && D.acts[a].day <= last) sum += D.acts[a].load;
+  for (const Activity& x : actsOf(D)) if (x.day >= first && x.day <= last) sum += x.load;
   return sum;
+}
+
+// Weeks or months side by side: the training summed, the daily values averaged (null where there are none).
+inline void columns(JsonObject w, const DashboardData& D, const std::vector<std::pair<long, long>>& spans, const std::vector<std::string>& names) {
+  static const char* SP[4] = {"run", "bike", "swim", "strength"};
+  struct Col { double minutes = 0, load = 0, km = 0, runKm = 0, sport[4] = {0, 0, 0, 0}; int n = 0; Stats sleep, rhr, high; };
+  std::vector<Col> col(spans.size());
+  auto at = [&](long day) { for (size_t i = spans.size(); i-- > 0;) if (day >= spans[i].first && day <= spans[i].second) return (int)i; return -1; };
+  for (const Activity& x : actsOf(D)) {
+    int i = at(x.day);
+    if (i < 0) continue;
+    Col& k = col[i];
+    k.n++; k.minutes += x.minutes; k.load += x.load; k.km += x.km;
+    for (int sp = 0; sp < 4; sp++) if (!strcmp(x.sport, SP[sp])) k.sport[sp] += x.minutes;
+    if (x.run) k.runKm += x.km;
+  }
+  for (auto& n : nightsOf(D)) { int i = at(n.day); if (i >= 0 && n.sleepH > 0 && !n.incomplete()) col[i].sleep.add(n.sleepH); }
+  for (auto& d : daysOf(D)) {
+    int i = at(d.day);
+    if (i < 0) continue;
+    if (d.rhr > 0) col[i].rhr.add(d.rhr);
+    if (d.bbMax >= 0) col[i].high.add(d.bbMax);
+  }
+  JsonArray wl = w["labels"].to<JsonArray>(), wh = w["hours"].to<JsonArray>(), wld = w["load"].to<JsonArray>(), ws = w["sessions"].to<JsonArray>(),
+            wk = w["km"].to<JsonArray>(), runKm = w["run_km"].to<JsonArray>(), sph[4];
+  for (int sp = 0; sp < 4; sp++) sph[sp] = w[std::string(SP[sp]) + "_hours"].to<JsonArray>();
+  JsonArray sl = w["sleep_h"].to<JsonArray>(), rh = w["resting_hr"].to<JsonArray>(), eh = w["energy_high"].to<JsonArray>();
+  for (size_t i = 0; i < col.size(); i++) {
+    Col& k = col[i];
+    wl.add(names[i]); wh.add(r1(k.minutes / 60)); wld.add((long)lround(k.load)); ws.add(k.n); wk.add(r1(k.km)); runKm.add(r1(k.runKm));
+    for (int sp = 0; sp < 4; sp++) sph[sp].add(r1(k.sport[sp] / 60));
+    if (k.sleep.n) sl.add(r2(k.sleep.sum / k.sleep.n)); else sl.add(nullptr);
+    if (k.rhr.n) rh.add((long)lround(k.rhr.sum / k.rhr.n)); else rh.add(nullptr);
+    if (k.high.n) eh.add((long)lround(k.high.sum / k.high.n)); else eh.add(nullptr);
+  }
 }
 
 // Figures per period for the prompt and for filling in the references.
@@ -172,11 +220,16 @@ inline void coachFacts(const DashboardData& D, JsonDocument& doc) {
   P("last_7_days", t - 6, t, true);
   P("last_28_days", t - 27, t, true);
   P("this_month", m1, t, true);
-  P("last_month", monthStart(m1 - 1), m1 - 1, false);
+  P("last_month", monthStart(m1 - 1), m1 - 1, true);
+  P("last_90_days", t - 89, t, false);
+  P("last_365_days", t - 364, t, false);
+  P("this_year", yearStart(t), t, false);
+  long firstData = dailyReach(D);
+  for (const Activity& x : actsOf(D)) if (x.day >= 0 && x.day < firstData) firstData = x.day;
+  if (firstData < yearStart(t)) P("last_year", yearStart(yearStart(t) - 1), yearStart(t) - 1, false);   // only when there is data that old
 
   JsonArray acts = out["activities_last_28_days"].to<JsonArray>();
-  for (int a = 0; a < D.actN; a++) {
-    const Activity& x = D.acts[a];
+  for (const Activity& x : actsOf(D)) {
     if (x.day < t - 27 || x.day > t) continue;
     JsonObject o = acts.add<JsonObject>();
     char start[16];
@@ -189,26 +242,30 @@ inline void coachFacts(const DashboardData& D, JsonDocument& doc) {
     for (int k = 0; k < 5; k++) z.add((long)lround(x.zoneMin[k]));
   }
 
-  JsonObject w = out["last_12_weeks"].to<JsonObject>();
-  JsonArray wl = w["labels"].to<JsonArray>(), wh = w["hours"].to<JsonArray>(), wld = w["load"].to<JsonArray>(), ws = w["sessions"].to<JsonArray>(),
-            wk = w["km"].to<JsonArray>();
-  static const char* SP[4] = {"run", "bike", "swim", "strength"};
-  JsonArray sph[4], runKm = w["run_km"].to<JsonArray>();
-  for (int k = 0; k < 4; k++) sph[k] = w[std::string(SP[k]) + "_hours"].to<JsonArray>();
-  for (int i = 11; i >= 0; i--) {
-    long a = mon - 7 * i, b = a + 6 > t ? t : a + 6;
-    double minutes = 0, load = 0, km = 0, sm[4] = {0, 0, 0, 0}, rkm = 0;
-    int n = 0;
-    for (int k = 0; k < D.actN; k++) {
-      const Activity& x = D.acts[k];
-      if (x.day < a || x.day > b) continue;
-      n++; minutes += x.minutes; load += x.load; km += x.km;
-      for (int s = 0; s < 4; s++) if (!strcmp(x.sport, SP[s])) sm[s] += x.minutes;
-      if (x.run) rkm += x.km;
-    }
-    wl.add(dayDot(a)); wh.add(r1(minutes / 60)); wld.add((long)lround(load)); ws.add(n); wk.add(r1(km)); runKm.add(r1(rkm));
-    for (int s = 0; s < 4; s++) sph[s].add(r1(sm[s] / 60));
-  }
+  // Weeks and months in columns. The long ones start where the data starts.
+  std::vector<std::pair<long, long>> spans;
+  std::vector<std::string> names;
+  auto weeks = [&](int count) {
+    spans.clear(); names.clear();
+    for (int i = count - 1; i >= 0; i--) { long a = mon - 7 * i; spans.push_back({a, a + 6 > t ? t : a + 6}); names.push_back(dayDot(a)); }
+  };
+  weeks(12);
+  columns(out["last_12_weeks"].to<JsonObject>(), D, spans, names);
+  int since = (int)((mon - mondayOf(firstData)) / 7) + 1;
+  weeks(since < 12 ? 12 : since > 52 ? 52 : since);
+  columns(out["last_52_weeks"].to<JsonObject>(), D, spans, names);
+  spans.clear(); names.clear();
+  for (long a = monthStart(firstData); a <= t; a = nextMonth(a)) { long b = nextMonth(a) - 1; spans.push_back({a, b > t ? t : b}); names.push_back(monthLabel(a)); }
+  if (spans.size() > 60) { spans.erase(spans.begin(), spans.end() - 60); names.erase(names.begin(), names.end() - 60); }
+  columns(out["months"].to<JsonObject>(), D, spans, names);
+
+  // How far back the data goes, so that an answer about a longer time can say so.
+  JsonObject hs = out["history"].to<JsonObject>();
+  Acts all = actsOf(D);
+  if (all.n > 0) hs["training_from"] = iso(all.first[0].day); else hs["training_from"] = nullptr;
+  if (dailyReach(D) < t) hs["daily_values_from"] = iso(dailyReach(D)); else hs["daily_values_from"] = nullptr;
+  hs["complete"] = D.c.historyDone;
+  if (!D.c.historyDone) hs["note"] = "older data is still being loaded, ask again later for more";
 
   // Judgements are made here, in words, so that the LLM does not weigh numbers itself.
   JsonObject lb = out["load_balance"].to<JsonObject>();
@@ -223,8 +280,8 @@ inline void coachFacts(const DashboardData& D, JsonDocument& doc) {
 
   JsonObject rc = out["recovery"].to<JsonObject>();
   Stats r3, r28, s3, s28;
-  for (auto& d : D.c.days) if (d.rhr > 0 && d.day > t - 28 && d.day <= t) { r28.add(d.rhr); if (d.day > t - 3) r3.add(d.rhr); }
-  for (auto& s : D.c.nights) if (s.sleepH > 0 && !s.incomplete() && s.day > t - 28 && s.day <= t) { s28.add(s.sleepH); if (s.day > t - 3) s3.add(s.sleepH); }
+  for (auto& d : daysOf(D)) if (d.rhr > 0 && d.day > t - 28 && d.day <= t) { r28.add(d.rhr); if (d.day > t - 3) r3.add(d.rhr); }
+  for (auto& s : nightsOf(D)) if (s.sleepH > 0 && !s.incomplete() && s.day > t - 28 && s.day <= t) { s28.add(s.sleepH); if (s.day > t - 3) s3.add(s.sleepH); }
   if (r3.n) rc["resting_hr_last_3_days"] = (long)lround(r3.sum / r3.n); else rc["resting_hr_last_3_days"] = nullptr;
   if (r28.n) rc["resting_hr_usual"] = (long)lround(r28.sum / r28.n); else rc["resting_hr_usual"] = nullptr;
   if (r3.n && r28.n) {
@@ -268,9 +325,9 @@ inline void coachFrame(const DashboardData& D, const struct tm& now, JsonObject 
   else fr["weather"] = "";
   int today = 0;
   double minutes = 0;
-  for (int a = 0; a < D.actN; a++) {
-    if (D.acts[a].day == D.todayNum) today++;
-    if (D.acts[a].day >= mondayOf(D.todayNum) && D.acts[a].day <= D.todayNum) minutes += D.acts[a].minutes;
+  for (const Activity& x : actsOf(D)) {
+    if (x.day == D.todayNum) today++;
+    if (x.day >= mondayOf(D.todayNum) && x.day <= D.todayNum) minutes += x.minutes;
   }
   snprintf(b, sizeof(b), "%d session%s today", today, today == 1 ? "" : "s");
   fr["today"] = std::string(b);
@@ -354,7 +411,15 @@ struct Meaning { bool known = false; std::string label, unit, period, x; bool cl
 // LLM cannot put a wrong name on a right number.
 inline Meaning describe(const std::string& path, JsonVariantConst data) {
   static const char* PERIOD[][2] = {{"today", "today"}, {"yesterday", "yesterday"}, {"this_week", "this week"}, {"last_week", "last week"},
-                                    {"last_7_days", "last 7 days"}, {"last_28_days", "last 28 days"}, {"this_month", "this month"}, {"last_month", "last month"}};
+                                    {"last_7_days", "last 7 days"}, {"last_28_days", "last 28 days"}, {"this_month", "this month"}, {"last_month", "last month"},
+                                    {"last_90_days", "last 90 days"}, {"last_365_days", "last 365 days"}, {"this_year", "this year"}, {"last_year", "last year"}};
+  // Columns of weeks or months: {name in the data, "per ...", what one column is called}
+  static const char* COLUMNS[][3] = {{"last_12_weeks", " per week", ", week of "}, {"last_52_weeks", " per week", ", week of "}, {"months", " per month", ", "}};
+  static const char* COLUMN[][3] = {
+      {"hours", "Training hours", "h"}, {"load", "Training load", ""}, {"sessions", "Sessions", ""}, {"km", "Distance", "km"},
+      {"run_km", "Run distance", "km"}, {"run_hours", "Run hours", "h"}, {"bike_hours", "Bike hours", "h"}, {"swim_hours", "Swim hours", "h"},
+      {"strength_hours", "Strength hours", "h"}, {"sleep_h", "Average sleep", "h"}, {"resting_hr", "Average resting HR", "bpm"},
+      {"energy_high", "Average energy peak", ""}};
   static const char* LABEL[][3] = {
       {"sleep.hours.avg", "Sleep per night", "h"}, {"sleep.hours.min", "Shortest night", "h"}, {"sleep.hours.max", "Longest night", "h"},
       {"sleep.nights", "Nights recorded", ""}, {"sleep.bedtime_avg", "Usual bedtime", ""}, {"sleep.wake_avg", "Usual wake-up", ""},
@@ -375,10 +440,7 @@ inline Meaning describe(const std::string& path, JsonVariantConst data) {
       {"recovery.health_check", "Health check", ""},
       {"fitness.fitness_42_days", "Fitness", ""}, {"fitness.fitness_a_week_ago", "Fitness a week ago", ""}, {"fitness.fatigue_7_days", "Fatigue", ""},
       {"fitness.trend", "Fitness trend", ""}, {"hr_zones.max_hr", "Max heart rate", "bpm"},
-      {"weather.temp_c_now", "Temperature now", "°C"}, {"weather.feels_like_c_now", "Feels like", "°C"}, {"weather.rain_mm_next_2_hours", "Rain, next 2 hours", "mm"},
-      {"last_12_weeks.hours", "Training hours", "h"}, {"last_12_weeks.load", "Training load", ""}, {"last_12_weeks.sessions", "Sessions", ""},
-      {"last_12_weeks.km", "Distance", "km"}, {"last_12_weeks.run_km", "Run distance", "km"}, {"last_12_weeks.run_hours", "Run hours", "h"},
-      {"last_12_weeks.bike_hours", "Bike hours", "h"}, {"last_12_weeks.swim_hours", "Swim hours", "h"}, {"last_12_weeks.strength_hours", "Strength hours", "h"}};
+      {"weather.temp_c_now", "Temperature now", "°C"}, {"weather.feels_like_c_now", "Feels like", "°C"}, {"weather.rain_mm_next_2_hours", "Rain, next 2 hours", "mm"}};
   Meaning m;
   std::vector<std::string> parts;
   for (size_t a = 0;;) { size_t dot = path.find('.', a); parts.push_back(path.substr(a, dot == std::string::npos ? std::string::npos : dot - a)); if (dot == std::string::npos) break; a = dot + 1; }
@@ -418,14 +480,18 @@ inline Meaning describe(const std::string& path, JsonVariantConst data) {
     else if (what == "avg_hr") { m.label = who + "average HR"; m.unit = "bpm"; }
     else if (what == "load") { m.label = who + "load"; }
     else return m;
+  } else if (parts.size() == 2 && (head == "last_12_weeks" || head == "last_52_weeks" || head == "months")) {
+    const char** group = COLUMNS[head == "last_12_weeks" ? 0 : head == "last_52_weeks" ? 1 : 2];
+    bool found = false;
+    for (auto& l : COLUMN) if (parts[1] == l[0]) { m.label = l[1]; m.unit = l[2]; found = true; break; }
+    if (!found) return m;
+    if (index < 0) { m.label += group[1]; m.x = "@" + head + ".labels"; }
+    else m.label += group[2] + std::string(data[head]["labels"][index] | "?");
   } else {
     bool found = false;
     for (auto& l : LABEL) if (key == l[0]) { m.label = l[1]; m.unit = l[2]; found = true; break; }
     if (!found) return m;
-    if (key.compare(0, 14, "last_12_weeks.") == 0) {
-      if (index < 0) { m.label += " per week"; m.x = "@last_12_weeks.labels"; }
-      else m.label += ", week of " + std::string(data["last_12_weeks"]["labels"][index] | "?");
-    } else if (key.compare(0, 6, "daily.") == 0 && index < 0) m.x = "@" + head + ".daily.labels";
+    if (key.compare(0, 6, "daily.") == 0 && index < 0) m.x = "@" + head + ".daily.labels";
   }
   m.known = true;
   return m;
@@ -638,8 +704,9 @@ inline std::string coachPrompt(JsonVariantConst facts, const DashboardData& D, c
   snprintf(when, sizeof(when), "Now: %s, %s, %02d:%02d.", WEEKDAY[weekdayMon0(D.todayNum)], iso(D.todayNum).c_str(), now.tm_hour, now.tm_min);
   return std::string(COACH_RULES) + "\n\n" + COACH_KIT + "\n\n" + when + "\nAthlete data:\n" + data +
          "\n\nBefore you answer, check: no digit typed by you in any value or text, only references; the period of every reference "
-         "matches the question; header, chart and sentence say the same. If the question asks for a longer time than the data covers, "
-         "show the longest period there is and say in the sentence that the data only goes back that far, in words (\"twelve weeks\").\nQuestion: " + question;
+         "matches the question; header, chart and sentence say the same. For a long time span use \"last_52_weeks\", \"months\", "
+         "\"this_year\" or \"last_year\". \"history\" says from when there is data: if the question asks for a longer time, show the "
+         "longest period there is and say in the sentence that the data only goes back that far, in words (\"twelve weeks\").\nQuestion: " + question;
 }
 
 // The answer text out of the API's reply: steps[] of type model_output, content[] of type text.

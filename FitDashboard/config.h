@@ -31,8 +31,13 @@
 
 // --- Analysis windows ---
 #define HEALTH_DAYS      14   // days shown on the body screen
-#define COACH_DAYS       30   // days of daily values and nights loaded (the sleep list allows about 30)
-#define ACTIVITY_DAYS    120  // days of activities loaded
+#define COACH_DAYS       30   // days of daily values and nights loaded with every fetch (the sleep list allows 32 at a time)
+#define ACTIVITY_DAYS    120  // days of activities loaded with every fetch
+// The coach looks back further. Older days are loaded in steps after a start: every fetch goes a
+// few requests further back until HISTORY_DAYS are there or Garmin has nothing older. They are
+// kept in memory, not in flash.
+#define HISTORY_DAYS     1826 // 5 years
+#define HISTORY_REQUESTS 14   // requests for older days per fetch
 #define LOAD_DAYS        56   // days of activities used for fitness/fatigue
 #define GARMIN_FIRST_DAY ""   // optional "YYYY-MM-DD": ignore Garmin data before this day; "" = no limit
 #define CHART_LOAD_DAYS  42   // days shown in the form chart
@@ -63,8 +68,8 @@
 #define PHONE_QUESTION_MAX   300                     // characters of a question
 
 // --- Firmware version and over-the-air updates (ota.h, tools/ota_release.py) ---
-#define FW_VERSION        "1.1.2"   // shown on the start screen and in the setup portal
-#define FW_BUILD          5         // +1 for every release; devices only install a higher build
+#define FW_VERSION        "1.1.3"   // shown on the start screen and in the setup portal
+#define FW_BUILD          6         // +1 for every release; devices only install a higher build
 // Checked on every data fetch (hourly and KEY1). Empty string = updates off.
 #define OTA_MANIFEST_URL  "https://github.com/vA-Rene/analyse/releases/latest/download/version.json"
 #define OTA_MIN_BATTERY   30        // % battery needed to start an update

@@ -72,6 +72,27 @@ inline void parseDailySleep(const JsonDocument& doc, HealthToday& t) {
   t.resp = jsonFloat(doc["averageRespirationValue"]);
 }
 
+// ----------------------------------------------------------------- history for the coach
+// What is loaded again replaces the older copy of the same day (activities: of the same id).
+template <class T> inline void mergeByDay(std::vector<T>& all, const std::vector<T>& fresh) {
+  if (fresh.empty()) return;
+  std::vector<long> days;
+  for (auto& f : fresh) days.push_back(f.day);
+  std::sort(days.begin(), days.end());
+  all.erase(std::remove_if(all.begin(), all.end(), [&](const T& x) { return std::binary_search(days.begin(), days.end(), x.day); }), all.end());
+  all.insert(all.end(), fresh.begin(), fresh.end());
+  std::sort(all.begin(), all.end(), [](const T& a, const T& b) { return a.day < b.day; });
+}
+inline void mergeActivities(std::vector<Activity>& all, const std::vector<Activity>& fresh) {
+  if (fresh.empty()) return;
+  std::vector<long long> ids;
+  for (auto& f : fresh) ids.push_back(f.id);
+  std::sort(ids.begin(), ids.end());
+  all.erase(std::remove_if(all.begin(), all.end(), [&](const Activity& x) { return std::binary_search(ids.begin(), ids.end(), x.id); }), all.end());
+  all.insert(all.end(), fresh.begin(), fresh.end());
+  std::sort(all.begin(), all.end(), [](const Activity& a, const Activity& b) { return a.day != b.day ? a.day < b.day : a.startMin < b.startMin; });
+}
+
 // ----------------------------------------------------------------- Garmin: daily list (COACH_DAYS)
 // GET /usersummary-service/v2/dailysummaries?startDate=..&endDate=..
 inline void filterDailySummaries(JsonDocument& f) {
@@ -105,9 +126,11 @@ inline long garminFirstDay() {
   long d = dayNumberFromIso(GARMIN_FIRST_DAY);
   return d < 0 ? 0 : d;
 }
-inline int parseDailySummaries(const JsonDocument& doc, DashboardData& D) {
+// `history`: an older step. It only goes into the long history (D.c.allDays); the recent window
+// (D.c.days, the days of the body screen) stays as it is.
+inline int parseDailySummaries(const JsonDocument& doc, DashboardData& D, bool history = false) {
   int n = 0;
-  D.c.days.clear();
+  std::vector<CoachDay> fresh;
   for (JsonObjectConst d : doc["data"].as<JsonArrayConst>()) {
     CoachDay v;
     v.day = dayNumberFromIso(d["calendarDate"]);
@@ -120,9 +143,9 @@ inline int parseDailySummaries(const JsonDocument& doc, DashboardData& D) {
     v.drained = jsonInt(d["bodyBattery"]["drainedValue"]);
     v.steps = jsonInt(d["movement"]["steps"]["value"]);
     v.intensity = jsonInt(d["intensityMinutes"]["moderate"], 0) + 2 * jsonInt(d["intensityMinutes"]["vigorous"], 0);
-    D.c.days.push_back(v);
+    fresh.push_back(v);
     n++;
-    HealthDay* h = healthDayFor(D, v.day);
+    HealthDay* h = history ? nullptr : healthDayFor(D, v.day);
     if (!h) continue;
     h->rhr = v.rhr;
     h->bbMax = v.bbMax;
@@ -130,7 +153,9 @@ inline int parseDailySummaries(const JsonDocument& doc, DashboardData& D) {
     h->stress = jsonInt(d["stress"]["avgLevel"]);
     h->intensity = v.intensity;
   }
-  std::sort(D.c.days.begin(), D.c.days.end(), [](const CoachDay& a, const CoachDay& b) { return a.day < b.day; });
+  std::sort(fresh.begin(), fresh.end(), [](const CoachDay& a, const CoachDay& b) { return a.day < b.day; });
+  mergeByDay(D.c.allDays, fresh);
+  if (!history) D.c.days = fresh;
   return n;
 }
 
@@ -146,9 +171,10 @@ inline void filterSleepRange(JsonDocument& f) {
   d["awakeSleepSeconds"] = true;
   d["averageRespirationValue"] = true;
 }
-inline int parseSleepRange(const JsonDocument& doc, DashboardData& D) {
+// `history`: an older step, see parseDailySummaries.
+inline int parseSleepRange(const JsonDocument& doc, DashboardData& D, bool history = false) {
   int n = 0;
-  D.c.nights.clear();
+  std::vector<CoachNight> fresh;
   for (JsonObjectConst s : doc.as<JsonArrayConst>()) {
     long day = dayNumberFromIso(s["calendarDate"]);
     if (day < garminFirstDay() || day > D.todayNum || s["sleepTimeSeconds"].isNull()) continue;
@@ -160,15 +186,17 @@ inline int parseSleepRange(const JsonDocument& doc, DashboardData& D) {
     if (end >= 0) c.wakeMin = (end + 720) % 1440;
     c.deepMin = jsonInt(s["deepSleepSeconds"], 0) / 60;
     c.awakeMin = jsonInt(s["awakeSleepSeconds"], 0) / 60;
-    if (c.bedMin >= 0 && c.wakeMin >= 0) D.c.nights.push_back(c);
+    if (c.bedMin >= 0 && c.wakeMin >= 0) fresh.push_back(c);
     n++;
-    HealthDay* h = healthDayFor(D, day);
+    HealthDay* h = history ? nullptr : healthDayFor(D, day);
     if (!h) continue;
     h->sleepH = c.sleepH;
     h->resp = jsonFloat(s["averageRespirationValue"]);
     h->bedMin = c.bedMin;
   }
-  std::sort(D.c.nights.begin(), D.c.nights.end(), [](const CoachNight& a, const CoachNight& b) { return a.day < b.day; });
+  std::sort(fresh.begin(), fresh.end(), [](const CoachNight& a, const CoachNight& b) { return a.day < b.day; });
+  mergeByDay(D.c.allNights, fresh);
+  if (!history) D.c.nights = fresh;
   return n;
 }
 
@@ -202,54 +230,64 @@ inline void filterActivities(JsonDocument& f) {
                         "fastestSplit_5000", "fastestSplit_10000", "fastestSplit_21098"}) a[k] = true;
   a["activityType"]["typeKey"] = true;
 }
-inline int parseActivities(const JsonDocument& doc, DashboardData& D) {
+// One row of the list. false: a day that is not used.
+inline bool activityFrom(JsonObjectConst a, Activity& x) {
+  x = Activity();
+  const char* st = a["startTimeLocal"] | "";
+  x.day = dayNumberFromIso(st);
+  if (x.day < garminFirstDay()) return false;
+  x.id = a["activityId"] | 0LL;
+  x.startMin = minutesFromIsoTime(st);
+  const char* type = a["activityType"]["typeKey"] | "";
+  x.run = strstr(type, "running") != nullptr;
+  x.strength = strstr(type, "strength") != nullptr;
+  strcpy(x.sport, x.run ? "run" : x.strength ? "strength" : (strstr(type, "cycling") || strstr(type, "biking") || strstr(type, "ride")) ? "bike"
+                  : strstr(type, "swim") ? "swim" : "other");
+  strncpy(x.name, a["activityName"] | "", sizeof(x.name) - 1);
+  x.km = jsonFloat(a["distance"], 0) / 1000.0f;
+  float sec = jsonFloat(a["movingDuration"], 0);
+  if (sec <= 0) sec = jsonFloat(a["duration"], 0);
+  x.minutes = sec / 60.0f;
+  x.avgHr = jsonInt(a["averageHR"], 0);
+  x.maxHr = jsonInt(a["maxHR"], 0);
+  x.te = jsonFloat(a["aerobicTrainingEffect"], 0);
+  x.anTe = jsonFloat(a["anaerobicTrainingEffect"], 0);
+  static const char* zoneKey[5] = {"hrTimeInZone_1", "hrTimeInZone_2", "hrTimeInZone_3", "hrTimeInZone_4", "hrTimeInZone_5"};
+  for (int z = 0; z < 5; z++) x.zoneMin[z] = jsonFloat(a[zoneKey[z]], 0) / 60.0f;
+  const char* msg = a["aerobicTrainingEffectMessage"] | "";   // e.g. MAINTAINING_AEROBIC_BASE_7, IMPACTING_TEMPO_22
+  const char* kind = "Lauf";
+  if (strstr(msg, "RECOVERY")) kind = "Erholung";
+  else if (strstr(msg, "TEMPO")) kind = "Tempo";
+  else if (strstr(msg, "THRESHOLD")) kind = "Schwelle";
+  else if (strstr(msg, "VO2")) kind = "VO2max";
+  else if (strstr(msg, "ENDURANCE")) kind = "Ausdauer";
+  else if (strstr(msg, "BASE") || strstr(msg, "AEROBIC")) kind = "Grundlage";
+  if (x.anTe >= 2.0f && !strstr(msg, "TEMPO")) kind = "Intervalle";
+  strcpy(x.type, kind);
+  x.best5k = jsonFloat(a["fastestSplit_5000"], 0);
+  x.best10k = jsonFloat(a["fastestSplit_10000"], 0);
+  x.bestHalf = jsonFloat(a["fastestSplit_21098"], 0);
+  return true;
+}
+// The recent list: the newest MAX_ACT go into D.acts for the fixed screens, all of them into the
+// long history (D.c.allActs). `history`: an older step, it only goes into the long history.
+// Returns the number of rows in the answer.
+inline int parseActivities(const JsonDocument& doc, DashboardData& D, bool history = false) {
   JsonArrayConst arr = doc.as<JsonArrayConst>();
   int total = arr.size();
-  D.actN = 0;
-  // the API answers newest first; keep the newest MAX_ACT and store oldest first
-  int skip = total > DashboardData::MAX_ACT ? total - DashboardData::MAX_ACT : 0;
-  for (int i = total - 1; i >= 0; i--) {
-    if (total - 1 - i < skip) continue;
-    JsonObjectConst a = arr[i];
-    Activity& x = D.acts[D.actN];
-    x = Activity();
-    const char* st = a["startTimeLocal"] | "";
-    x.day = dayNumberFromIso(st);
-    if (x.day < garminFirstDay()) continue;
-    x.id = a["activityId"] | 0LL;
-    x.startMin = minutesFromIsoTime(st);
-    const char* type = a["activityType"]["typeKey"] | "";
-    x.run = strstr(type, "running") != nullptr;
-    x.strength = strstr(type, "strength") != nullptr;
-    strcpy(x.sport, x.run ? "run" : x.strength ? "strength" : (strstr(type, "cycling") || strstr(type, "biking") || strstr(type, "ride")) ? "bike"
-                    : strstr(type, "swim") ? "swim" : "other");
-    strncpy(x.name, a["activityName"] | "", sizeof(x.name) - 1);
-    x.km = jsonFloat(a["distance"], 0) / 1000.0f;
-    float sec = jsonFloat(a["movingDuration"], 0);
-    if (sec <= 0) sec = jsonFloat(a["duration"], 0);
-    x.minutes = sec / 60.0f;
-    x.avgHr = jsonInt(a["averageHR"], 0);
-    x.maxHr = jsonInt(a["maxHR"], 0);
-    x.te = jsonFloat(a["aerobicTrainingEffect"], 0);
-    x.anTe = jsonFloat(a["anaerobicTrainingEffect"], 0);
-    static const char* zoneKey[5] = {"hrTimeInZone_1", "hrTimeInZone_2", "hrTimeInZone_3", "hrTimeInZone_4", "hrTimeInZone_5"};
-    for (int z = 0; z < 5; z++) x.zoneMin[z] = jsonFloat(a[zoneKey[z]], 0) / 60.0f;
-    const char* msg = a["aerobicTrainingEffectMessage"] | "";   // e.g. MAINTAINING_AEROBIC_BASE_7, IMPACTING_TEMPO_22
-    const char* kind = "Lauf";
-    if (strstr(msg, "RECOVERY")) kind = "Erholung";
-    else if (strstr(msg, "TEMPO")) kind = "Tempo";
-    else if (strstr(msg, "THRESHOLD")) kind = "Schwelle";
-    else if (strstr(msg, "VO2")) kind = "VO2max";
-    else if (strstr(msg, "ENDURANCE")) kind = "Ausdauer";
-    else if (strstr(msg, "BASE") || strstr(msg, "AEROBIC")) kind = "Grundlage";
-    if (x.anTe >= 2.0f && !strstr(msg, "TEMPO")) kind = "Intervalle";
-    strcpy(x.type, kind);
-    x.best5k = jsonFloat(a["fastestSplit_5000"], 0);
-    x.best10k = jsonFloat(a["fastestSplit_10000"], 0);
-    x.bestHalf = jsonFloat(a["fastestSplit_21098"], 0);
-    D.actN++;
+  std::vector<Activity> fresh;
+  Activity x;
+  for (int i = total - 1; i >= 0; i--) if (activityFrom(arr[i], x)) fresh.push_back(x);   // the API answers newest first
+  if (!history) {
+    D.actN = 0;
+    int skip = total > DashboardData::MAX_ACT ? total - DashboardData::MAX_ACT : 0;
+    for (int i = total - 1; i >= 0; i--) {
+      if (total - 1 - i < skip) continue;
+      if (activityFrom(arr[i], D.acts[D.actN])) D.actN++;
+    }
   }
-  return D.actN;
+  mergeActivities(D.c.allActs, fresh);
+  return history ? total : D.actN;
 }
 
 // ----------------------------------------------------------------- Open-Meteo

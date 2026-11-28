@@ -118,6 +118,7 @@ inline void computeTraining(DashboardData& D) {
     if (a.day >= first && a.day <= D.todayNum) daily[a.day - first] += a.load;
     if (a.run) m.lastRunIdx = i;
   }
+  for (auto& a : D.c.allActs) a.load = activityLoad(a, hrRest, hrMax);   // the long history of the coach
   float atl = 0, ctl = 0;
   for (int d = 0; d < LOAD_DAYS; d++) {
     atl += (daily[d] - atl) / 7.0f;

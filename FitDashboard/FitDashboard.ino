@@ -323,6 +323,77 @@ String isoDate(long dayNum) {
   return String(buf);
 }
 
+// Older data for the coach (D.c.allDays, allNights, allActs). Every fetch goes HISTORY_REQUESTS
+// requests further back, in turn for the three lists, until HISTORY_DAYS are loaded or a list has
+// nothing older. Garmin gives the daily list for 366 days at a time and the sleep list for 32.
+struct HistoryStep {
+  long from = 0;     // loaded back to this day; 0 = not started
+  int empty = 0;     // requests in a row without a row
+  bool done = false;
+  // One request for the `span` days before `from`. `load` asks for first..last and returns the rows it
+  // got (negative: the request failed). After `giveUp` empty answers in a row the list counts as complete.
+  // false: a request failed, no more requests in this fetch.
+  bool back(long limit, int span, int giveUp, const std::function<int(long first, long last)>& load) {
+    if (done) return true;
+    if (from <= limit) { done = true; return true; }
+    long last = from - 1, first = last - (span - 1);
+    if (first < limit) first = limit;
+    int rows = load(first, last);
+    if (rows < 0) return false;
+    from = first;
+    empty = rows > 0 ? 0 : empty + 1;
+    if (empty >= giveUp || first <= limit) done = true;
+    return true;
+  }
+};
+HistoryStep historyDays, historyNights, historyActs;
+
+void fetchHistory() {
+  long limit = D.todayNum - (HISTORY_DAYS - 1), oldest = garminFirstDay();
+  if (limit < oldest) limit = oldest;
+  JsonDocument doc;
+  int budget = HISTORY_REQUESTS;
+  bool ok = true;
+  while (ok && budget > 0 && !(historyDays.done && historyNights.done && historyActs.done)) {
+    if (ok && budget > 0 && !historyNights.done) {
+      budget--;
+      ok = historyNights.back(limit, 32, 6, [&](long a, long b) {
+        int s = garminGet("/sleep-service/sleep/dailySleepSummariesByDate?startDate=" + isoDate(a) + "&endDate=" + isoDate(b), doc, filterSleepRange);
+        return s == 200 ? parseSleepRange(doc, D, true) : -1;
+      });
+    }
+    if (ok && budget > 0 && !historyActs.done) {
+      ok = historyActs.back(limit, 92, 4, [&](long a, long b) {
+        int rows = 0;
+        for (int start = 0; start < 1000; start += 100) {   // 100 at a time until a page is not full
+          if (budget-- <= 0 && start > 0) return -1;        // the rest of this window with the next fetch
+          int s = garminGet("/activitylist-service/activities/search/activities?startDate=" + isoDate(a) + "&endDate=" + isoDate(b) +
+                            "&limit=100&start=" + String(start), doc, filterActivities);
+          if (s != 200) return -1;
+          int n = parseActivities(doc, D, true);
+          rows += n;
+          if (n < 100) break;
+        }
+        return rows;
+      });
+    }
+    if (ok && budget > 0 && !historyDays.done) {
+      budget--;
+      ok = historyDays.back(limit, 366, 1, [&](long a, long b) {
+        int s = garminGet("/usersummary-service/v2/dailysummaries?startDate=" + isoDate(a) + "&endDate=" + isoDate(b), doc, filterDailySummaries);
+        return s == 200 ? parseDailySummaries(doc, D, true) : -1;
+      });
+    }
+  }
+  D.c.daysFrom = historyDays.from;
+  D.c.nightsFrom = historyNights.from;
+  D.c.actsFrom = historyActs.from;
+  D.c.historyDone = historyDays.done && historyNights.done && historyActs.done;
+  Serial.printf("[Garmin] history: %u days from %s, %u nights from %s, %u activities from %s%s\n", (unsigned)D.c.allDays.size(),
+                isoDate(historyDays.from).c_str(), (unsigned)D.c.allNights.size(), isoDate(historyNights.from).c_str(),
+                (unsigned)D.c.allActs.size(), isoDate(historyActs.from).c_str(), D.c.historyDone ? ", complete" : "");
+}
+
 void fetchGarmin() {
   D.garminStatus[0] = 0;
   if (cfg.garminKey.length() == 0) {
@@ -357,7 +428,15 @@ void fetchGarmin() {
 
   s = garminGet("/activitylist-service/activities/search/activities?startDate=" + isoDate(actDay > oldest ? actDay : oldest) +
                 "&limit=100", doc, filterActivities);
-  if (s == 200) parseActivities(doc, D);
+  if (s == 200) {
+    int rows = doc.as<JsonArrayConst>().size();
+    parseActivities(doc, D);
+    // 100 rows: the list was cut off, the older ones of the window come with the history
+    if (historyActs.from == 0) historyActs.from = rows >= 100 && !D.c.allActs.empty() ? D.c.allActs.front().day + 1 : actDay;
+  }
+  if (historyDays.from == 0) historyDays.from = firstDay;
+  if (historyNights.from == 0) historyNights.from = firstDay;
+  fetchHistory();
 
   static long zonesDay = -1;   // the zone limits rarely change: once a day
   if (zonesDay != D.todayNum) {

@@ -144,6 +144,16 @@ struct RunWindow { long day = -1; int hour = -1; float temp = 0, feels = 0, wind
 struct Coach {
   std::vector<CoachNight> nights;    // oldest first, COACH_DAYS
   std::vector<CoachDay> days;        // oldest first, COACH_DAYS
+  // The long history for the coach's questions: everything loaded so far, oldest first. The lists
+  // above and DashboardData::acts stay the recent windows the fixed screens work on. Older days
+  // come in steps (FitDashboard.ino: fetchHistory) and are kept until the next restart.
+  std::vector<CoachNight> allNights;
+  std::vector<CoachDay> allDays;
+  std::vector<Activity> allActs;
+  // How far back each list was asked for (day number; -1 = not known, take the oldest entry).
+  // historyDone: nothing older is left to load (HISTORY_DAYS reached, or Garmin has no more).
+  long nightsFrom = -1, daysFrom = -1, actsFrom = -1;
+  bool historyDone = false;
   std::vector<CoachRun> runs;        // oldest first (from the activity list)
   std::vector<long> strengthDays;    // days with a recorded strength session
   int zoneFloor[5] = {100, 120, 140, 160, 180};
