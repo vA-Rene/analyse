@@ -1,0 +1,65 @@
+{
+ "question": "Which day is best for the long run?",
+ "frame": {
+  "time": "07:30",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 71"
+ },
+ "header": {
+  "label": "NEXT 7 DAYS",
+  "title": "Sunday is the day for the long run"
+ },
+ "content": {
+  "element": "week_forecast",
+  "days": [
+   {
+    "day": "Fri",
+    "high": 7,
+    "low": 2,
+    "sym": "rain"
+   },
+   {
+    "day": "Sat",
+    "high": 7,
+    "low": 3,
+    "sym": "rain"
+   },
+   {
+    "day": "Sun",
+    "high": 9,
+    "low": 3,
+    "sym": "sun",
+    "highlight": true
+   },
+   {
+    "day": "Mon",
+    "high": 8,
+    "low": 4,
+    "sym": "partly"
+   },
+   {
+    "day": "Tue",
+    "high": 6,
+    "low": 1,
+    "sym": "rain"
+   },
+   {
+    "day": "Wed",
+    "high": 5,
+    "low": 0,
+    "sym": "cloud"
+   },
+   {
+    "day": "Thu",
+    "high": 4,
+    "low": -1,
+    "sym": "partly"
+   }
+  ]
+ },
+ "sentence": "Dry, 9° and hardly any wind. Saturday brings rain all day."
+}

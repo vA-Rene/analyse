@@ -1,0 +1,121 @@
+{
+ "question": "Am I increasing too fast right now?",
+ "shows": "Stacked bars by sport with a bracket over four weeks",
+ "athlete": "triathlet",
+ "date": "2026-11-01",
+ "time": "19:30",
+ "frame": {
+  "time": "19:30",
+  "date": "Sunday, 1 November",
+  "weather": "8°, overcast, rain from 22:00",
+  "today": "Today: 1.6 h trained",
+  "next": "Tomorrow: rest day advised",
+  "week": "Week 7.6 h",
+  "energy": "Energy 15"
+ },
+ "header": {
+  "label": "HOURS PER WEEK",
+  "title": "Yes: from 1 to 8 hours in four weeks"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "bars",
+    "x": [
+     "24 Aug",
+     "31 Aug",
+     "7 Sep",
+     "14 Sep",
+     "21 Sep",
+     "28 Sep",
+     "5 Oct",
+     "12 Oct",
+     "19 Oct",
+     "26 Oct"
+    ],
+    "stacks": [
+     {
+      "name": "Swim",
+      "pattern": "white",
+      "values": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.4,
+       0.5,
+       0.9,
+       0.9
+      ]
+     },
+     {
+      "name": "Bike",
+      "pattern": "gray",
+      "values": [
+       0.8,
+       0.0,
+       0.5,
+       0.0,
+       0.7,
+       0.6,
+       2.0,
+       3.1,
+       4.2,
+       4.2
+      ]
+     },
+     {
+      "name": "Run",
+      "pattern": "black",
+      "values": [
+       1.1,
+       0.0,
+       0.0,
+       0.7,
+       0.7,
+       0.0,
+       1.9,
+       2.0,
+       2.8,
+       2.5
+      ]
+     }
+    ],
+    "y": {
+     "marks": [
+      0,
+      8
+     ],
+     "unit": "h"
+    },
+    "annotate": [
+     {
+      "type": "range",
+      "from": 6,
+      "to": 9,
+      "text": "4 weeks of increase"
+     }
+    ]
+   },
+   {
+    "weight": 1,
+    "rows": [
+     {
+      "element": "number",
+      "title": "Run km this week",
+      "value": "27"
+     },
+     {
+      "element": "number",
+      "title": "four weeks ago",
+      "value": "0"
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "After the break in September you came back too fast. Hold this level for two weeks, above all in running."
+}

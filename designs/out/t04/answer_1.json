@@ -1,0 +1,37 @@
+{
+ "question": "How much did I swim last month compared to this month?",
+ "header": {
+  "label": "SWIM VOLUME",
+  "title": "20.2 h last month vs 11.0 h so far"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 1,
+    "element": "number",
+    "title": "Swim time, last month",
+    "value": 20.2,
+    "unit": "h",
+    "sub": "57.6 km"
+   },
+   {
+    "weight": 1,
+    "element": "number",
+    "title": "Swim time, this month",
+    "value": 11.0,
+    "unit": "h",
+    "sub": "31.8 km"
+   }
+  ]
+ },
+ "sentence": "Last month you swam 57.6 km in 18 sessions. This month: 31.8 km.",
+ "frame": {
+  "time": "19:40",
+  "date": "Thursday, 19 November",
+  "weather": "",
+  "today": "1 session today",
+  "next": "",
+  "week": "Week 3.6 h",
+  "energy": "Energy 37"
+ }
+}

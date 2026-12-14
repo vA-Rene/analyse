@@ -1,0 +1,57 @@
+{
+ "question": "Which goals did I reach?",
+ "frame": {
+  "time": "19:40",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "SEASON REVIEW",
+  "title": "Three of five goals reached this year"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 5,
+    "element": "season_review",
+    "goals": [
+     {
+      "goal": "Half marathon under 1:40",
+      "result": "1:38:12 in September",
+      "mark": "reached"
+     },
+     {
+      "goal": "1,500 km in the year",
+      "result": "1,640 km so far",
+      "mark": "reached"
+     },
+     {
+      "goal": "No injury break",
+      "result": "none",
+      "mark": "reached"
+     },
+     {
+      "goal": "Strength twice a week",
+      "result": "in 34 of 46 weeks",
+      "mark": "partly"
+     },
+     {
+      "goal": "10 km under 46:00",
+      "result": "46:40 in May",
+      "mark": "missed"
+     }
+    ]
+   },
+   {
+    "element": "number",
+    "title": "Reached",
+    "value": "3 / 5"
+   }
+  ]
+ },
+ "sentence": "The 10 km is the open one: 40 seconds were missing."
+}

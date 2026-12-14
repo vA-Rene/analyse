@@ -1,0 +1,33 @@
+{
+ "question": "How was my run?",
+ "shows": "Clarifying question, answered with the buttons",
+ "numbers": "made up",
+ "frame": {
+  "time": "19:03",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "QUICK QUESTION",
+  "title": "Which run do you mean?"
+ },
+ "content": {
+  "element": "buttons",
+  "options": [
+   {
+    "button": 2,
+    "text": "Yesterday: 8 km easy",
+    "highlight": true
+   },
+   {
+    "button": 3,
+    "text": "Sunday: half marathon"
+   }
+  ]
+ },
+ "sentence": "Or hold the button and say it more precisely."
+}

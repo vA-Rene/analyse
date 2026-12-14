@@ -1,0 +1,36 @@
+{
+ "question": "What did I burn today?",
+ "frame": {
+  "time": "16:30",
+  "date": "Saturday, 6 June",
+  "weather": "19°, sunny, wind from the west",
+  "today": "Today: 3 h endurance",
+  "next": "Start 10:00",
+  "week": "Week 5.5 / 9 h",
+  "energy": "Energy 34"
+ },
+ "header": {
+  "label": "ENERGY USED TODAY",
+  "title": "2,700 kcal active: ten slices of pizza"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "calories_as_food",
+    "kcal": 2700,
+    "per_slice": 270,
+    "slices_per_pizza": 8
+   },
+   {
+    "weight": 2,
+    "element": "number",
+    "title": "Active energy",
+    "value": "10",
+    "unit": "slices",
+    "sub": "270 kcal per slice"
+   }
+  ]
+ },
+ "sentence": "The 3 h ride alone was worth seven of them."
+}

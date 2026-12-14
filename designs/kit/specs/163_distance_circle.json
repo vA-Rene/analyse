@@ -1,0 +1,61 @@
+{
+ "question": "How far did I get?",
+ "frame": {
+  "time": "16:20",
+  "date": "Saturday, 6 June",
+  "weather": "19°, sunny, wind from the west",
+  "today": "Today: 3 h endurance",
+  "next": "Start 10:00",
+  "week": "Week 5.5 / 9 h",
+  "energy": "Energy 35"
+ },
+ "header": {
+  "label": "TODAY'S RIDE, 84 KM",
+  "title": "36 km from home: as far as Schweinfurt"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "distance_circle",
+    "radius": 36,
+    "bearing": 42,
+    "places": [
+     {
+      "name": "Schweinfurt",
+      "km": 36,
+      "bearing": 42
+     },
+     {
+      "name": "Kitzingen",
+      "km": 17,
+      "bearing": 105
+     },
+     {
+      "name": "Ochsenfurt",
+      "km": 16,
+      "bearing": 165
+     },
+     {
+      "name": "Karlstadt",
+      "km": 23,
+      "bearing": 325
+     },
+     {
+      "name": "Marktheidenfeld",
+      "km": 27,
+      "bearing": 262
+     }
+    ]
+   },
+   {
+    "element": "number",
+    "title": "Furthest point",
+    "value": "36",
+    "unit": "km",
+    "sub": "reached after 1:35 h"
+   }
+  ]
+ },
+ "sentence": "Everything inside the circle is closer than your turning point."
+}

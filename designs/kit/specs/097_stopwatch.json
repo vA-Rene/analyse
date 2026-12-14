@@ -1,0 +1,60 @@
+{
+ "question": "How long was I out?",
+ "frame": {
+  "time": "18:05",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 48"
+ },
+ "header": {
+  "label": "TODAY'S RUN",
+  "title": "Out for 48:20, 8.2 km easy"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 2,
+    "element": "stopwatch",
+    "minutes": 48.33,
+    "full": 60
+   },
+   {
+    "weight": 3,
+    "element": "table",
+    "columns": [
+     {
+      "name": "",
+      "width": 3
+     },
+     {
+      "name": "",
+      "width": 2,
+      "align": "r"
+     }
+    ],
+    "rows": [
+     [
+      "Left home",
+      "17:12"
+     ],
+     [
+      "Back home",
+      "18:00"
+     ],
+     [
+      "Moving",
+      "46:50"
+     ],
+     [
+      "Stopped",
+      "1:30"
+     ]
+    ]
+   }
+  ]
+ },
+ "sentence": "8.2 km as planned, with one stop of 1:30 at a crossing."
+}

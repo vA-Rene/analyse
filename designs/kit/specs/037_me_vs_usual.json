@@ -1,0 +1,57 @@
+{
+ "question": "Is today a normal day?",
+ "frame": {
+  "time": "07:10",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 61"
+ },
+ "header": {
+  "label": "THIS MORNING AGAINST YOUR LAST 30 DAYS",
+  "title": "Not quite normal: short night, higher pulse"
+ },
+ "content": {
+  "element": "me_vs_usual",
+  "rows": [
+   {
+    "name": "Resting HR",
+    "value": 52,
+    "low": 46,
+    "high": 50,
+    "text": "52 bpm"
+   },
+   {
+    "name": "Sleep",
+    "value": 6.17,
+    "low": 6.6,
+    "high": 7.6,
+    "text": "6:10 h"
+   },
+   {
+    "name": "Stress at night",
+    "value": 28,
+    "low": 22,
+    "high": 34,
+    "text": "28"
+   },
+   {
+    "name": "Breathing rate",
+    "value": 14.2,
+    "low": 13.5,
+    "high": 15,
+    "text": "14.2 /min"
+   },
+   {
+    "name": "Energy on waking",
+    "value": 61,
+    "low": 58,
+    "high": 80,
+    "text": "61"
+   }
+  ]
+ },
+ "sentence": "Three of five values are in your range, two are outside."
+}

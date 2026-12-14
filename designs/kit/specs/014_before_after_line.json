@@ -1,0 +1,98 @@
+{
+ "question": "Did the new bedtime help?",
+ "frame": {
+  "time": "07:00",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 77"
+ },
+ "header": {
+  "label": "SLEEP, 14 NIGHTS BEFORE AND AFTER",
+  "title": "Yes: 42 minutes more sleep per night"
+ },
+ "content": {
+  "element": "before_after_line",
+  "cut": 14,
+  "cut_text": "lights out at 22:30",
+  "values": [
+   6.2,
+   6.5,
+   6.1,
+   6.6,
+   6.3,
+   6.0,
+   6.8,
+   6.4,
+   6.2,
+   6.5,
+   6.1,
+   6.3,
+   6.7,
+   6.2,
+   6.9,
+   7.1,
+   7.0,
+   7.2,
+   6.8,
+   7.0,
+   7.3,
+   7.0,
+   7.1,
+   6.9,
+   7.2,
+   7.1,
+   7.0,
+   7.1
+  ],
+  "x": [
+   "24 Oct",
+   "25 Oct",
+   "26 Oct",
+   "27 Oct",
+   "28 Oct",
+   "29 Oct",
+   "30 Oct",
+   "31 Oct",
+   "1 Nov",
+   "2 Nov",
+   "3 Nov",
+   "4 Nov",
+   "5 Nov",
+   "6 Nov",
+   "7 Nov",
+   "8 Nov",
+   "9 Nov",
+   "10 Nov",
+   "11 Nov",
+   "12 Nov",
+   "13 Nov",
+   "14 Nov",
+   "15 Nov",
+   "16 Nov",
+   "17 Nov",
+   "18 Nov",
+   "19 Nov",
+   "20 Nov"
+  ],
+  "x_show": [
+   0,
+   13,
+   27
+  ],
+  "y": {
+   "min": 5.5,
+   "max": 8.5,
+   "marks": [
+    5.5,
+    7,
+    8.5
+   ],
+   "format": "h:mm",
+   "unit": "h"
+  }
+ },
+ "sentence": "Every night since has been longer than your old average."
+}

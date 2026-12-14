@@ -1,0 +1,62 @@
+{
+ "question": "Give my week a grade.",
+ "frame": {
+  "time": "19:10",
+  "date": "Sunday, 22 November",
+  "weather": "4°, clear, dry",
+  "today": "Today: rest day",
+  "next": "Tomorrow: 6 km easy",
+  "week": "Week 26 / 25 km",
+  "energy": "Energy 58"
+ },
+ "header": {
+  "label": "WEEK IN REVIEW",
+  "title": "Your week gets a B+"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "grade_letter",
+    "grade": "B+",
+    "lead": "Solid, with one gap",
+    "reason": "All five sessions done and 26 km run, but two nights under six hours."
+   },
+   {
+    "weight": 2,
+    "element": "table",
+    "size": "small",
+    "columns": [
+     {
+      "name": "Subject",
+      "width": 3
+     },
+     {
+      "name": "Grade",
+      "width": 1,
+      "align": "r"
+     }
+    ],
+    "rows": [
+     [
+      "Training",
+      "A"
+     ],
+     [
+      "Consistency",
+      "A"
+     ],
+     [
+      "Recovery",
+      "B"
+     ],
+     [
+      "Sleep",
+      "C+"
+     ]
+    ]
+   }
+  ]
+ },
+ "sentence": "Fix the two short nights and next week is an A."
+}

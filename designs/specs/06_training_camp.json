@@ -1,0 +1,83 @@
+{
+ "question": "What did the training camp on Mallorca achieve?",
+ "shows": "Comparison table, a highlighted recommendation beside it",
+ "athlete": "radfahrer",
+ "date": "2026-04-26",
+ "time": "09:30",
+ "frame": {
+  "time": "09:30",
+  "date": "Sunday, 26 April",
+  "weather": "12°, changeable, dry from 14:00",
+  "today": "Day off today",
+  "next": "Next ride Wednesday: 60 min easy",
+  "week": "Week 0 h",
+  "energy": "Energy 5"
+ },
+ "header": {
+  "label": "MALLORCA, 18 TO 25 APRIL",
+  "title": "11.2 times as much as a normal week"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "table",
+    "first_bold": true,
+    "columns": [
+     {
+      "name": "",
+      "width": 3
+     },
+     {
+      "name": "normal week",
+      "width": 3,
+      "align": "r"
+     },
+     {
+      "name": "Mallorca",
+      "width": 2,
+      "align": "r"
+     }
+    ],
+    "rows": [
+     [
+      "Hours",
+      "3.0",
+      "33.9"
+     ],
+     [
+      "Kilometres",
+      "86",
+      "995"
+     ],
+     [
+      "Climbing (m)",
+      "276",
+      "5109"
+     ],
+     [
+      "Resting HR",
+      "58",
+      "65"
+     ],
+     [
+      "Sleep",
+      "6:29",
+      "6:28"
+     ]
+    ],
+    "highlight": [
+     0
+    ]
+   },
+   {
+    "weight": 2,
+    "element": "text",
+    "inverted": true,
+    "title": "NOW",
+    "content": "Three quiet days. Your resting HR today: 66. Only when it is back at 58 has the work sunk in."
+   }
+  ],
+  "divider": false
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "question": "Am I running more than a month ago?",
+ "frame": {
+  "time": "19:40",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "KM PER WEEK, 8 WEEKS",
+  "title": "5 km more per week than a month ago"
+ },
+ "content": {
+  "element": "bracket_compare",
+  "unit": "km",
+  "values": [
+   20,
+   22,
+   19,
+   23,
+   24,
+   26,
+   27,
+   27
+  ],
+  "marks": [
+   0,
+   10,
+   20,
+   30
+  ],
+  "x": [
+   "W39",
+   "W40",
+   "W41",
+   "W42",
+   "W43",
+   "W44",
+   "W45",
+   "W46"
+  ],
+  "groups": [
+   {
+    "from": 0,
+    "to": 3,
+    "name": "before:"
+   },
+   {
+    "from": 4,
+    "to": 7,
+    "name": "last 4 weeks:"
+   }
+  ]
+ },
+ "sentence": "From 21 to 26 km on average. That is enough, hold it for now."
+}

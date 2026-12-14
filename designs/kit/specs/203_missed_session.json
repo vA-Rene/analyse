@@ -1,0 +1,61 @@
+{
+ "question": "I skipped Tuesday, what now?",
+ "frame": {
+  "time": "07:10",
+  "date": "Wednesday, 18 November",
+  "weather": "7°, rain tomorrow, dry on Friday",
+  "today": "Today: 6 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 0 / 38 km",
+  "energy": "Energy 70"
+ },
+ "header": {
+  "label": "MISSED SESSION",
+  "title": "Move the tempo run to Thursday"
+ },
+ "content": {
+  "element": "missed_session",
+  "move": {
+   "from": 1,
+   "to": 3,
+   "text": "the tempo run moves here"
+  },
+  "days": [
+   {
+    "day": "Mon",
+    "text": "Rest",
+    "state": "done"
+   },
+   {
+    "day": "Tue",
+    "text": "Tempo\n8 km",
+    "state": "missed",
+    "note": "skipped"
+   },
+   {
+    "day": "Wed",
+    "text": "Easy\n6 km",
+    "today": true
+   },
+   {
+    "day": "Thu",
+    "text": "Tempo\n8 km",
+    "state": "changed",
+    "note": "was easy"
+   },
+   {
+    "day": "Fri",
+    "text": "Rest"
+   },
+   {
+    "day": "Sat",
+    "text": "Easy\n8 km"
+   },
+   {
+    "day": "Sun",
+    "text": "Long run\n16 km"
+   }
+  ]
+ },
+ "sentence": "Thursday's easy run is dropped; do not make up the distance."
+}

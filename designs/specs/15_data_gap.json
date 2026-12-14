@@ -1,0 +1,140 @@
+{
+ "question": "How did my resting heart rate change on holiday?",
+ "shows": "Line with a hatched gap: saying what is not known",
+ "athlete": "radfahrer",
+ "date": "2026-08-19",
+ "time": "18:20",
+ "frame": {
+  "time": "18:20",
+  "date": "Wednesday, 19 August",
+  "weather": "24°, sunny, dry",
+  "today": "Day off today",
+  "next": "Next ride tomorrow: 75 min easy",
+  "week": "Week 0.0 h",
+  "energy": "Energy 23"
+ },
+ "header": {
+  "label": "RESTING HR, 5 WEEKS",
+  "title": "I have no data for the holiday itself"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "line",
+    "series": [
+     {
+      "values": [
+       56,
+       56,
+       56,
+       57,
+       56,
+       57,
+       54,
+       58,
+       56,
+       60,
+       59,
+       56,
+       55,
+       55,
+       56,
+       55,
+       56,
+       59,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       61,
+       56,
+       58
+      ]
+     }
+    ],
+    "x": [
+     "16 Jul",
+     "17 Jul",
+     "18 Jul",
+     "19 Jul",
+     "20 Jul",
+     "21 Jul",
+     "22 Jul",
+     "23 Jul",
+     "24 Jul",
+     "25 Jul",
+     "26 Jul",
+     "27 Jul",
+     "28 Jul",
+     "29 Jul",
+     "30 Jul",
+     "31 Jul",
+     "1 Aug",
+     "2 Aug",
+     "3 Aug",
+     "4 Aug",
+     "5 Aug",
+     "6 Aug",
+     "7 Aug",
+     "8 Aug",
+     "9 Aug",
+     "10 Aug",
+     "11 Aug",
+     "12 Aug",
+     "13 Aug",
+     "14 Aug",
+     "15 Aug",
+     "16 Aug",
+     "17 Aug",
+     "18 Aug",
+     "19 Aug"
+    ],
+    "x_show": [
+     0,
+     18,
+     34
+    ],
+    "y": {
+     "min": 51,
+     "max": 64
+    },
+    "annotate": [
+     {
+      "type": "range",
+      "from": 18,
+      "to": 31,
+      "pattern": "hatched",
+      "text": "14 days without watch"
+     }
+    ]
+   },
+   {
+    "weight": 1,
+    "rows": [
+     {
+      "element": "number",
+      "title": "before",
+      "value": "56"
+     },
+     {
+      "element": "number",
+      "title": "since Monday",
+      "value": "58"
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "Before it was 56, since Monday it is 58. What happened in between, I cannot say."
+}

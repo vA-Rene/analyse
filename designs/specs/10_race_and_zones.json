@@ -1,0 +1,68 @@
+{
+ "question": "How was my race today?",
+ "shows": "Key figures and shares: the LLM notices that the zones are wrong",
+ "athlete": "triathlet",
+ "date": "2026-08-30",
+ "time": "17:45",
+ "frame": {
+  "time": "17:45",
+  "date": "Sunday, 30 August",
+  "weather": "23°, sunny, dry",
+  "today": "Middle distance done",
+  "next": "Tomorrow: off",
+  "week": "Week 7.2 h",
+  "energy": "Energy 12"
+ },
+ "header": {
+  "label": "MIDDLE DISTANCE",
+  "title": "Strong race, but your zones are off"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 2,
+    "rows": [
+     {
+      "element": "number",
+      "title": "Finish time",
+      "value": "5:17",
+      "unit": "h"
+     },
+     {
+      "element": "number",
+      "title": "Average HR",
+      "value": "168"
+     }
+    ]
+   },
+   {
+    "weight": 3,
+    "element": "shares",
+    "title": "Time in heart rate zones",
+    "rows": [
+     {
+      "name": "Race",
+      "parts": [
+       {
+        "name": "Zones 1 to 3",
+        "value": 520,
+        "pattern": "white"
+       },
+       {
+        "name": "Zone 4",
+        "value": 9695,
+        "pattern": "gray"
+       },
+       {
+        "name": "Zone 5",
+        "value": 8855,
+        "pattern": "black"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "97 % in zones 4 and 5 over five hours: that does not add up. Check your max heart rate (set to 190)."
+}

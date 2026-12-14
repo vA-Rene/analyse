@@ -1,0 +1,67 @@
+{
+ "question": "How is my weight?",
+ "frame": {
+  "time": "07:15",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 70"
+ },
+ "header": {
+  "label": "WEIGHT",
+  "title": "74.8 kg: down 1.6 kg in eight weeks"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 2,
+    "element": "number_with_spark",
+    "value": "74.8",
+    "unit": "kg",
+    "labels": [
+     "25 Sep",
+     "today"
+    ],
+    "values": [
+     76.4,
+     76.3,
+     76.5,
+     76.1,
+     76.0,
+     75.8,
+     75.9,
+     75.6,
+     75.4,
+     75.5,
+     75.2,
+     75.0,
+     75.1,
+     74.8,
+     74.6,
+     74.8
+    ]
+   },
+   {
+    "weight": 3,
+    "element": "list",
+    "points": [
+     {
+      "sign": "check",
+      "text": "Target range 74 to 75 kg reached"
+     },
+     {
+      "sign": "dot",
+      "text": "About 0.2 kg less per week"
+     },
+     {
+      "sign": "dot",
+      "text": "Lowest so far: 74.6 kg on Wednesday"
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "A slow, steady loss: no need to change anything."
+}

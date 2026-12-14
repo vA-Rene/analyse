@@ -1,0 +1,46 @@
+{
+ "question": "How was my transition?",
+ "frame": {
+  "time": "12:15",
+  "date": "Tuesday, 18 August",
+  "weather": "24°, sunny, dry",
+  "today": "Today: swim 2.5 km",
+  "next": "18:30 at the pool",
+  "week": "Week 3.2 / 11 h",
+  "energy": "Energy 30"
+ },
+ "header": {
+  "label": "BRICK SESSION",
+  "title": "Off the bike and running in 1:48"
+ },
+ "content": {
+  "element": "brick",
+  "parts": [
+   {
+    "sport": "Bike",
+    "distance": "40 km",
+    "min": 74.3,
+    "time": "1:14:20",
+    "lines": [
+     "32.3 km/h",
+     "142 bpm on average"
+    ]
+   },
+   {
+    "name": "Changeover",
+    "change": "1:48"
+   },
+   {
+    "sport": "Run",
+    "distance": "10 km",
+    "min": 49.8,
+    "time": "49:50",
+    "lines": [
+     "4:59 /km",
+     "158 bpm on average"
+    ]
+   }
+  ]
+ },
+ "sentence": "20 s quicker than in July. First run km in 5:12, then steady."
+}

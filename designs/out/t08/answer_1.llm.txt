@@ -1,0 +1,16 @@
+{
+  "question": "Show me my energy levels for the last seven days.",
+  "header": {
+    "label": "ENERGY LAST 7 DAYS",
+    "title": "Average {last_7_days.energy.avg:.0f} points"
+  },
+  "content": {
+    "element": "bars",
+    "title": "Energy level per day",
+    "values": "@last_7_days.daily.energy",
+    "x": "@last_7_days.daily.labels",
+    "show_values": true,
+    "value_format": "{:.0f}"
+  },
+  "sentence": "Your usual energy level is {recovery.energy_usual:.0f}. Keep an eye on your recovery."
+}

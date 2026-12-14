@@ -1,0 +1,63 @@
+{
+ "question": "When do I usually go to bed and is it getting later?",
+ "header": {
+  "label": "BEDTIME TREND",
+  "title": "Usual bedtime 22:38: stable"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "line",
+    "title": "Bedtime, this week",
+    "x": [
+     "Mon",
+     "Tue",
+     "Wed",
+     "Thu"
+    ],
+    "y": {
+     "format": "clock"
+    },
+    "series": [
+     {
+      "values": [
+       22.08,
+       22.7,
+       22.08,
+       22.17
+      ],
+      "points": true
+     }
+    ]
+   },
+   {
+    "weight": 2,
+    "rows": [
+     {
+      "element": "number",
+      "title": "Usual bedtime, this month",
+      "value": "22:38",
+      "unit": ""
+     },
+     {
+      "element": "number",
+      "title": "Usual bedtime, last month",
+      "value": "22:47",
+      "unit": ""
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "Your bedtime averages 22:38 this month, compared to 22:47 last month.",
+ "frame": {
+  "time": "19:40",
+  "date": "Thursday, 19 November",
+  "weather": "",
+  "today": "1 session today",
+  "next": "",
+  "week": "Week 3.6 h",
+  "energy": "Energy 37"
+ }
+}

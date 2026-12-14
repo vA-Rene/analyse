@@ -1,0 +1,97 @@
+{
+ "question": "Did I sleep enough after my hard training days?",
+ "header": {
+  "label": "SLEEP AFTER HARD DAYS",
+  "title": "8.1 h avg: consistent recovery"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "bars",
+    "title": "Sleep per night, this month",
+    "values": [
+     8.22,
+     7.97,
+     7.92,
+     8.42,
+     7.67,
+     8.37,
+     7.88,
+     8.02,
+     8.07,
+     8.4,
+     8.35,
+     7.82,
+     7.58,
+     8.07,
+     8.32,
+     8.32,
+     8.07,
+     7.8,
+     7.97
+    ],
+    "x": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "16",
+     "17",
+     "18",
+     "19"
+    ],
+    "show_values": true,
+    "value_format": "{:.1f}",
+    "y": {
+     "min": 6,
+     "max": 9,
+     "marks": [
+      6,
+      7,
+      8,
+      9
+     ]
+    }
+   },
+   {
+    "weight": 2,
+    "rows": [
+     {
+      "element": "number",
+      "title": "Sleep per night, this month",
+      "value": 8.06,
+      "unit": "h"
+     },
+     {
+      "element": "number",
+      "title": "Usual sleep",
+      "value": 8.05,
+      "unit": "h"
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "Your sleep stayed close to your usual 8.1 h after heavy training days.",
+ "frame": {
+  "time": "19:40",
+  "date": "Thursday, 19 November",
+  "weather": "",
+  "today": "2 sessions today",
+  "next": "",
+  "week": "Week 8.4 h",
+  "energy": "Energy 33"
+ }
+}

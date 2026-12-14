@@ -1,0 +1,46 @@
+{
+ "question": "Am I getting ill?",
+ "frame": {
+  "time": "07:05",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 41"
+ },
+ "header": {
+  "label": "INFECTION CHECK",
+  "title": "Two of three signs are raised: rest today"
+ },
+ "content": {
+  "element": "sick_check",
+  "measures": [
+   {
+    "name": "Resting pulse",
+    "value": "55",
+    "unit": "bpm",
+    "normal": "usual 46 to 51",
+    "text": "4 above",
+    "state": "warn"
+   },
+   {
+    "name": "Breathing",
+    "value": "15.8",
+    "unit": "/min",
+    "normal": "usual 13.0 to 14.5",
+    "text": "1.3 above",
+    "state": "warn"
+   },
+   {
+    "name": "Sleep",
+    "value": "7:10",
+    "unit": "h",
+    "normal": "usual 6:45 to 7:45",
+    "text": "normal",
+    "state": "ok"
+   }
+  ]
+ },
+ "sentence": "If both are still high tomorrow, skip the tempo run too."
+}

@@ -1,0 +1,62 @@
+{
+ "question": "Should I do the long run today or tomorrow?",
+ "shows": "Two boxes side by side, the recommendation with a thick border",
+ "numbers": "made up",
+ "frame": {
+  "time": "08:20",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 34"
+ },
+ "header": {
+  "label": "LONG RUN",
+  "title": "Tomorrow is the better choice"
+ },
+ "content": {
+  "columns": [
+   {
+    "box": true,
+    "element": "list",
+    "title": "TODAY",
+    "points": [
+     {
+      "sign": "warn",
+      "text": "Rain until 18:00"
+     },
+     {
+      "sign": "warn",
+      "text": "Energy 34"
+     },
+     {
+      "sign": "check",
+      "text": "You would have time"
+     }
+    ]
+   },
+   {
+    "box": "thick",
+    "element": "list",
+    "title": "TOMORROW",
+    "points": [
+     {
+      "sign": "check",
+      "text": "dry, 8°"
+     },
+     {
+      "sign": "check",
+      "text": "after a day off"
+     },
+     {
+      "sign": "check",
+      "text": "best window 9:00 to 12:00"
+     }
+    ]
+   }
+  ],
+  "divider": false
+ },
+ "sentence": "Rest today, head out at 9:00 tomorrow."
+}

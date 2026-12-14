@@ -1,0 +1,57 @@
+{
+ "question": "Can I go out right now?",
+ "frame": {
+  "time": "14:35",
+  "date": "Friday, 20 November",
+  "weather": "6°, showers, dry gap from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 15:50",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "RAIN, NEXT TWO HOURS",
+  "title": "Wait 25 minutes, then 50 minutes dry"
+ },
+ "content": {
+  "element": "rain_radar_bars",
+  "step_min": 5,
+  "levels": [
+   {
+    "value": 0.5,
+    "name": "light"
+   },
+   {
+    "value": 2.5,
+    "name": "heavy"
+   }
+  ],
+  "values": [
+   1.8,
+   2.2,
+   2.6,
+   1.9,
+   0.8,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0.4,
+   1.1,
+   1.8,
+   2.4,
+   2.8,
+   2.1,
+   1.5,
+   1.0,
+   0.6
+  ]
+ },
+ "sentence": "Start at 15:00 and the 8 km fit in before the next shower."
+}

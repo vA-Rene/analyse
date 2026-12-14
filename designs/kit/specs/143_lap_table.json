@@ -1,0 +1,62 @@
+{
+ "question": "How even were my lengths?",
+ "frame": {
+  "time": "19:45",
+  "date": "Tuesday, 18 August",
+  "weather": "24°, sunny, dry",
+  "today": "Today: swim done",
+  "next": "Tomorrow: bike 2 h easy",
+  "week": "Week 4.0 / 11 h",
+  "energy": "Energy 44"
+ },
+ "header": {
+  "label": "250 M TEST, 25 M POOL, 4:24",
+  "title": "Each length slower, five more strokes"
+ },
+ "content": {
+  "element": "lap_table",
+  "lengths": [
+   [
+    24.8,
+    17
+   ],
+   [
+    25.1,
+    17
+   ],
+   [
+    25.4,
+    18
+   ],
+   [
+    25.9,
+    18
+   ],
+   [
+    26.2,
+    19
+   ],
+   [
+    26.4,
+    19
+   ],
+   [
+    26.9,
+    20
+   ],
+   [
+    27.3,
+    21
+   ],
+   [
+    27.8,
+    21
+   ],
+   [
+    28.4,
+    22
+   ]
+  ]
+ },
+ "sentence": "Your stroke shortens as you tire: from 17 strokes to 22."
+}

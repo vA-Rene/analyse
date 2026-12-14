@@ -1,0 +1,65 @@
+{
+ "question": "How did my swim go?",
+ "frame": {
+  "time": "19:45",
+  "date": "Tuesday, 18 August",
+  "weather": "24°, sunny, dry",
+  "today": "Today: swim done",
+  "next": "Tomorrow: bike 2 h easy",
+  "week": "Week 4.0 / 11 h",
+  "energy": "Energy 44"
+ },
+ "header": {
+  "label": "SWIM, 1.5 KM, PACE PER 100 M",
+  "title": "Main set faded from 1:48 to 1:55"
+ },
+ "content": {
+  "element": "swim_pace_bars",
+  "y": {
+   "min": 95,
+   "max": 140,
+   "marks": [
+    100,
+    120,
+    140
+   ]
+  },
+  "sets": [
+   {
+    "name": "Warm-up 400 m",
+    "paces": [
+     125,
+     123,
+     122,
+     122
+    ],
+    "rest_after": 60
+   },
+   {
+    "name": "Main set 8 × 100 m, 20 s rest",
+    "paces": [
+     108,
+     107,
+     108,
+     109,
+     110,
+     112,
+     113,
+     115
+    ],
+    "rest": 20,
+    "rest_after": 45,
+    "pattern": "black"
+   },
+   {
+    "name": "Cool-down 300 m",
+    "paces": [
+     128,
+     130,
+     131
+    ]
+   }
+  ]
+ },
+ "sentence": "The first four were even. Take 30 s rest to hold 1:48 for all eight."
+}

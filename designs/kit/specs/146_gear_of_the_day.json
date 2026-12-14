@@ -1,0 +1,26 @@
+{
+ "question": "What did I ride today?",
+ "frame": {
+  "time": "14:30",
+  "date": "Saturday, 6 June",
+  "weather": "19°, sunny, wind from the west",
+  "today": "Today: 3 h endurance",
+  "next": "Start 10:00",
+  "week": "Week 5.5 / 9 h",
+  "energy": "Energy 38"
+ },
+ "header": {
+  "label": "TODAY'S RIDE",
+  "title": "The gravel bike: 620 km until the chain is due"
+ },
+ "content": {
+  "element": "gear_of_the_day",
+  "kind": "bike",
+  "name": "Gravel bike",
+  "today": "Today 68 km in 3:02 h",
+  "total": 4380,
+  "limit": 5000,
+  "limit_text": "new chain at"
+ },
+ "sentence": "About five weeks at your pace. I will remind you at 4,800 km."
+}

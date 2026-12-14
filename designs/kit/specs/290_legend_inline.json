@@ -1,0 +1,93 @@
+{
+ "question": "How have my hours per sport changed?",
+ "frame": {
+  "time": "20:15",
+  "date": "Tuesday, 18 August",
+  "weather": "24°, sunny, dry",
+  "today": "Today: swim 2.5 km",
+  "next": "18:30 at the pool",
+  "week": "Week 3.2 / 11 h",
+  "energy": "Energy 48"
+ },
+ "header": {
+  "label": "HOURS PER WEEK, 10 WEEKS",
+  "title": "Bike hours climb, swimming stays flat"
+ },
+ "content": {
+  "element": "legend_inline",
+  "x": [
+   "W24",
+   "W25",
+   "W26",
+   "W27",
+   "W28",
+   "W29",
+   "W30",
+   "W31",
+   "W32",
+   "W33"
+  ],
+  "y": {
+   "min": 0,
+   "max": 6.5,
+   "marks": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "format": "{:.0f}",
+   "unit": "h"
+  },
+  "series": [
+   {
+    "name": "Bike",
+    "values": [
+     3.0,
+     3.5,
+     3.5,
+     4.0,
+     4.5,
+     4.0,
+     5.0,
+     5.5,
+     5.5,
+     6.0
+    ]
+   },
+   {
+    "name": "Run",
+    "values": [
+     2.5,
+     2.5,
+     3.0,
+     2.5,
+     3.0,
+     3.0,
+     2.5,
+     3.0,
+     3.5,
+     3.0
+    ],
+    "style": "thin"
+   },
+   {
+    "name": "Swim",
+    "values": [
+     2.0,
+     1.5,
+     2.0,
+     2.0,
+     1.5,
+     2.0,
+     2.0,
+     1.5,
+     2.0,
+     2.0
+    ],
+    "style": "dotted"
+   }
+  ]
+ },
+ "sentence": "The bike doubled from 3 to 6 hours, swimming stayed at about 2."
+}

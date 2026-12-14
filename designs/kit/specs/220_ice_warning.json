@@ -1,0 +1,56 @@
+{
+ "question": "Will it be slippery tomorrow morning?",
+ "frame": {
+  "time": "21:10",
+  "date": "Friday, 20 November",
+  "weather": "3°, clear night ahead",
+  "today": "Today: 8 km easy",
+  "next": "Tomorrow 7:00: 12 km easy",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 58"
+ },
+ "header": {
+  "label": "TONIGHT, HOUR BY HOUR",
+  "title": "Frost from 1:00 to 8:00, down to −3°"
+ },
+ "content": {
+  "element": "ice_warning",
+  "x": [
+   "18:00",
+   "19:00",
+   "20:00",
+   "21:00",
+   "22:00",
+   "23:00",
+   "0:00",
+   "1:00",
+   "2:00",
+   "3:00",
+   "4:00",
+   "5:00",
+   "6:00",
+   "7:00",
+   "8:00",
+   "9:00"
+  ],
+  "values": [
+   4,
+   3,
+   3,
+   2,
+   2,
+   1,
+   0.5,
+   -0.5,
+   -1,
+   -2,
+   -2.5,
+   -3,
+   -3,
+   -2,
+   -0.5,
+   1
+  ]
+ },
+ "sentence": "At 7:00 it is −2° after a wet day: bridges will be icy."
+}

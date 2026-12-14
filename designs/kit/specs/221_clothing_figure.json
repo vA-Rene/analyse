@@ -1,0 +1,53 @@
+{
+ "question": "What do I wear?",
+ "frame": {
+  "time": "15:05",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "CLOTHING FOR 6° AND WIND",
+  "title": "Long sleeve, vest and gloves"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 4,
+    "element": "clothing_figure",
+    "layers": [
+     {
+      "part": "head",
+      "text": "Headband",
+      "sub": "thin, over the ears"
+     },
+     {
+      "part": "torso",
+      "text": "Long sleeve + vest",
+      "sub": "east wind"
+     },
+     {
+      "part": "hands",
+      "text": "Thin gloves",
+      "sub": "off after 2 km"
+     },
+     {
+      "part": "legs",
+      "text": "Long tights"
+     }
+    ]
+   },
+   {
+    "weight": 1,
+    "element": "number",
+    "title": "Feels like",
+    "value": "1°",
+    "sub": "air 6°"
+   }
+  ]
+ },
+ "sentence": "You will be warm after ten minutes, so leave the jacket."
+}

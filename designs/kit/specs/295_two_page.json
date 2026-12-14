@@ -1,0 +1,59 @@
+{
+ "question": "How was my week and what comes next?",
+ "frame": {
+  "time": "19:40",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "WEEK IN REVIEW",
+  "title": "This week went to plan"
+ },
+ "content": {
+  "element": "two_page",
+  "page": 1,
+  "pages": 2,
+  "next": "Button 2: the plan for next week",
+  "child": {
+   "element": "table",
+   "size": "normal",
+   "first_bold": true,
+   "columns": [
+    {
+     "name": "Day",
+     "width": 1
+    },
+    {
+     "name": "Session",
+     "width": 4
+    },
+    {
+     "name": "Result",
+     "width": 2,
+     "align": "r"
+    }
+   ],
+   "rows": [
+    [
+     "Tue",
+     "6 km easy",
+     "5:55 /km"
+    ],
+    [
+     "Thu",
+     "12 km with 4 × 1 km",
+     "5:02 /km in reps"
+    ],
+    [
+     "Sat",
+     "7 km easy",
+     "planned"
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "question": "How much climbing was that at the training camp?",
+ "shows": "Metres climbed as mountains",
+ "numbers": "made up",
+ "frame": {
+  "time": "09:30",
+  "date": "Saturday, 6 June",
+  "weather": "19°, sunny, wind from the west",
+  "today": "Today: 3 h endurance",
+  "next": "Start 10:00",
+  "week": "Week 5.5 / 9 h",
+  "energy": "Energy 22"
+ },
+ "header": {
+  "label": "MALLORCA IN METRES CLIMBED",
+  "title": "5,109 m of climbing: 1.7 times the Zugspitze"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "mountain",
+    "value": 5109,
+    "summit": 2962,
+    "name": "Zugspitze"
+   },
+   {
+    "weight": 1,
+    "rows": [
+     {
+      "element": "number",
+      "title": "in 8 days",
+      "value": "5,109"
+     },
+     {
+      "element": "number",
+      "title": "normal week",
+      "value": "276"
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "That is what you usually ride in four months."
+}

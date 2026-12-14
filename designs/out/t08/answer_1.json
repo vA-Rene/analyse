@@ -1,0 +1,41 @@
+{
+ "question": "Show me my energy levels for the last seven days.",
+ "header": {
+  "label": "ENERGY LAST 7 DAYS",
+  "title": "Average 13 points"
+ },
+ "content": {
+  "element": "bars",
+  "title": "Energy, end of day, last 7 days",
+  "values": [
+   11,
+   9,
+   17,
+   21,
+   14,
+   8,
+   11
+  ],
+  "x": [
+   "Fri",
+   "Sat",
+   "Sun",
+   "Mon",
+   "Tue",
+   "Wed",
+   "Thu"
+  ],
+  "show_values": true,
+  "value_format": "{:.0f}"
+ },
+ "sentence": "Your usual energy level is 14. Keep an eye on your recovery.",
+ "frame": {
+  "time": "19:40",
+  "date": "Thursday, 19 November",
+  "weather": "",
+  "today": "1 session today",
+  "next": "",
+  "week": "Week 3.2 h",
+  "energy": "Energy 11"
+ }
+}

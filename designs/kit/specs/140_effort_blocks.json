@@ -1,0 +1,53 @@
+{
+ "question": "Which session was the heaviest?",
+ "frame": {
+  "time": "19:10",
+  "date": "Sunday, 22 November",
+  "weather": "4°, clear, dry all day",
+  "today": "Today: done",
+  "next": "Next run on Tuesday",
+  "week": "Week 42 / 40 km",
+  "energy": "Energy 41"
+ },
+ "header": {
+  "label": "THIS WEEK, LOAD PER SESSION",
+  "title": "Saturday's long run was the heaviest"
+ },
+ "content": {
+  "element": "effort_blocks",
+  "title": "width: duration, height: intensity, number: load",
+  "sessions": [
+   {
+    "day": "Mon",
+    "name": "Easy",
+    "min": 40,
+    "intensity": 0.5
+   },
+   {
+    "day": "Wed",
+    "name": "Intervals",
+    "min": 50,
+    "intensity": 0.9
+   },
+   {
+    "day": "Thu",
+    "name": "Easy",
+    "min": 35,
+    "intensity": 0.55
+   },
+   {
+    "day": "Sat",
+    "name": "Long run",
+    "min": 95,
+    "intensity": 0.65
+   },
+   {
+    "day": "Sun",
+    "name": "Jog",
+    "min": 25,
+    "intensity": 0.4
+   }
+  ]
+ },
+ "sentence": "Wednesday was harder per minute, Saturday cost more in total."
+}

@@ -1,0 +1,59 @@
+{
+ "question": "How did I sleep?",
+ "frame": {
+  "time": "07:05",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 60"
+ },
+ "header": {
+  "label": "SLEEP",
+  "title": "No sleep data for last night"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "bars",
+    "title": "The five nights before",
+    "values": [
+     7.0,
+     6.8,
+     6.9,
+     7.1,
+     6.7
+    ],
+    "show_values": true,
+    "value_format": "h:mm",
+    "x": [
+     "Sat",
+     "Sun",
+     "Mon",
+     "Tue",
+     "Wed"
+    ],
+    "y": {
+     "min": 5,
+     "max": 8,
+     "marks": [
+      5,
+      6,
+      7
+     ],
+     "unit": "h"
+    }
+   },
+   {
+    "weight": 2,
+    "element": "empty_state",
+    "title": "Last night",
+    "what": "No data",
+    "reason": "The watch was on the charger from 22:10 to 06:40."
+   }
+  ]
+ },
+ "sentence": "The five nights before averaged 6:54 h."
+}

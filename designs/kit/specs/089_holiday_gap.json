@@ -1,0 +1,73 @@
+{
+ "question": "For which days is there no data?",
+ "frame": {
+  "time": "19:40",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "RESTING HEART RATE IN OCTOBER",
+  "title": "No data on 10 days: 10 to 18 and 27 October"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "holiday_gap",
+    "start_weekday": 3,
+    "days": 31,
+    "values": {
+     "1": 49,
+     "2": 50,
+     "3": 51,
+     "4": 48,
+     "5": 49,
+     "6": 50,
+     "7": 51,
+     "8": 48,
+     "9": 49,
+     "19": 48,
+     "20": 47,
+     "21": 46,
+     "22": 48,
+     "23": 47,
+     "24": 46,
+     "25": 48,
+     "26": 47,
+     "28": 48,
+     "29": 47,
+     "30": 46,
+     "31": 48
+    },
+    "missing_text": "watch not worn",
+    "value_text": "resting HR"
+   },
+   {
+    "weight": 2,
+    "element": "list",
+    "size": "small",
+    "points": [
+     {
+      "sign": "dot",
+      "lead": "Before:",
+      "text": "48 to 51 bpm"
+     },
+     {
+      "sign": "dot",
+      "lead": "After:",
+      "text": "46 to 48 bpm"
+     },
+     {
+      "sign": "warn",
+      "text": "What happened in between is unknown"
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "Lower after the holiday, but the days in between are missing."
+}

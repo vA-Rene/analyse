@@ -1,0 +1,24 @@
+{
+ "question": "What was my hardest ride in the last four weeks?",
+ "header": {
+  "label": "LAST 28 DAYS",
+  "title": "19.5 km on 2026-10-25"
+ },
+ "content": {
+  "element": "number",
+  "title": "Longest ride, last 28 days",
+  "value": 19.5,
+  "unit": "km",
+  "sub": "Duration: 40 min, Load: 43"
+ },
+ "sentence": "Your longest ride in the last 28 days was on 2026-10-25 with 19.5 km.",
+ "frame": {
+  "time": "19:40",
+  "date": "Thursday, 19 November",
+  "weather": "",
+  "today": "0 sessions today",
+  "next": "",
+  "week": "Week 0.0 h",
+  "energy": "Energy 32"
+ }
+}

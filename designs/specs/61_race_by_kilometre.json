@@ -1,0 +1,99 @@
+{
+ "question": "Where did I lose time in the half marathon?",
+ "shows": "21 bars with two brackets: start and fade",
+ "numbers": "made up",
+ "frame": {
+  "time": "15:30",
+  "date": "Sunday, 18 October",
+  "weather": "13°, sunny, dry",
+  "today": "Half marathon done",
+  "next": "Tomorrow: off",
+  "week": "Week 42 km",
+  "energy": "Energy 31"
+ },
+ "header": {
+  "label": "KILOMETRE BY KILOMETRE",
+  "right": "tall bar = slower",
+  "title": "Out too fast, paid the price from km 17"
+ },
+ "content": {
+  "element": "bars",
+  "values": [
+   262,
+   264,
+   266,
+   270,
+   272,
+   273,
+   274,
+   274,
+   275,
+   275,
+   276,
+   276,
+   277,
+   277,
+   278,
+   279,
+   284,
+   288,
+   291,
+   293,
+   288
+  ],
+  "x": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21"
+  ],
+  "x_show": [
+   0,
+   4,
+   9,
+   14,
+   20
+  ],
+  "y": {
+   "min": 255,
+   "max": 298,
+   "marks": [
+    260,
+    280
+   ],
+   "format": "m:ss"
+  },
+  "annotate": [
+   {
+    "type": "range",
+    "from": 0,
+    "to": 2,
+    "text": "too fast"
+   },
+   {
+    "type": "range",
+    "from": 16,
+    "to": 20,
+    "text": "fade"
+   }
+  ]
+ },
+ "sentence": "The first three kilometres were 12 seconds faster than your average of 4:36."
+}

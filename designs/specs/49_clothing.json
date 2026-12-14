@@ -1,0 +1,59 @@
+{
+ "question": "What do I wear for my run?",
+ "shows": "Two temperatures and a checklist",
+ "numbers": "made up",
+ "frame": {
+  "time": "17:05",
+  "date": "Tuesday, 12 January",
+  "weather": "2°, clear, wind 20 km/h",
+  "today": "Today: 10 km easy",
+  "next": "Start 17:30",
+  "week": "Week 8 / 35 km",
+  "energy": "Energy 66"
+ },
+ "header": {
+  "label": "OUTSIDE NOW",
+  "title": "Cold and windy: one more layer"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 1,
+    "rows": [
+     {
+      "element": "number",
+      "title": "Temperature",
+      "value": "2°"
+     },
+     {
+      "element": "number",
+      "title": "feels like",
+      "value": "−3°"
+     }
+    ]
+   },
+   {
+    "weight": 3,
+    "element": "list",
+    "points": [
+     {
+      "sign": "check",
+      "text": "Long tights, long sleeve, wind jacket"
+     },
+     {
+      "sign": "check",
+      "text": "Gloves and headband"
+     },
+     {
+      "sign": "check",
+      "text": "Headlamp: it is already dark"
+     },
+     {
+      "sign": "open",
+      "text": "Take the first 10 minutes slowly"
+     }
+    ]
+   }
+  ]
+ }
+}

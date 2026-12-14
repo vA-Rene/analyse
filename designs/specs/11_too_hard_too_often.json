@@ -1,0 +1,67 @@
+{
+ "question": "Do I ride hard too often?",
+ "shows": "Two 100 % bars compared",
+ "athlete": "radfahrer",
+ "date": "2026-06-28",
+ "time": "21:05",
+ "frame": {
+  "time": "21:05",
+  "date": "Sunday, 28 June",
+  "weather": "22°, clear, dry",
+  "today": "Today: 2.0 h ridden",
+  "next": "Next ride Tuesday: 90 min",
+  "week": "Week 6.4 h",
+  "energy": "Energy 7"
+ },
+ "header": {
+  "label": "INTENSITY, LAST 4 WEEKS",
+  "title": "82 % of your time is in the middle zone"
+ },
+ "content": {
+  "element": "shares",
+  "rows": [
+   {
+    "name": "June",
+    "parts": [
+     {
+      "name": "easy (zones 1 and 2)",
+      "value": 9130,
+      "pattern": "white"
+     },
+     {
+      "name": "moderate (zone 3)",
+      "value": 41355,
+      "pattern": "gray"
+     },
+     {
+      "name": "hard (zones 4 and 5)",
+      "value": 0,
+      "pattern": "black"
+     }
+    ],
+    "highlight": true
+   },
+   {
+    "name": "Jan to Mar",
+    "parts": [
+     {
+      "name": "easy (zones 1 and 2)",
+      "value": 36605,
+      "pattern": "white"
+     },
+     {
+      "name": "moderate (zone 3)",
+      "value": 82785,
+      "pattern": "gray"
+     },
+     {
+      "name": "hard (zones 4 and 5)",
+      "value": 2530,
+      "pattern": "black"
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "Zone 3 is too hard to recover and too easy to be a stimulus. Rule of thumb: about 80 % easy, you are at 18 %."
+}

@@ -1,0 +1,67 @@
+{
+ "question": "What are my training paces?",
+ "frame": {
+  "time": "19:40",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "TRAINING PACES",
+  "right": "from your 10 km in 44:10",
+  "title": "Five paces, from 5:55 down to 3:45 per km"
+ },
+ "content": {
+  "element": "pace_bands",
+  "axis": {
+   "from": 400,
+   "to": 180,
+   "marks": [
+    390,
+    360,
+    330,
+    300,
+    270,
+    240,
+    210
+   ],
+   "unit": "min/km"
+  },
+  "bands": [
+   {
+    "name": "Easy",
+    "from": 355,
+    "to": 320,
+    "pattern": "light"
+   },
+   {
+    "name": "Marathon",
+    "from": 300,
+    "to": 290,
+    "pattern": "dots"
+   },
+   {
+    "name": "Threshold",
+    "from": 275,
+    "to": 265,
+    "pattern": "hatched"
+   },
+   {
+    "name": "Interval",
+    "from": 250,
+    "to": 242,
+    "pattern": "gray"
+   },
+   {
+    "name": "Repetition",
+    "from": 232,
+    "to": 225,
+    "pattern": "black"
+   }
+  ]
+ },
+ "sentence": "Four out of five of your kilometres belong in the easy band."
+}

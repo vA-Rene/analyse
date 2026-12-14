@@ -1,0 +1,36 @@
+{
+ "question": "How many lengths was that?",
+ "frame": {
+  "time": "20:05",
+  "date": "Tuesday, 18 August",
+  "weather": "24°, sunny, dry",
+  "today": "Today: swim 2.5 km",
+  "next": "18:30 at the pool",
+  "week": "Week 3.2 / 11 h",
+  "energy": "Energy 36"
+ },
+ "header": {
+  "label": "SWIM IN THE 25 M POOL",
+  "title": "40 lengths: 1,000 m in three sets"
+ },
+ "content": {
+  "element": "pool_lanes",
+  "pool": 25,
+  "sets": [
+   {
+    "name": "easy",
+    "lengths": 8
+   },
+   {
+    "name": "steady",
+    "lengths": 24,
+    "main": true
+   },
+   {
+    "name": "easy",
+    "lengths": 8
+   }
+  ]
+ },
+ "sentence": "Each stroke is one length, the thick ones are the main set."
+}

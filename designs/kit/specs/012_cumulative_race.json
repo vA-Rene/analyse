@@ -1,0 +1,78 @@
+{
+ "question": "Am I ahead of last year?",
+ "frame": {
+  "time": "09:10",
+  "date": "Sunday, 1 November",
+  "weather": "8°, fog, dry until the evening",
+  "today": "Today: rest day",
+  "next": "Next: 10 km easy on Monday",
+  "week": "Week 38 / 40 km",
+  "energy": "Energy 70"
+ },
+ "header": {
+  "label": "RUNNING KILOMETRES, RUNNING TOTAL",
+  "title": "375 km ahead of last year"
+ },
+ "content": {
+  "element": "cumulative_race",
+  "x": [
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct",
+   "Nov",
+   "Dec"
+  ],
+  "unit": "km",
+  "this": {
+   "name": "2026",
+   "values": [
+    120,
+    130,
+    150,
+    160,
+    170,
+    150,
+    160,
+    175,
+    180,
+    170
+   ]
+  },
+  "last": {
+   "name": "2025",
+   "values": [
+    80,
+    90,
+    110,
+    120,
+    130,
+    140,
+    120,
+    130,
+    140,
+    130,
+    120,
+    100
+   ]
+  },
+  "y": {
+   "min": 0,
+   "max": 2000,
+   "marks": [
+    0,
+    1000,
+    2000
+   ],
+   "format": "{:,.0f}",
+   "unit": "km"
+  }
+ },
+ "sentence": "1,565 km by the end of October, on course for about 1,880."
+}

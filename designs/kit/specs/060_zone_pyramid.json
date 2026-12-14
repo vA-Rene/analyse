@@ -1,0 +1,72 @@
+{
+ "question": "Is my training pyramid-shaped?",
+ "frame": {
+  "time": "19:40",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "TIME IN HEART RATE ZONES, LAST 4 WEEKS",
+  "title": "No pyramid: zone 3 is wider than zone 1"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "zone_pyramid",
+    "zones": [
+     {
+      "name": "Zone 1",
+      "value": 135,
+      "text": "2:15 h, 26 %"
+     },
+     {
+      "name": "Zone 2",
+      "value": 185,
+      "text": "3:05 h, 35 %"
+     },
+     {
+      "name": "Zone 3",
+      "value": 160,
+      "text": "2:40 h, 30 %"
+     },
+     {
+      "name": "Zone 4",
+      "value": 35,
+      "text": "0:35 h, 7 %"
+     },
+     {
+      "name": "Zone 5",
+      "value": 10,
+      "text": "0:10 h, 2 %"
+     }
+    ]
+   },
+   {
+    "weight": 2,
+    "element": "list",
+    "size": "small",
+    "points": [
+     {
+      "sign": "dot",
+      "lead": "Dotted:",
+      "text": "the shape a pyramid would have"
+     },
+     {
+      "sign": "warn",
+      "text": "Zone 3 takes 30 %: too hard to recover, too easy to get faster"
+     },
+     {
+      "sign": "open",
+      "text": "Move one hour from zone 3 to zone 1"
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "Run the easy days slower and the pyramid returns."
+}

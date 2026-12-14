@@ -1,0 +1,52 @@
+{
+ "question": "How do I pace the race?",
+ "frame": {
+  "time": "07:30",
+  "date": "Sunday, 14 March",
+  "weather": "8°, dry, light wind",
+  "today": "Today: half marathon",
+  "next": "Start at 10:00",
+  "week": "Week 12 / 33 km",
+  "energy": "Energy 81"
+ },
+ "header": {
+  "label": "RACE PLAN, HALF MARATHON",
+  "right": "target pace per km",
+  "title": "Goal 1:35:00: start at 4:38, finish at 4:20"
+ },
+ "content": {
+  "element": "race_plan_strip",
+  "total": 21.1,
+  "sections": [
+   {
+    "to": 5,
+    "pace": "4:38",
+    "text": "hold back",
+    "pattern": "light",
+    "clock": "23:10"
+   },
+   {
+    "to": 15,
+    "pace": "4:30",
+    "text": "steady, find a group",
+    "pattern": "hatched",
+    "clock": "1:08:10"
+   },
+   {
+    "to": 18,
+    "pace": "4:28",
+    "text": "push",
+    "pattern": "gray",
+    "clock": "1:21:34"
+   },
+   {
+    "to": 21.1,
+    "pace": "4:20",
+    "text": "all you have",
+    "pattern": "black",
+    "clock": "1:35:00"
+   }
+  ]
+ },
+ "sentence": "The first 5 km must feel too easy."
+}

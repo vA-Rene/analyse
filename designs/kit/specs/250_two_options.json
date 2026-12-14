@@ -1,0 +1,59 @@
+{
+ "question": "Short and hard, or long and easy?",
+ "frame": {
+  "time": "16:20",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "YOUR CHOICE",
+  "title": "Both work today, long and easy fits better"
+ },
+ "content": {
+  "element": "two_options",
+  "options": [
+   {
+    "name": "Short and hard",
+    "detail": "6 x 800 m at 4:40 /km, 45 minutes",
+    "effects": [
+     {
+      "sign": "plus",
+      "text": "Builds speed for the 10 km"
+     },
+     {
+      "sign": "minus",
+      "text": "Two easy days needed after"
+     },
+     {
+      "sign": "minus",
+      "text": "Energy is only 62 today"
+     }
+    ]
+   },
+   {
+    "name": "Long and easy",
+    "pick": true,
+    "detail": "10 km at 6:10 /km, 62 minutes",
+    "effects": [
+     {
+      "sign": "plus",
+      "text": "Fills the week: 28 of 25 km"
+     },
+     {
+      "sign": "plus",
+      "text": "Fresh again by tomorrow"
+     },
+     {
+      "sign": "minus",
+      "text": "No pace work this week"
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "My pick is long and easy. The decision stays with you."
+}

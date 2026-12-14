@@ -1,0 +1,64 @@
+{
+ "question": "How do I ride in this wind today?",
+ "shows": "Compass with wind direction and recommended heading",
+ "numbers": "made up",
+ "frame": {
+  "time": "09:40",
+  "date": "Saturday, 6 June",
+  "weather": "19°, sunny, wind from the west",
+  "today": "Today: 3 h endurance",
+  "next": "Start 10:00",
+  "week": "Week 5.5 / 9 h",
+  "energy": "Energy 55"
+ },
+ "header": {
+  "label": "WIND TODAY",
+  "title": "Into the wind first, pushed on the way back"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 2,
+    "element": "compass",
+    "wind_from": 265,
+    "heading": 265
+   },
+   {
+    "weight": 1,
+    "rows": [
+     {
+      "element": "number",
+      "title": "Wind from west",
+      "value": "24",
+      "unit": "km/h"
+     },
+     {
+      "element": "number",
+      "title": "Gusts up to",
+      "value": "45"
+     }
+    ]
+   },
+   {
+    "weight": 2,
+    "element": "list",
+    "points": [
+     {
+      "sign": "dot",
+      "lead": "Arrow:",
+      "text": "wind"
+     },
+     {
+      "sign": "dot",
+      "lead": "Dots:",
+      "text": "your way out"
+     },
+     {
+      "sign": "warn",
+      "text": "It gets rough on open hilltops"
+     }
+    ]
+   }
+  ]
+ }
+}

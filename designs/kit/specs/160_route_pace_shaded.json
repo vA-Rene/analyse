@@ -1,0 +1,173 @@
+{
+ "question": "Where was I fast?",
+ "frame": {
+  "time": "18:50",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 40"
+ },
+ "header": {
+  "label": "TODAY'S RUN, 8.4 KM",
+  "title": "Fast along the river, slow up the hill"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "route_pace_shaded",
+    "points": [
+     [
+      5.6,
+      0.0
+     ],
+     [
+      5.95,
+      0.67
+     ],
+     [
+      5.33,
+      1.18
+     ],
+     [
+      3.95,
+      1.5
+     ],
+     [
+      2.4,
+      1.67
+     ],
+     [
+      1.1,
+      1.78
+     ],
+     [
+      0.0,
+      1.88
+     ],
+     [
+      -1.24,
+      1.95
+     ],
+     [
+      -2.8,
+      1.94
+     ],
+     [
+      -4.36,
+      1.75
+     ],
+     [
+      -5.33,
+      1.33
+     ],
+     [
+      -5.4,
+      0.71
+     ],
+     [
+      -4.8,
+      0.0
+     ],
+     [
+      -4.09,
+      -0.67
+     ],
+     [
+      -3.67,
+      -1.18
+     ],
+     [
+      -3.4,
+      -1.5
+     ],
+     [
+      -2.8,
+      -1.67
+     ],
+     [
+      -1.6,
+      -1.78
+     ],
+     [
+      -0.0,
+      -1.88
+     ],
+     [
+      1.45,
+      -1.95
+     ],
+     [
+      2.4,
+      -1.94
+     ],
+     [
+      3.0,
+      -1.75
+     ],
+     [
+      3.67,
+      -1.33
+     ],
+     [
+      4.65,
+      -0.71
+     ],
+     [
+      5.6,
+      -0.0
+     ]
+    ],
+    "pace": [
+     342,
+     338,
+     330,
+     318,
+     306,
+     300,
+     298,
+     301,
+     304,
+     312,
+     330,
+     340,
+     345,
+     350,
+     356,
+     368,
+     376,
+     380,
+     372,
+     358,
+     348,
+     344,
+     340,
+     338
+    ]
+   },
+   {
+    "weight": 2,
+    "element": "list",
+    "points": [
+     {
+      "sign": "dot",
+      "lead": "River:",
+      "text": "around 5:00"
+     },
+     {
+      "sign": "dot",
+      "lead": "Hill:",
+      "text": "above 6:00"
+     },
+     {
+      "sign": "check",
+      "text": "Even on the way home"
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "The line is thicker where you ran faster."
+}

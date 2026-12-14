@@ -1,0 +1,56 @@
+{
+ "question": "What is going on with my shin, and what do I do now?",
+ "shows": "Body figure with a marked spot, the plan beside it",
+ "numbers": "made up",
+ "frame": {
+  "time": "20:15",
+  "date": "Tuesday, 18 August",
+  "weather": "24°, sunny, dry",
+  "today": "Today: swim 2.5 km",
+  "next": "18:30 at the pool",
+  "week": "Week 3.2 / 11 h",
+  "energy": "Energy 48"
+ },
+ "header": {
+  "label": "FROM YOUR NOTE ON MONDAY",
+  "title": "Left shin: three more days without running"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 2,
+    "element": "body",
+    "annotate": [
+     {
+      "part": "shin_l",
+      "text": "Shin",
+      "sub": "since Monday"
+     }
+    ]
+   },
+   {
+    "weight": 3,
+    "element": "list",
+    "points": [
+     {
+      "sign": "warn",
+      "text": "Run km tripled within four weeks"
+     },
+     {
+      "sign": "check",
+      "text": "Bike and swim without pain"
+     },
+     {
+      "sign": "open",
+      "text": "Run test on Monday: 15 minutes, flat"
+     },
+     {
+      "sign": "open",
+      "text": "If it gets worse: see a doctor"
+     }
+    ]
+   }
+  ],
+  "divider": false
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "question": "Tell me something I do not know.",
+ "frame": {
+  "time": "20:05",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "DID YOU KNOW",
+  "title": "Five and a half days of running"
+ },
+ "content": {
+  "element": "fun_fact",
+  "value": "133",
+  "unit": "hours",
+  "text": "You have spent 133 hours running this year.",
+  "sub": "That is five and a half full days and nights on your feet, spread over 172 runs."
+ },
+ "sentence": "Most of it, 121 hours, was at an easy pace."
+}

@@ -1,0 +1,55 @@
+{
+ "question": "How much have I drunk?",
+ "frame": {
+  "time": "15:40",
+  "date": "Tuesday, 18 August",
+  "weather": "24°, sunny, dry",
+  "today": "Today: swim 2.5 km",
+  "next": "18:30 at the pool",
+  "week": "Week 3.2 / 11 h",
+  "energy": "Energy 48"
+ },
+ "header": {
+  "label": "FROM YOUR NOTES",
+  "title": "1.4 of 2.5 litres so far"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 2,
+    "element": "water_glass",
+    "value": 1.4,
+    "goal": 2.5,
+    "max": 2.75,
+    "marks": [
+     0.5,
+     1,
+     1.5,
+     2,
+     2.5
+    ],
+    "text": "1.4 l",
+    "goal_text": "goal 2.5 l"
+   },
+   {
+    "weight": 3,
+    "element": "list",
+    "points": [
+     {
+      "sign": "dot",
+      "text": "07:30: 0.4 l with breakfast"
+     },
+     {
+      "sign": "dot",
+      "text": "10:15: 0.5 l at the desk"
+     },
+     {
+      "sign": "dot",
+      "text": "13:00: 0.5 l at lunch"
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "At 24° and with a swim tonight: another litre before 18:30."
+}

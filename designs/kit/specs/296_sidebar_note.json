@@ -1,0 +1,68 @@
+{
+ "question": "Is my long run getting faster?",
+ "frame": {
+  "time": "19:40",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "LONG RUN PACE, 8 WEEKS",
+  "title": "12 seconds per km faster in 8 weeks"
+ },
+ "content": {
+  "element": "sidebar_note",
+  "title": "NOTE",
+  "note": "Week 43 was the hilly forest route with 240 m of climbing. Ignore that dip.",
+  "child": {
+   "element": "line",
+   "series": [
+    {
+     "values": [
+      372,
+      370,
+      368,
+      366,
+      381,
+      364,
+      362,
+      360
+     ],
+     "points": true
+    }
+   ],
+   "x": [
+    "W39",
+    "W40",
+    "W41",
+    "W42",
+    "W43",
+    "W44",
+    "W45",
+    "W46"
+   ],
+   "y": {
+    "min": 355,
+    "max": 385,
+    "marks": [
+     360,
+     370,
+     380
+    ],
+    "format": "m:ss",
+    "reversed": true
+   },
+   "annotate": [
+    {
+     "type": "circle",
+     "at": 4,
+     "radius": 11
+    }
+   ]
+  }
+ },
+ "sentence": "From 6:12 to 6:00 /km at the same heart rate."
+}

@@ -1,0 +1,42 @@
+{
+ "question": "At which repetition did I break?",
+ "frame": {
+  "time": "19:40",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 30"
+ },
+ "header": {
+  "label": "8 × 1000 M ON THE TRACK",
+  "title": "Six reps around 4:03, then it broke at rep 7"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "fatigue_curve",
+    "title": "time per rep, dashed: the trend of the reps that held",
+    "values": [
+     242,
+     241,
+     243,
+     242,
+     244,
+     245,
+     254,
+     261
+    ]
+   },
+   {
+    "element": "number",
+    "title": "Rep 8",
+    "value": "4:21",
+    "sub": "19 s behind rep 1"
+   }
+  ]
+ },
+ "sentence": "Next time stop after six reps or start 3 s slower."
+}

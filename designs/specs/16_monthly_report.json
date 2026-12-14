@@ -1,0 +1,192 @@
+{
+ "question": "Give me my monthly report for October.",
+ "shows": "Full screen with four fields: bars, line, table, text",
+ "athlete": "halbprofi",
+ "date": "2026-10-31",
+ "time": "19:00",
+ "fullscreen": true,
+ "header": {
+  "label": "MONTHLY REPORT OCTOBER",
+  "right": "Semi-pro triathlon",
+  "title": "43 hours: break taken, build-up begun"
+ },
+ "content": {
+  "rows": [
+   {
+    "columns": [
+     {
+      "element": "bars",
+      "title": "Hours per week",
+      "values": [
+       6.3,
+       4.0,
+       12.9,
+       13.6,
+       10.3
+      ],
+      "x": [
+       "28 Sep",
+       "5 Oct",
+       "12 Oct",
+       "19 Oct",
+       "26 Oct"
+      ],
+      "show_values": true,
+      "value_format": "{:.1f}",
+      "y": {
+       "marks": [
+        0,
+        14
+       ]
+      }
+     },
+     {
+      "element": "line",
+      "title": "Resting HR",
+      "series": [
+       {
+        "values": [
+         37,
+         40,
+         40,
+         38,
+         38,
+         41,
+         42,
+         41,
+         40,
+         40,
+         40,
+         38,
+         40,
+         39,
+         40,
+         42,
+         39,
+         40,
+         41,
+         40,
+         39,
+         39,
+         40,
+         40,
+         39,
+         38,
+         39,
+         39,
+         41,
+         40,
+         39
+        ]
+       }
+      ],
+      "x": [
+       "1 Oct",
+       "2 Oct",
+       "3 Oct",
+       "4 Oct",
+       "5 Oct",
+       "6 Oct",
+       "7 Oct",
+       "8 Oct",
+       "9 Oct",
+       "10 Oct",
+       "11 Oct",
+       "12 Oct",
+       "13 Oct",
+       "14 Oct",
+       "15 Oct",
+       "16 Oct",
+       "17 Oct",
+       "18 Oct",
+       "19 Oct",
+       "20 Oct",
+       "21 Oct",
+       "22 Oct",
+       "23 Oct",
+       "24 Oct",
+       "25 Oct",
+       "26 Oct",
+       "27 Oct",
+       "28 Oct",
+       "29 Oct",
+       "30 Oct",
+       "31 Oct"
+      ],
+      "x_show": [
+       0,
+       15,
+       30
+      ],
+      "y": {
+       "min": 35,
+       "max": 44
+      }
+     }
+    ]
+   },
+   {
+    "columns": [
+     {
+      "element": "table",
+      "size": "small",
+      "first_bold": true,
+      "columns": [
+       {
+        "name": "",
+        "width": 8
+       },
+       {
+        "name": "Sessions",
+        "width": 6,
+        "align": "r"
+       },
+       {
+        "name": "Hours",
+        "width": 5,
+        "align": "r"
+       },
+       {
+        "name": "km",
+        "width": 4,
+        "align": "r"
+       }
+      ],
+      "rows": [
+       [
+        "Swim",
+        "17",
+        "11.6",
+        "37"
+       ],
+       [
+        "Bike",
+        "11",
+        "17.5",
+        "547"
+       ],
+       [
+        "Run",
+        "16",
+        "11.4",
+        "140"
+       ],
+       [
+        "Strength",
+        "2",
+        "1.0",
+        "–"
+       ]
+      ]
+     },
+     {
+      "element": "text",
+      "border": true,
+      "title": "FOR NOVEMBER",
+      "content": "In September it was 44 hours. Now increase in small steps and stay careful with running."
+     }
+    ]
+   }
+  ]
+ }
+}

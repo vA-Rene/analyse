@@ -1,0 +1,62 @@
+{
+ "question": "How bad is the pollen today?",
+ "frame": {
+  "time": "07:45",
+  "date": "Sunday, 26 April",
+  "weather": "16°, sunny, rain tonight",
+  "today": "Today: 14 km long run",
+  "next": "Start 9:00",
+  "week": "Week 21 / 32 km",
+  "energy": "Energy 66"
+ },
+ "header": {
+  "label": "POLLEN TODAY",
+  "title": "Birch pollen is very high today"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "pollen",
+    "levels": 4,
+    "rows": [
+     {
+      "name": "Birch",
+      "level": 4,
+      "text": "very high"
+     },
+     {
+      "name": "Ash",
+      "level": 2,
+      "text": "medium"
+     },
+     {
+      "name": "Grasses",
+      "level": 1,
+      "text": "low"
+     }
+    ]
+   },
+   {
+    "weight": 2,
+    "element": "list",
+    "size": "small",
+    "points": [
+     {
+      "sign": "open",
+      "text": "Sunglasses on"
+     },
+     {
+      "sign": "open",
+      "text": "Shower and change right after"
+     },
+     {
+      "sign": "check",
+      "text": "Rain tonight clears the air"
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "If birch is your problem, tomorrow morning is the better run."
+}

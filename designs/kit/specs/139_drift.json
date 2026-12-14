@@ -1,0 +1,62 @@
+{
+ "question": "Did my heart rate drift?",
+ "frame": {
+  "time": "11:50",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 33"
+ },
+ "header": {
+  "label": "HEART RATE, 70 MINUTES AT ONE PACE",
+  "title": "Up 9 beats at the same pace"
+ },
+ "content": {
+  "element": "drift",
+  "hr": [
+   141,
+   143,
+   141,
+   141,
+   143,
+   144,
+   142,
+   142,
+   145,
+   144,
+   143,
+   144,
+   146,
+   145,
+   144,
+   146,
+   147,
+   146,
+   146,
+   148,
+   148,
+   147,
+   148,
+   150,
+   149,
+   148,
+   150,
+   151,
+   149
+  ],
+  "minutes": 70,
+  "pace": "pace steady at 5:30 /km",
+  "y": {
+   "min": 138,
+   "max": 154,
+   "marks": [
+    140,
+    145,
+    150
+   ]
+  }
+ },
+ "sentence": "A drift of 6 % is normal for 70 minutes. Drink a little earlier."
+}

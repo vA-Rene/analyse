@@ -1,0 +1,51 @@
+{
+ "question": "How many runs under 5, 5 to 10, over 10 km?",
+ "frame": {
+  "time": "19:40",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "RUNS BY DISTANCE SINCE AUGUST",
+  "title": "Half of your 42 runs are 5 to 10 km"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 4,
+    "element": "bucket_table",
+    "rows": [
+     {
+      "name": "under 5 km",
+      "count": 9
+     },
+     {
+      "name": "5 to 10 km",
+      "count": 21,
+      "highlight": true
+     },
+     {
+      "name": "10 to 15 km",
+      "count": 8
+     },
+     {
+      "name": "over 15 km",
+      "count": 4
+     }
+    ]
+   },
+   {
+    "weight": 1,
+    "element": "number",
+    "title": "Runs",
+    "value": "42",
+    "sub": "since 1 August"
+   }
+  ]
+ },
+ "sentence": "Only four runs went beyond 15 km."
+}

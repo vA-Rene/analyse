@@ -1,0 +1,61 @@
+{
+ "question": "How do my swim, bike and run hours compare this week?",
+ "header": {
+  "label": "THIS WEEK BY SPORT",
+  "title": "Swim 1.4 h, bike 1.0 h, run 0.8 h"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "hbars",
+    "title": "Hours by sport",
+    "max": 2.0,
+    "rows": [
+     {
+      "name": "Swim",
+      "value": 1.4,
+      "text": "2.9 km"
+     },
+     {
+      "name": "Bike",
+      "value": 1.0,
+      "text": "28.0 km"
+     },
+     {
+      "name": "Run",
+      "value": 0.8,
+      "text": "9.5 km"
+     }
+    ]
+   },
+   {
+    "weight": 2,
+    "rows": [
+     {
+      "element": "number",
+      "title": "Training time, this week",
+      "value": "3:11",
+      "unit": "h"
+     },
+     {
+      "element": "number",
+      "title": "Sessions, this week",
+      "value": 4,
+      "unit": ""
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "Total training time this week is 3.2 h across 4 sessions.",
+ "frame": {
+  "time": "19:40",
+  "date": "Thursday, 19 November",
+  "weather": "",
+  "today": "1 session today",
+  "next": "",
+  "week": "Week 3.2 h",
+  "energy": "Energy 11"
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "question": "Can I run again tomorrow?",
+ "shows": "Large short answer, reasons from notes and data",
+ "athlete": "triathlet",
+ "date": "2026-11-05",
+ "time": "20:15",
+ "frame": {
+  "time": "20:15",
+  "date": "Thursday, 5 November",
+  "weather": "7°, rain until 23:00",
+  "today": "Today: swim",
+  "next": "Tomorrow: bike 60 min easy",
+  "week": "Week 2.3 h",
+  "energy": "Energy 15"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 2,
+    "rows": [
+     {
+      "weight": 3,
+      "element": "text",
+      "inverted": true,
+      "size": "huge",
+      "bold": true,
+      "centered": true,
+      "content": "Not yet."
+     },
+     {
+      "weight": 2,
+      "element": "bars",
+      "title": "Run km per week",
+      "values": [
+       7,
+       0,
+       21,
+       21,
+       31,
+       27
+      ],
+      "x": [
+       "21 Sep",
+       "28 Sep",
+       "5 Oct",
+       "12 Oct",
+       "19 Oct",
+       "26 Oct"
+      ],
+      "highlight": [
+       3,
+       4,
+       5
+      ],
+      "y": {
+       "marks": [
+        0,
+        31
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "weight": 3,
+    "element": "list",
+    "size": "normal",
+    "points": [
+     {
+      "sign": "warn",
+      "text": "On Monday you told me about pain in your shin."
+     },
+     {
+      "sign": "warn",
+      "text": "Before that: run km from 0 to 31 in four weeks."
+     },
+     {
+      "sign": "check",
+      "text": "Swimming and cycling can continue."
+     },
+     {
+      "sign": "open",
+      "text": "Run test on Monday: 15 minutes, flat, only if pain-free."
+     }
+    ]
+   }
+  ],
+  "divider": false
+ }
+}

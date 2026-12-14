@@ -1,0 +1,63 @@
+{
+ "question": "Is the air good enough for a run?",
+ "frame": {
+  "time": "08:10",
+  "date": "Saturday, 6 June",
+  "weather": "24°, sunny, ozone rising",
+  "today": "Today: 10 km easy",
+  "next": "Best before 11:00",
+  "week": "Week 22 / 35 km",
+  "energy": "Energy 64"
+ },
+ "header": {
+  "label": "AIR QUALITY",
+  "title": "Moderate: fine for an easy run"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "air_quality",
+    "value": 62,
+    "unit": "index",
+    "segments": [
+     {
+      "to": 50,
+      "name": "good",
+      "pattern": "white"
+     },
+     {
+      "to": 100,
+      "name": "moderate",
+      "pattern": "hatched"
+     },
+     {
+      "to": 150,
+      "name": "poor",
+      "pattern": "black"
+     }
+    ]
+   },
+   {
+    "weight": 2,
+    "element": "list",
+    "size": "small",
+    "points": [
+     {
+      "sign": "warn",
+      "text": "Ozone peaks around 16:00"
+     },
+     {
+      "sign": "check",
+      "text": "Fine dust is low"
+     },
+     {
+      "sign": "open",
+      "text": "Run before 11:00"
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "Keep hard intervals for a morning, ozone is lower then."
+}

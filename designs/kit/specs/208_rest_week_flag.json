@@ -1,0 +1,51 @@
+{
+ "question": "When is my next easy week?",
+ "frame": {
+  "time": "08:30",
+  "date": "Saturday, 6 June",
+  "weather": "19°, sunny, wind from the west",
+  "today": "Today: 3 h endurance",
+  "next": "Start 10:00",
+  "week": "Week 5.5 / 9 h",
+  "energy": "Energy 55"
+ },
+ "header": {
+  "label": "EASY WEEK",
+  "right": "hours per week",
+  "title": "Next easy week: from Monday, 6 hours"
+ },
+ "content": {
+  "element": "rest_week_flag",
+  "current": 6,
+  "flag": 7,
+  "easy": [
+   3
+  ],
+  "text": "easy week: 6 h",
+  "values": [
+   6.5,
+   7,
+   7.5,
+   5,
+   7.5,
+   8,
+   9,
+   6,
+   9,
+   9.5
+  ],
+  "x": [
+   "W17",
+   "W18",
+   "W19",
+   "W20",
+   "W21",
+   "W22",
+   "W23",
+   "W24",
+   "W25",
+   "W26"
+  ]
+ },
+ "sentence": "Three weeks of building are enough; W24 lets the work sink in."
+}

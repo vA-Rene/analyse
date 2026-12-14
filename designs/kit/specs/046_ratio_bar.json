@@ -1,0 +1,38 @@
+{
+ "question": "How much easy against hard?",
+ "frame": {
+  "time": "08:40",
+  "date": "Saturday, 6 June",
+  "weather": "19°, sunny, wind from the west",
+  "today": "Today: 3 h endurance",
+  "next": "Start 10:00",
+  "week": "Week 5.5 / 9 h",
+  "energy": "Energy 55"
+ },
+ "header": {
+  "label": "RIDING TIME BY INTENSITY, LAST 4 WEEKS",
+  "title": "Easy to hard: too much hard riding"
+ },
+ "content": {
+  "element": "ratio_bar",
+  "target": {
+   "value": 0.8,
+   "text": "target 80 : 20"
+  },
+  "parts": [
+   {
+    "name": "Easy",
+    "value": 21.75,
+    "text": "21:45 h",
+    "pattern": "light"
+   },
+   {
+    "name": "Hard",
+    "value": 10.25,
+    "text": "10:15 h",
+    "pattern": "black"
+   }
+  ]
+ },
+ "sentence": "Turn one hard ride per week into an easy one."
+}

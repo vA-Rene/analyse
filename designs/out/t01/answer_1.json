@@ -1,0 +1,37 @@
+{
+ "question": "Should I do my long run tomorrow or rest?",
+ "header": {
+  "label": "TRAINING & RECOVERY",
+  "title": "Load ratio 103%: rest recommended"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "number",
+    "title": "Training load, last 7 days",
+    "value": 286,
+    "unit": "",
+    "sub": "Usual weekly load: 278"
+   },
+   {
+    "weight": 2,
+    "element": "number",
+    "title": "Energy now",
+    "value": 47,
+    "sub": "Usual energy: 42",
+    "unit": ""
+   }
+  ]
+ },
+ "sentence": "Your training load is balanced at 103%. Consider resting tomorrow.",
+ "frame": {
+  "time": "19:40",
+  "date": "Thursday, 19 November",
+  "weather": "",
+  "today": "1 session today",
+  "next": "",
+  "week": "Week 2.1 h",
+  "energy": "Energy 47"
+ }
+}

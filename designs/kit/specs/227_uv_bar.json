@@ -1,0 +1,55 @@
+{
+ "question": "Do I need sunscreen for the ride?",
+ "frame": {
+  "time": "09:10",
+  "date": "Saturday, 6 June",
+  "weather": "19°, sunny, wind from the west",
+  "today": "Today: 3 h endurance",
+  "next": "Start 10:00",
+  "week": "Week 5.5 / 9 h",
+  "energy": "Energy 55"
+ },
+ "header": {
+  "label": "UV INDEX TODAY",
+  "title": "Yes: UV reaches 8 during your ride"
+ },
+ "content": {
+  "element": "uv_bar",
+  "limit": 3,
+  "limit_text": "sunscreen from UV 3",
+  "x": [
+   "8:00",
+   "9:00",
+   "10:00",
+   "11:00",
+   "12:00",
+   "13:00",
+   "14:00",
+   "15:00",
+   "16:00",
+   "17:00",
+   "18:00",
+   "19:00"
+  ],
+  "values": [
+   1,
+   2,
+   4,
+   6,
+   7,
+   8,
+   8,
+   7,
+   5,
+   3,
+   2,
+   1
+  ],
+  "window": {
+   "from": "10:00",
+   "to": "12:00",
+   "text": "your ride, 10:00 to 13:00"
+  }
+ },
+ "sentence": "Put it on before the start. UV stays at 3 or more until 18:00."
+}

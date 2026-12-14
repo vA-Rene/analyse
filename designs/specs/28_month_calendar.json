@@ -1,0 +1,67 @@
+{
+ "question": "How consistent was I in October?",
+ "shows": "Month calendar with a sign per day",
+ "numbers": "made up",
+ "frame": {
+  "time": "19:30",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "OCTOBER",
+  "title": "19 active days, never more than two days off"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 4,
+    "element": "month",
+    "start_weekday": 3,
+    "days": 31,
+    "highlight": [
+     18
+    ],
+    "marks": {
+     "1": "dot",
+     "3": "dot",
+     "6": "dot",
+     "8": "dot",
+     "10": "dot",
+     "13": "dot",
+     "15": "dot",
+     "17": "dot",
+     "21": "dot",
+     "22": "dot",
+     "24": "dot",
+     "27": "dot",
+     "29": "dot",
+     "30": "dot",
+     "31": "dot",
+     "4": "large",
+     "11": "large",
+     "25": "large"
+    }
+   },
+   {
+    "weight": 1,
+    "rows": [
+     {
+      "element": "number",
+      "title": "active days",
+      "value": "19"
+     },
+     {
+      "element": "number",
+      "title": "long runs",
+      "value": "3"
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "Dot: training. Square: long run. Black: half marathon."
+}

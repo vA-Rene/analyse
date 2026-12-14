@@ -1,0 +1,46 @@
+{
+ "question": "Which climbs were in there?",
+ "frame": {
+  "time": "16:20",
+  "date": "Saturday, 6 June",
+  "weather": "19°, sunny, wind from the west",
+  "today": "Today: 3 h endurance",
+  "next": "Start 10:00",
+  "week": "Week 5.5 / 9 h",
+  "energy": "Energy 35"
+ },
+ "header": {
+  "label": "TODAY'S RIDE, 86 KM",
+  "title": "Four climbs, 890 m of climbing in total"
+ },
+ "content": {
+  "element": "climb_list",
+  "climbs": [
+   {
+    "name": "Steinberg",
+    "gain": 310,
+    "km": 4.2,
+    "at": 23
+   },
+   {
+    "name": "Mill hill",
+    "gain": 140,
+    "km": 2.1,
+    "at": 38
+   },
+   {
+    "name": "Forest road",
+    "gain": 260,
+    "km": 5.6,
+    "at": 52
+   },
+   {
+    "name": "Vineyard ramp",
+    "gain": 180,
+    "km": 1.9,
+    "at": 71
+   }
+  ]
+ },
+ "sentence": "The steepest came last: 9.5 % over 1.9 km."
+}

@@ -1,0 +1,25 @@
+{
+ "question": "How long is it light?",
+ "frame": {
+  "time": "12:10",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "DAYLIGHT TODAY",
+  "title": "8:53 h of light, sunset at 16:31"
+ },
+ "content": {
+  "element": "daylight_bar",
+  "dawn": 7.05,
+  "sunrise": 7.6333,
+  "sunset": 16.5167,
+  "dusk": 17.1,
+  "now": 12.1667
+ },
+ "sentence": "Start before 15:30 and you finish the 8 km in daylight."
+}

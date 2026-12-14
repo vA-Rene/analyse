@@ -1,0 +1,52 @@
+{
+ "question": "How complete was each day?",
+ "frame": {
+  "time": "19:40",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "DAILY STEP GOAL THIS WEEK",
+  "title": "Two full days, Thursday only 40 %"
+ },
+ "content": {
+  "element": "moon_week",
+  "days": [
+   {
+    "day": "Mo",
+    "value": 1.0
+   },
+   {
+    "day": "Tu",
+    "value": 0.75
+   },
+   {
+    "day": "We",
+    "value": 1.0
+   },
+   {
+    "day": "Th",
+    "value": 0.4
+   },
+   {
+    "day": "Fr",
+    "value": 0.6,
+    "today": true,
+    "text": "60 % so far"
+   },
+   {
+    "day": "Sa",
+    "value": null
+   },
+   {
+    "day": "Su",
+    "value": null
+   }
+  ]
+ },
+ "sentence": "A short walk tonight fills the fifth circle."
+}

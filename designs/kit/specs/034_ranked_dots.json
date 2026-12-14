@@ -1,0 +1,95 @@
+{
+ "question": "Where does today's run rank?",
+ "frame": {
+  "time": "18:50",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 41"
+ },
+ "header": {
+  "label": "ALL 38 RUNS THIS YEAR BY AVERAGE PACE",
+  "title": "Today's run ranks 4th of 38 this year"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 4,
+    "element": "ranked_dots",
+    "min": 395,
+    "max": 298,
+    "highlight": {
+     "value": 312,
+     "text": "Today 5:12 /km"
+    },
+    "ticks": [
+     {
+      "value": 390,
+      "text": "6:30"
+     },
+     {
+      "value": 360,
+      "text": "6:00"
+     },
+     {
+      "value": 330,
+      "text": "5:30"
+     },
+     {
+      "value": 300,
+      "text": "5:00 /km"
+     }
+    ],
+    "values": [
+     304,
+     308,
+     310,
+     315,
+     318,
+     320,
+     322,
+     324,
+     325,
+     327,
+     328,
+     330,
+     331,
+     333,
+     334,
+     335,
+     336,
+     338,
+     339,
+     340,
+     342,
+     343,
+     345,
+     346,
+     348,
+     350,
+     352,
+     354,
+     356,
+     358,
+     361,
+     364,
+     367,
+     371,
+     376,
+     382,
+     388
+    ]
+   },
+   {
+    "weight": 1,
+    "element": "number",
+    "title": "Rank",
+    "value": "4th",
+    "sub": "of 38 runs"
+   }
+  ]
+ },
+ "sentence": "Only three runs were faster, and all three were shorter."
+}

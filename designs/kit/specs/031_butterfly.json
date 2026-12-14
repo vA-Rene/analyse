@@ -1,0 +1,52 @@
+{
+ "question": "Weekdays against weekends?",
+ "frame": {
+  "time": "20:05",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "WEEKDAYS AGAINST WEEKENDS, AVERAGE PER DAY, 8 WEEKS",
+  "title": "Weekends: more sleep, twice the movement"
+ },
+ "content": {
+  "element": "butterfly",
+  "left_name": "Monday to Friday",
+  "right_name": "Saturday and Sunday",
+  "rows": [
+   {
+    "name": "Sleep",
+    "left": 6.58,
+    "right": 7.83,
+    "left_text": "6:35 h",
+    "right_text": "7:50 h"
+   },
+   {
+    "name": "Steps",
+    "left": 7400,
+    "right": 12100,
+    "left_text": "7,400",
+    "right_text": "12,100"
+   },
+   {
+    "name": "Training",
+    "left": 34,
+    "right": 72,
+    "left_text": "34 min",
+    "right_text": "72 min"
+   },
+   {
+    "name": "Sitting",
+    "left": 9.17,
+    "right": 5.33,
+    "left_text": "9:10 h",
+    "right_text": "5:20 h"
+   }
+  ]
+ },
+ "sentence": "On weekdays you sit almost four hours longer per day."
+}

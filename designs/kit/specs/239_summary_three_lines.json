@@ -1,0 +1,22 @@
+{
+ "question": "Sum up my week.",
+ "frame": {
+  "time": "19:50",
+  "date": "Sunday, 22 November",
+  "weather": "5°, clear",
+  "today": "Today: rest",
+  "next": "Tomorrow: 6 km easy",
+  "week": "Week 31 / 25 km",
+  "energy": "Energy 52"
+ },
+ "header": {
+  "label": "YOUR WEEK IN THREE LINES",
+  "title": "A strong week on too little sleep"
+ },
+ "content": {
+  "element": "summary_three_lines",
+  "good": "4 runs, 31 km: the most since September",
+  "bad": "Only 6:05 h of sleep per night",
+  "next": "Two early nights, then 6 km easy"
+ }
+}

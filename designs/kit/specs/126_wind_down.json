@@ -1,0 +1,64 @@
+{
+ "question": "Do I calm down before bed?",
+ "frame": {
+  "time": "07:10",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 78"
+ },
+ "header": {
+  "label": "STRESS BEFORE BED, YESTERDAY",
+  "title": "Calm only 15 minutes before bed"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 4,
+    "element": "wind_down",
+    "values": [
+     58,
+     61,
+     55,
+     57,
+     52,
+     49,
+     44,
+     38,
+     35,
+     29,
+     26,
+     22,
+     20
+    ],
+    "minutes": 60,
+    "bed": "22:45",
+    "calm": 30,
+    "events": [
+     {
+      "before": 30,
+      "text": "screen off 22:15"
+     }
+    ],
+    "y": {
+     "min": 0,
+     "max": 70,
+     "marks": [
+      0,
+      30,
+      60
+     ]
+    }
+   },
+   {
+    "element": "number",
+    "title": "At bedtime",
+    "value": "20",
+    "sub": "an hour earlier 58"
+   }
+  ]
+ },
+ "sentence": "Stress fell once the screen was off. Try 21:45 tonight."
+}

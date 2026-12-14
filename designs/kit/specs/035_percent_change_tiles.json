@@ -1,0 +1,55 @@
+{
+ "question": "What changed this month?",
+ "frame": {
+  "time": "20:15",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "1 TO 20 NOVEMBER AGAINST 1 TO 20 OCTOBER",
+  "title": "More running, less sleep, resting HR up"
+ },
+ "content": {
+  "element": "percent_change_tiles",
+  "tiles": [
+   {
+    "name": "Distance",
+    "value": "96",
+    "unit": "km",
+    "change": 14,
+    "sub": "Oct: 84 km"
+   },
+   {
+    "name": "Running time",
+    "value": "9:20",
+    "unit": "h",
+    "change": 11,
+    "sub": "Oct: 8:25 h"
+   },
+   {
+    "name": "Pace per km",
+    "value": "5:48",
+    "change": -2,
+    "sub": "Oct: 5:55"
+   },
+   {
+    "name": "Sleep",
+    "value": "6:52",
+    "unit": "h",
+    "change": -4,
+    "sub": "Oct: 7:09 h"
+   },
+   {
+    "name": "Resting HR",
+    "value": "49",
+    "change": 4,
+    "sub": "Oct: 47"
+   }
+  ]
+ },
+ "sentence": "The load went up while recovery went down: watch this."
+}

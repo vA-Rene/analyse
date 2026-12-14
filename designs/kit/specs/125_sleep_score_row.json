@@ -1,0 +1,51 @@
+{
+ "question": "How were my last seven nights?",
+ "frame": {
+  "time": "07:10",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 78"
+ },
+ "header": {
+  "label": "SLEEP QUALITY, 7 NIGHTS",
+  "title": "Five good nights, two weak ones"
+ },
+ "content": {
+  "element": "sleep_score_row",
+  "nights": [
+   {
+    "day": "Sat",
+    "score": 81
+   },
+   {
+    "day": "Sun",
+    "score": 64
+   },
+   {
+    "day": "Mon",
+    "score": 77
+   },
+   {
+    "day": "Tue",
+    "score": 85
+   },
+   {
+    "day": "Wed",
+    "score": 58
+   },
+   {
+    "day": "Thu",
+    "score": 72
+   },
+   {
+    "day": "last night",
+    "score": 88,
+    "highlight": true
+   }
+  ]
+ },
+ "sentence": "Both weak nights followed evenings with a late dinner."
+}

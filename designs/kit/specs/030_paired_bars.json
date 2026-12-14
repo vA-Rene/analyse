@@ -1,0 +1,55 @@
+{
+ "question": "This week against last week?",
+ "frame": {
+  "time": "20:45",
+  "date": "Sunday, 23 August",
+  "weather": "22°, clear, calm",
+  "today": "Today: rest day",
+  "next": "Next: swim 2.5 km on Tuesday",
+  "week": "Week 10.5 / 11 h",
+  "energy": "Energy 52"
+ },
+ "header": {
+  "label": "HOURS PER SPORT",
+  "title": "More riding, a little less running"
+ },
+ "content": {
+  "element": "paired_bars",
+  "x": [
+   "Run",
+   "Bike",
+   "Swim",
+   "Strength"
+  ],
+  "a": {
+   "name": "last week",
+   "values": [
+    4.2,
+    3.0,
+    1.5,
+    1.0
+   ]
+  },
+  "b": {
+   "name": "this week",
+   "values": [
+    3.5,
+    5.0,
+    1.5,
+    0.5
+   ]
+  },
+  "y": {
+   "min": 0,
+   "max": 6,
+   "marks": [
+    0,
+    3,
+    6
+   ],
+   "format": "{:.1f}",
+   "unit": "h"
+  }
+ },
+ "sentence": "In total 10.5 hours against 9.7 last week."
+}

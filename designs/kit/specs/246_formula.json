@@ -1,0 +1,42 @@
+{
+ "question": "How did you get to that pace?",
+ "frame": {
+  "time": "19:40",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "THE CALCULATION",
+  "title": "Half marathon pace: 5:15 /km"
+ },
+ "content": {
+  "element": "formula",
+  "ops": [
+   "/",
+   "+"
+  ],
+  "terms": [
+   {
+    "value": "50:00",
+    "label": "your 10 km on 8 November"
+   },
+   {
+    "value": "10",
+    "label": "kilometres"
+   },
+   {
+    "value": "0:15",
+    "label": "extra for double the distance"
+   }
+  ],
+  "result": {
+   "value": "5:15",
+   "label": "per km over 21.1 km"
+  }
+ },
+ "sentence": "At that pace you finish in about 1:51 h."
+}

@@ -1,0 +1,99 @@
+{
+ "question": "Is my sleep really getting worse?",
+ "frame": {
+  "time": "07:20",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 51"
+ },
+ "header": {
+  "label": "SLEEP, 28 NIGHTS",
+  "title": "Yes: the 7-day average fell by 39 minutes"
+ },
+ "content": {
+  "element": "rolling_average",
+  "window": 7,
+  "name": "each night",
+  "values": [
+   7.4,
+   7.1,
+   7.6,
+   7.2,
+   7.5,
+   6.9,
+   7.4,
+   7.3,
+   7.0,
+   7.5,
+   7.2,
+   6.8,
+   7.4,
+   7.1,
+   7.0,
+   6.7,
+   7.2,
+   6.9,
+   7.1,
+   6.5,
+   6.9,
+   6.8,
+   6.4,
+   6.9,
+   6.6,
+   6.3,
+   7.0,
+   6.5
+  ],
+  "x": [
+   "24 Oct",
+   "25 Oct",
+   "26 Oct",
+   "27 Oct",
+   "28 Oct",
+   "29 Oct",
+   "30 Oct",
+   "31 Oct",
+   "1 Nov",
+   "2 Nov",
+   "3 Nov",
+   "4 Nov",
+   "5 Nov",
+   "6 Nov",
+   "7 Nov",
+   "8 Nov",
+   "9 Nov",
+   "10 Nov",
+   "11 Nov",
+   "12 Nov",
+   "13 Nov",
+   "14 Nov",
+   "15 Nov",
+   "16 Nov",
+   "17 Nov",
+   "18 Nov",
+   "19 Nov",
+   "20 Nov"
+  ],
+  "x_show": [
+   0,
+   8,
+   17,
+   27
+  ],
+  "y": {
+   "min": 6,
+   "max": 8,
+   "marks": [
+    6,
+    7,
+    8
+   ],
+   "format": "h:mm",
+   "unit": "h"
+  }
+ },
+ "sentence": "From 7:18 to 6:39 in three weeks; single nights hide it."
+}

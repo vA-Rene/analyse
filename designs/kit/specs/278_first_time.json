@@ -1,0 +1,28 @@
+{
+ "question": "(shown by the device after the ride)",
+ "frame": {
+  "time": "15:10",
+  "date": "Saturday, 6 June",
+  "weather": "19°, sunny, wind from the west",
+  "today": "Today: 3 h endurance",
+  "next": "Start 10:00",
+  "week": "Week 5.5 / 9 h",
+  "energy": "Energy 30"
+ },
+ "header": {
+  "label": "NEW FOR YOU"
+ },
+ "content": {
+  "element": "first_time",
+  "what": "First ride over 100 km",
+  "value": "104.6",
+  "unit": "km",
+  "details": [
+   "4:12 h",
+   "24.9 km/h",
+   "860 m climbing"
+  ],
+  "date": "Saturday, 6 June"
+ },
+ "sentence": "Your longest ride before today was 92 km in May."
+}

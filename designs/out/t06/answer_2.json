@@ -1,0 +1,72 @@
+{
+ "question": "Is my fitness improving?",
+ "header": {
+  "label": "FITNESS TREND",
+  "title": "Load is low at 40, usual is 89"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "bars",
+    "title": "Training load per week",
+    "values": [
+     396,
+     420,
+     400,
+     417,
+     146,
+     370,
+     312,
+     43,
+     0,
+     0,
+     40,
+     0
+    ],
+    "x": [
+     "31.8.",
+     "7.9.",
+     "14.9.",
+     "21.9.",
+     "28.9.",
+     "5.10.",
+     "12.10.",
+     "19.10.",
+     "26.10.",
+     "2.11.",
+     "9.11.",
+     "16.11."
+    ],
+    "show_values": false
+   },
+   {
+    "weight": 2,
+    "rows": [
+     {
+      "element": "number",
+      "title": "Bike distance, last 28 days",
+      "value": 38.0,
+      "unit": "km"
+     },
+     {
+      "element": "number",
+      "title": "Bike distance, last month",
+      "value": 356.5,
+      "unit": "km"
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "Your training volume is down compared to last month. Fitness is not improving.",
+ "frame": {
+  "time": "19:40",
+  "date": "Thursday, 19 November",
+  "weather": "",
+  "today": "0 sessions today",
+  "next": "",
+  "week": "Week 0.0 h",
+  "energy": "Energy 32"
+ }
+}

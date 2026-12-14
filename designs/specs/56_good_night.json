@@ -1,0 +1,50 @@
+{
+ "question": "Good night.",
+ "shows": "Evening screen: two times and a look at tomorrow",
+ "numbers": "made up",
+ "frame": {
+  "time": "22:10",
+  "date": "Thursday, 19 November",
+  "weather": "4°, clear",
+  "today": "Done today: 8 km",
+  "next": "Tomorrow: tempo run 17:00",
+  "week": "Week 26 / 40 km",
+  "energy": "Energy 22"
+ },
+ "header": {
+  "label": "GOOD NIGHT",
+  "title": "Lights out by 22:45 gives you eight hours"
+ },
+ "content": {
+  "columns": [
+   {
+    "element": "number",
+    "title": "in bed by",
+    "value": "22:45"
+   },
+   {
+    "element": "number",
+    "title": "Alarm",
+    "value": "6:45"
+   },
+   {
+    "weight": 2,
+    "element": "list",
+    "points": [
+     {
+      "sign": "open",
+      "text": "Tomorrow: tempo run 8 km, 17:00"
+     },
+     {
+      "sign": "open",
+      "text": "Dry, 6°"
+     },
+     {
+      "sign": "check",
+      "text": "Yesterday you were in bed at 22:50"
+     }
+    ]
+   }
+  ]
+ }
+}

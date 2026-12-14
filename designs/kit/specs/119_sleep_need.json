@@ -1,0 +1,43 @@
+{
+ "question": "Did I get enough?",
+ "frame": {
+  "time": "06:50",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 52"
+ },
+ "header": {
+  "label": "LAST NIGHT",
+  "title": "50 minutes short of what you needed"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "sleep_need",
+    "slept": 6.6667,
+    "need": 7.5
+   },
+   {
+    "weight": 2,
+    "element": "list",
+    "size": "small",
+    "title": "Why 7:30 h",
+    "points": [
+     {
+      "sign": "dot",
+      "text": "Your usual need: 7:15 h"
+     },
+     {
+      "sign": "dot",
+      "text": "Plus 15 min after yesterday's intervals"
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "A 20-minute nap after lunch or an early night makes up for it."
+}

@@ -1,0 +1,52 @@
+{
+ "question": "Am I training more than I recover?",
+ "shows": "Seesaw: load against recovery",
+ "numbers": "made up",
+ "frame": {
+  "time": "21:00",
+  "date": "Tuesday, 18 August",
+  "weather": "24°, sunny, dry",
+  "today": "Today: swim 2.5 km",
+  "next": "18:30 at the pool",
+  "week": "Week 3.2 / 11 h",
+  "energy": "Energy 29"
+ },
+ "header": {
+  "label": "LAST 7 DAYS",
+  "title": "Yes: the load weighs more"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "seesaw",
+    "left": {
+     "name": "Load",
+     "value": 78
+    },
+    "right": {
+     "name": "Recovery",
+     "value": 52
+    }
+   },
+   {
+    "weight": 2,
+    "element": "list",
+    "points": [
+     {
+      "sign": "warn",
+      "text": "9.5 h of training, usually 7"
+     },
+     {
+      "sign": "warn",
+      "text": "Sleep 6:20 on average"
+     },
+     {
+      "sign": "open",
+      "text": "Two quiet days even it out"
+     }
+    ]
+   }
+  ]
+ }
+}

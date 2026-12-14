@@ -1,0 +1,56 @@
+{
+ "question": "What does my week look like so far?",
+ "header": {
+  "label": "THIS WEEK",
+  "title": "8.4 h training, load 595"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "bars",
+    "title": "Training load per day, this week",
+    "values": [
+     44,
+     166,
+     160,
+     225
+    ],
+    "x": [
+     "Mon",
+     "Tue",
+     "Wed",
+     "Thu"
+    ],
+    "show_values": true
+   },
+   {
+    "weight": 2,
+    "rows": [
+     {
+      "element": "number",
+      "title": "Distance, this week",
+      "value": 139.0,
+      "unit": "km"
+     },
+     {
+      "element": "number",
+      "title": "Sessions, this week",
+      "value": 8,
+      "unit": ""
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "You have completed 8 sessions over 8.4 hours with 595 load.",
+ "frame": {
+  "time": "19:40",
+  "date": "Thursday, 19 November",
+  "weather": "",
+  "today": "2 sessions today",
+  "next": "",
+  "week": "Week 8.4 h",
+  "energy": "Energy 33"
+ }
+}

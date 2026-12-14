@@ -1,0 +1,52 @@
+{
+ "question": "Is my data up to date?",
+ "frame": {
+  "time": "19:40",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "DATA",
+  "title": "Up to date, only the last run is missing"
+ },
+ "content": {
+  "element": "sync_status",
+  "sources": [
+   {
+    "name": "Day values",
+    "time": "19:32",
+    "age": "8 minutes"
+   },
+   {
+    "name": "Sleep",
+    "time": "19:32",
+    "age": "8 minutes, last night is in"
+   },
+   {
+    "name": "Activities",
+    "time": "19:32",
+    "age": "8 minutes"
+   },
+   {
+    "name": "Weather",
+    "time": "19:30",
+    "age": "10 minutes"
+   },
+   {
+    "name": "Pulse zones",
+    "time": "06:02",
+    "age": "fetched once a day"
+   },
+   {
+    "name": "Details of last run",
+    "time": "18:02",
+    "age": "failed, next try 20:02",
+    "ok": false
+   }
+  ]
+ }
+}

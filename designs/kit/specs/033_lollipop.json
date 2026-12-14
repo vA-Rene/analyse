@@ -1,0 +1,94 @@
+{
+ "question": "My ten fastest runs?",
+ "frame": {
+  "time": "19:40",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "TEN FASTEST RUNS THIS YEAR, AVERAGE PACE PER KM",
+  "title": "Wednesday's 8 km was your third fastest run"
+ },
+ "content": {
+  "element": "lollipop",
+  "base": 322,
+  "top": 290,
+  "rows": [
+   {
+    "name": "3 Oct",
+    "sub": "10 km",
+    "value": 292,
+    "text": "4:52",
+    "highlight": false
+   },
+   {
+    "name": "12 Sep",
+    "sub": "5 km",
+    "value": 295,
+    "text": "4:55",
+    "highlight": false
+   },
+   {
+    "name": "18 Nov",
+    "sub": "8 km",
+    "value": 297,
+    "text": "4:57",
+    "highlight": true
+   },
+   {
+    "name": "27 Jun",
+    "sub": "5 km",
+    "value": 299,
+    "text": "4:59",
+    "highlight": false
+   },
+   {
+    "name": "24 Oct",
+    "sub": "10 km",
+    "value": 301,
+    "text": "5:01",
+    "highlight": false
+   },
+   {
+    "name": "8 Aug",
+    "sub": "6 km",
+    "value": 302,
+    "text": "5:02",
+    "highlight": false
+   },
+   {
+    "name": "30 May",
+    "sub": "8 km",
+    "value": 304,
+    "text": "5:04",
+    "highlight": false
+   },
+   {
+    "name": "11 Nov",
+    "sub": "6 km",
+    "value": 305,
+    "text": "5:05",
+    "highlight": false
+   },
+   {
+    "name": "19 Sep",
+    "sub": "12 km",
+    "value": 307,
+    "text": "5:07",
+    "highlight": false
+   },
+   {
+    "name": "5 Jul",
+    "sub": "5 km",
+    "value": 308,
+    "text": "5:08",
+    "highlight": false
+   }
+  ]
+ },
+ "sentence": "Eight of your ten fastest runs are from July or later."
+}

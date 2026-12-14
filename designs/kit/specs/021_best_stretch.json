@@ -1,0 +1,94 @@
+{
+ "question": "When was I in my best shape?",
+ "frame": {
+  "time": "20:25",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "FITNESS, 26 WEEKS",
+  "title": "Your best four weeks began on 31 August"
+ },
+ "content": {
+  "element": "best_stretch",
+  "window": 4,
+  "text": "best 4 weeks, average",
+  "x": [
+   "25 May",
+   "1 Jun",
+   "8 Jun",
+   "15 Jun",
+   "22 Jun",
+   "29 Jun",
+   "6 Jul",
+   "13 Jul",
+   "20 Jul",
+   "27 Jul",
+   "3 Aug",
+   "10 Aug",
+   "17 Aug",
+   "24 Aug",
+   "31 Aug",
+   "7 Sep",
+   "14 Sep",
+   "21 Sep",
+   "28 Sep",
+   "5 Oct",
+   "12 Oct",
+   "19 Oct",
+   "26 Oct",
+   "2 Nov",
+   "9 Nov",
+   "16 Nov"
+  ],
+  "x_show": [
+   0,
+   6,
+   14,
+   20,
+   25
+  ],
+  "values": [
+   41,
+   42,
+   44,
+   45,
+   46,
+   48,
+   47,
+   49,
+   51,
+   52,
+   54,
+   55,
+   56,
+   57,
+   59,
+   60,
+   59,
+   58,
+   56,
+   55,
+   53,
+   54,
+   52,
+   53,
+   52,
+   53
+  ],
+  "y": {
+   "min": 35,
+   "max": 65,
+   "marks": [
+    35,
+    50,
+    65
+   ]
+  }
+ },
+ "sentence": "That was the block before the half marathon. Today you are at 53."
+}

@@ -1,0 +1,65 @@
+{
+ "question": "(the device speaks up on its own)",
+ "shows": "Unprompted hint with a short reason",
+ "numbers": "made up",
+ "frame": {
+  "time": "15:05",
+  "date": "Wednesday, 18 November",
+  "weather": "8°, overcast, dry",
+  "today": "Day off today",
+  "next": "Next run tomorrow 16:00",
+  "week": "Week 10 / 25 km",
+  "energy": "Energy 58"
+ },
+ "header": {
+  "label": "NOTICED",
+  "title": "You have been sitting for three hours"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "bars",
+    "title": "Steps per hour",
+    "values": [
+     1200,
+     800,
+     950,
+     60,
+     40,
+     30
+    ],
+    "x": [
+     "9:00",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14"
+    ],
+    "highlight": [
+     3,
+     4,
+     5
+    ],
+    "y": {
+     "min": 0,
+     "max": 1300,
+     "marks": [
+      0,
+      1000
+     ]
+    }
+   },
+   {
+    "weight": 1,
+    "element": "number",
+    "value": "5",
+    "unit": "min",
+    "title": "all it takes",
+    "sub": "once around the block"
+   }
+  ]
+ },
+ "sentence": "Getting up briefly gets your circulation going again."
+}

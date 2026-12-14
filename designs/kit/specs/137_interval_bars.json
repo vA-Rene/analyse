@@ -1,0 +1,39 @@
+{
+ "question": "Were my intervals even?",
+ "frame": {
+  "time": "19:20",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 36"
+ },
+ "header": {
+  "label": "6 × 1000 M",
+  "title": "Five even repetitions, the last one faded"
+ },
+ "content": {
+  "element": "interval_bars",
+  "reps": [
+   242,
+   240,
+   241,
+   243,
+   245,
+   249
+  ],
+  "rest": 90,
+  "y": {
+   "min": 225,
+   "max": 265,
+   "marks": [
+    230,
+    240,
+    250,
+    260
+   ]
+  }
+ },
+ "sentence": "Within 5 seconds until the fifth. Rest two minutes next time."
+}

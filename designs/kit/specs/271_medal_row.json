@@ -1,0 +1,49 @@
+{
+ "question": "Which races did I do?",
+ "frame": {
+  "time": "19:40",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "RACES 2026",
+  "title": "Five races, two personal bests"
+ },
+ "content": {
+  "element": "medal_row",
+  "races": [
+   {
+    "medal": "10K",
+    "name": "Spring 10 km",
+    "sub": "52:48, 22 Mar"
+   },
+   {
+    "medal": "HM",
+    "name": "City half",
+    "sub": "1:54:10, 26 Apr",
+    "best": true
+   },
+   {
+    "medal": "5K",
+    "name": "Park 5 km",
+    "sub": "24:31, 14 Jun",
+    "best": true
+   },
+   {
+    "medal": "10K",
+    "name": "Summer night",
+    "sub": "53:20, 18 Jul"
+   },
+   {
+    "medal": "HM",
+    "name": "Autumn half",
+    "sub": "1:56:02, 11 Oct"
+   }
+  ]
+ },
+ "sentence": "Black medals are personal bests: the half and the 5 km."
+}

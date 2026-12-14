@@ -1,0 +1,60 @@
+{
+ "question": "Is my stress low, medium or high?",
+ "frame": {
+  "time": "16:20",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "STRESS TODAY",
+  "title": "Stress 38: in the low range"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "level_bar",
+    "min": 0,
+    "value": 38,
+    "text": "38",
+    "ranges": [
+     {
+      "name": "low",
+      "to": 50
+     },
+     {
+      "name": "medium",
+      "to": 75
+     },
+     {
+      "name": "high",
+      "to": 100
+     }
+    ]
+   },
+   {
+    "weight": 2,
+    "element": "list",
+    "points": [
+     {
+      "sign": "dot",
+      "text": "Morning 24, calm"
+     },
+     {
+      "sign": "dot",
+      "text": "Peak 71 around 11:00"
+     },
+     {
+      "sign": "dot",
+      "text": "Mean this week 44"
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "One tense hour before noon, otherwise a calm day."
+}

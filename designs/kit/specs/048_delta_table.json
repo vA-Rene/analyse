@@ -1,0 +1,133 @@
+{
+ "question": "What changed across all measures?",
+ "frame": {
+  "time": "19:40",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "LAST FOUR WEEKS, BAR = CHANGE AGAINST THE WEEK BEFORE",
+  "title": "Three weeks up, then a planned step back"
+ },
+ "content": {
+  "element": "delta_table",
+  "columns": [
+   "Week 43",
+   "Week 44",
+   "Week 45",
+   "Week 46"
+  ],
+  "rows": [
+   {
+    "name": "Distance",
+    "cells": [
+     {
+      "text": "24 km",
+      "change": 14
+     },
+     {
+      "text": "28 km",
+      "change": 17
+     },
+     {
+      "text": "31 km",
+      "change": 11
+     },
+     {
+      "text": "22 km",
+      "change": -29
+     }
+    ]
+   },
+   {
+    "name": "Time",
+    "cells": [
+     {
+      "text": "2:20 h",
+      "change": 12
+     },
+     {
+      "text": "2:45 h",
+      "change": 18
+     },
+     {
+      "text": "3:05 h",
+      "change": 12
+     },
+     {
+      "text": "2:10 h",
+      "change": -30
+     }
+    ]
+   },
+   {
+    "name": "Long run",
+    "cells": [
+     {
+      "text": "10 km",
+      "change": 0
+     },
+     {
+      "text": "12 km",
+      "change": 20
+     },
+     {
+      "text": "14 km",
+      "change": 17
+     },
+     {
+      "text": "10 km",
+      "change": -29
+     }
+    ]
+   },
+   {
+    "name": "Sleep",
+    "cells": [
+     {
+      "text": "7:10 h",
+      "change": 2
+     },
+     {
+      "text": "7:00 h",
+      "change": -2
+     },
+     {
+      "text": "6:40 h",
+      "change": -5
+     },
+     {
+      "text": "7:25 h",
+      "change": 11
+     }
+    ]
+   },
+   {
+    "name": "Resting HR",
+    "cells": [
+     {
+      "text": "49",
+      "change": 0
+     },
+     {
+      "text": "49",
+      "change": 0
+     },
+     {
+      "text": "51",
+      "change": 4
+     },
+     {
+      "text": "48",
+      "change": -6
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "Sleep rose and resting HR fell in the easy week: it worked."
+}

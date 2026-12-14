@@ -1,0 +1,25 @@
+{
+ "question": "How many calories did I burn today?",
+ "header": {
+  "label": "TODAY CALORIES",
+  "title": "Calories are not available in athlete data"
+ },
+ "content": {
+  "element": "text",
+  "inverted": true,
+  "size": "huge",
+  "bold": true,
+  "centered": true,
+  "content": "?"
+ },
+ "sentence": "Energy levels are at 33, but calorie metrics are not tracked.",
+ "frame": {
+  "time": "19:40",
+  "date": "Thursday, 19 November",
+  "weather": "",
+  "today": "2 sessions today",
+  "next": "",
+  "week": "Week 8.4 h",
+  "energy": "Energy 33"
+ }
+}

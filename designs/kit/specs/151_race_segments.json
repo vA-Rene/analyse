@@ -1,0 +1,47 @@
+{
+ "question": "Where did my race time go?",
+ "frame": {
+  "time": "19:10",
+  "date": "Tuesday, 18 August",
+  "weather": "24°, sunny, dry",
+  "today": "Today: swim 2.5 km",
+  "next": "18:30 at the pool",
+  "week": "Week 3.2 / 11 h",
+  "energy": "Energy 22"
+ },
+ "header": {
+  "label": "OLYMPIC TRIATHLON, 16 AUGUST",
+  "title": "2:47:45, almost half of it on the bike"
+ },
+ "content": {
+  "element": "race_segments",
+  "segments": [
+   {
+    "name": "Swim",
+    "sec": 1900,
+    "pattern": "hlines"
+   },
+   {
+    "name": "T1",
+    "sec": 190,
+    "pattern": "black"
+   },
+   {
+    "name": "Bike",
+    "sec": 4710,
+    "pattern": "light"
+   },
+   {
+    "name": "T2",
+    "sec": 125,
+    "pattern": "black"
+   },
+   {
+    "name": "Run",
+    "sec": 3140,
+    "pattern": "gray"
+   }
+  ]
+ },
+ "sentence": "The two transitions cost 5:15 together."
+}

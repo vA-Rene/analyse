@@ -1,0 +1,111 @@
+{
+ "question": "I feel worn out. Should I do my tempo run today?",
+ "shows": "Marked range in the line, a clear no",
+ "athlete": "laeufer",
+ "date": "2026-02-11",
+ "time": "17:30",
+ "frame": {
+  "time": "17:30",
+  "date": "Wednesday, 11 February",
+  "weather": "2°, overcast, dry until 21:00",
+  "today": "Planned: tempo run 8 km",
+  "next": "Advice: skip it today",
+  "week": "Week 17.0 km",
+  "energy": "Energy 17"
+ },
+ "header": {
+  "label": "YOUR QUESTION",
+  "title": "No tempo today: your body is fighting"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "line",
+    "title": "Resting HR, 14 days",
+    "series": [
+     {
+      "values": [
+       46,
+       47,
+       48,
+       46,
+       46,
+       48,
+       47,
+       48,
+       48,
+       49,
+       51,
+       55,
+       55,
+       53
+      ],
+      "points": true
+     }
+    ],
+    "x": [
+     "29 Jan",
+     "30 Jan",
+     "31 Jan",
+     "1 Feb",
+     "2 Feb",
+     "3 Feb",
+     "4 Feb",
+     "5 Feb",
+     "6 Feb",
+     "7 Feb",
+     "8 Feb",
+     "9 Feb",
+     "10 Feb",
+     "11 Feb"
+    ],
+    "x_show": [
+     0,
+     6,
+     13
+    ],
+    "y": {
+     "min": 43,
+     "max": 58,
+     "marks": [
+      43,
+      47,
+      55
+     ]
+    },
+    "annotate": [
+     {
+      "type": "band",
+      "from": 45.48275862068966,
+      "to": 49.48275862068966,
+      "text": "normal"
+     },
+     {
+      "type": "range",
+      "from": 10,
+      "to": 13,
+      "text": "raised since Sunday"
+     }
+    ]
+   },
+   {
+    "weight": 2,
+    "rows": [
+     {
+      "element": "number",
+      "title": "Resting HR above normal",
+      "value": "+6",
+      "unit": "beats"
+     },
+     {
+      "element": "number",
+      "title": "Breaths/min (usually 14)",
+      "value": "16"
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "Heart rate and breathing are both up. That looks like an infection, not tiredness. Rest today."
+}

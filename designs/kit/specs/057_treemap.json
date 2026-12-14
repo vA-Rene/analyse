@@ -1,0 +1,85 @@
+{
+ "question": "What made up my year?",
+ "frame": {
+  "time": "19:40",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "352 HOURS OF SPORT IN 2026, AREA = TIME",
+  "title": "Half of 352 hours was running, mostly easy"
+ },
+ "content": {
+  "element": "treemap",
+  "groups": [
+   {
+    "name": "Run",
+    "text": "182 h",
+    "pattern": "light",
+    "items": [
+     {
+      "name": "Easy runs",
+      "value": 104,
+      "text": "104 h"
+     },
+     {
+      "name": "Long runs",
+      "value": 52,
+      "text": "52 h"
+     },
+     {
+      "name": "Tempo, intervals",
+      "value": 26,
+      "text": "26 h"
+     }
+    ]
+   },
+   {
+    "name": "Bike",
+    "text": "96 h",
+    "pattern": "dots",
+    "items": [
+     {
+      "name": "Commute",
+      "value": 58,
+      "text": "58 h"
+     },
+     {
+      "name": "Tours",
+      "value": 38,
+      "text": "38 h"
+     }
+    ]
+   },
+   {
+    "name": "Strength",
+    "text": "41 h",
+    "pattern": "white",
+    "items": [
+     {
+      "name": "Strength",
+      "value": 41,
+      "text": "41 h"
+     }
+    ]
+   },
+   {
+    "name": "Hiking",
+    "text": "33 h",
+    "pattern": "hlines",
+    "items": [
+     {
+      "name": "Hiking",
+      "value": 33,
+      "text": "33 h"
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "Commuting by bike alone adds up to 58 hours."
+}

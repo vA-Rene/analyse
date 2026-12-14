@@ -1,0 +1,43 @@
+{
+ "question": "How was my week?",
+ "shows": "Report as a list with check marks and one warning",
+ "numbers": "made up",
+ "frame": {
+  "time": "19:10",
+  "date": "Sunday, 22 November",
+  "weather": "5°, clear, dry",
+  "today": "Rest day",
+  "next": "Tomorrow: 8 km easy",
+  "week": "Week 41 / 40 km",
+  "energy": "Energy 64"
+ },
+ "header": {
+  "label": "WEEK 47 IN REVIEW",
+  "title": "Four of five goals achieved"
+ },
+ "content": {
+  "element": "list",
+  "points": [
+   {
+    "sign": "check",
+    "text": "4 runs as planned, 41 km"
+   },
+   {
+    "sign": "check",
+    "text": "Long run: 18 km easy, all the way"
+   },
+   {
+    "sign": "check",
+    "text": "Strength on Thursday"
+   },
+   {
+    "sign": "check",
+    "text": "Sleep 7:25 on average"
+   },
+   {
+    "sign": "warn",
+    "text": "Two easy runs were too fast"
+   }
+  ]
+ }
+}

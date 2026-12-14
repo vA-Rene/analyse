@@ -1,0 +1,63 @@
+{
+ "question": "What do I need for race day?",
+ "frame": {
+  "time": "20:15",
+  "date": "Saturday, 13 March",
+  "weather": "6°, clear, dry tomorrow",
+  "today": "Today: rest day",
+  "next": "Race tomorrow at 10:00",
+  "week": "Week 12 / 33 km",
+  "energy": "Energy 78"
+ },
+ "header": {
+  "label": "RACE DAY CHECKLIST",
+  "title": "Five of eight are done"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 5,
+    "element": "checklist",
+    "columns": 2,
+    "items": [
+     {
+      "text": "Race number, pins",
+      "done": true
+     },
+     {
+      "text": "Shoes, laces checked",
+      "done": true
+     },
+     {
+      "text": "Watch charged",
+      "done": true
+     },
+     {
+      "text": "Two gels",
+      "done": true
+     },
+     {
+      "text": "Train ticket",
+      "done": true
+     },
+     {
+      "text": "Breakfast by 7:00"
+     },
+     {
+      "text": "Warm clothes for after"
+     },
+     {
+      "text": "Plasters, vaseline"
+     }
+    ]
+   },
+   {
+    "element": "number",
+    "title": "Open",
+    "value": "3",
+    "sub": "one of them tomorrow"
+   }
+  ]
+ },
+ "sentence": "Pack the warm clothes and the plasters tonight."
+}

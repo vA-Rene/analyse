@@ -1,0 +1,69 @@
+{
+ "question": "What does running easy actually mean?",
+ "shows": "Explanation with scale, bracket and pointer",
+ "athlete": "laeufer",
+ "date": "2026-11-19",
+ "time": "07:20",
+ "frame": {
+  "time": "07:20",
+  "date": "Thursday, 19 November",
+  "weather": "4°, fog, dry until 18:00",
+  "today": "Today: strength training",
+  "next": "Next run tomorrow: 8 km easy",
+  "week": "Week 18.3 km",
+  "energy": "Energy 47"
+ },
+ "header": {
+  "label": "EXPLAINED",
+  "title": "Easy means for you: heart rate below 132"
+ },
+ "content": {
+  "element": "scale",
+  "unit": "HR",
+  "segments": [
+   {
+    "name": "Zone 1",
+    "from": 94,
+    "to": 113,
+    "pattern": "white"
+   },
+   {
+    "name": "Zone 2",
+    "from": 113,
+    "to": 132,
+    "pattern": "light"
+   },
+   {
+    "name": "Zone 3",
+    "from": 132,
+    "to": 150,
+    "pattern": "gray"
+   },
+   {
+    "name": "Zone 4",
+    "from": 150,
+    "to": 169,
+    "pattern": "hatched"
+   },
+   {
+    "name": "Zone 5",
+    "from": 169,
+    "to": 188,
+    "pattern": "black"
+   }
+  ],
+  "range": {
+   "from": 94,
+   "to": 132,
+   "text": "easy: you can hold a conversation"
+  },
+  "pointer": [
+   {
+    "value": 143,
+    "raised": true,
+    "text": "Wednesday's run: 143"
+   }
+  ]
+ },
+ "sentence": "On Wednesday you were above that, 29 % of the time in zones 4 and 5. That was a tempo session, as it should be."
+}

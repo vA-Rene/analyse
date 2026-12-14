@@ -1,0 +1,97 @@
+{
+ "question": "How much did my heart rate vary each day?",
+ "frame": {
+  "time": "21:10",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 40"
+ },
+ "header": {
+  "label": "HEART RATE, 14 DAYS",
+  "title": "Wide swings on run days, calm otherwise"
+ },
+ "content": {
+  "element": "range_line",
+  "x": [
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20"
+  ],
+  "name": "daily average",
+  "range_name": "lowest to highest",
+  "low": [
+   45,
+   44,
+   46,
+   44,
+   45,
+   44,
+   43,
+   45,
+   46,
+   44,
+   45,
+   44,
+   46,
+   44
+  ],
+  "high": [
+   112,
+   168,
+   118,
+   158,
+   108,
+   174,
+   121,
+   115,
+   166,
+   110,
+   156,
+   119,
+   172,
+   114
+  ],
+  "values": [
+   60,
+   67,
+   61,
+   65,
+   59,
+   70,
+   62,
+   60,
+   66,
+   59,
+   64,
+   61,
+   69,
+   60
+  ],
+  "y": {
+   "min": 30,
+   "max": 180,
+   "marks": [
+    30,
+    80,
+    130,
+    180
+   ],
+   "unit": "bpm"
+  }
+ },
+ "sentence": "Run days reach 156 to 174, rest days stay below 122."
+}

@@ -1,0 +1,34 @@
+{
+ "question": "Was I faster than usual here?",
+ "frame": {
+  "time": "18:50",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 40"
+ },
+ "header": {
+  "label": "RIVER LOOP, 10 KM",
+  "title": "Ahead until km 5, then you lost 42 s"
+ },
+ "content": {
+  "element": "session_compare_same_route",
+  "title": "gap to your best run here (12 September, 51:28)",
+  "gap": [
+   0,
+   -4,
+   -7,
+   -9,
+   -6,
+   -2,
+   5,
+   14,
+   25,
+   34,
+   42
+  ]
+ },
+ "sentence": "Today 52:10 against 51:28: the second half cost the time."
+}

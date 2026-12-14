@@ -1,0 +1,95 @@
+{
+ "question": "Show every run by pace.",
+ "frame": {
+  "time": "19:40",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "ALL 53 RUNS SINCE JUNE",
+  "title": "45 of 53 runs between 5:15 and 6:00 per km"
+ },
+ "content": {
+  "element": "bee_swarm",
+  "radius": 8,
+  "values": [
+   344,
+   348,
+   346,
+   336,
+   325,
+   343,
+   356,
+   340,
+   330,
+   335,
+   341,
+   352,
+   345,
+   324,
+   333,
+   351,
+   347,
+   339,
+   332,
+   330,
+   350,
+   354,
+   331,
+   329,
+   341,
+   346,
+   349,
+   338,
+   323,
+   341,
+   355,
+   341,
+   333,
+   333,
+   337,
+   353,
+   348,
+   325,
+   332,
+   349,
+   346,
+   343,
+   333,
+   327,
+   285,
+   288,
+   292,
+   296,
+   300,
+   279,
+   305,
+   290,
+   348
+  ],
+  "highlight": [
+   {
+    "index": 52,
+    "text": "Thursday 5:48"
+   }
+  ],
+  "axis": {
+   "min": 270,
+   "max": 370,
+   "marks": [
+    280,
+    300,
+    320,
+    340,
+    360
+   ],
+   "format": "m:ss",
+   "unit": "/km"
+  }
+ },
+ "sentence": "The small group on the left are your eight tempo runs."
+}

@@ -1,0 +1,105 @@
+{
+ "question": "My half marathon is tomorrow. Am I ready?",
+ "shows": "Line with a normal band, two key figures beside it",
+ "athlete": "laeufer",
+ "date": "2026-10-17",
+ "time": "20:40",
+ "frame": {
+  "time": "20:40",
+  "date": "Saturday, 17 October",
+  "weather": "11°, dry, tomorrow morning 7° and calm",
+  "today": "Rest day before the race",
+  "next": "Tomorrow 10:00: half marathon",
+  "week": "Week 21.1 km",
+  "energy": "Energy 43"
+ },
+ "header": {
+  "label": "HALF MARATHON TOMORROW",
+  "title": "You are rested: run it"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "line",
+    "title": "Resting HR, 14 days",
+    "series": [
+     {
+      "values": [
+       48,
+       48,
+       47,
+       49,
+       46,
+       49,
+       47,
+       47,
+       48,
+       45,
+       48,
+       47,
+       48,
+       49
+      ],
+      "points": true
+     }
+    ],
+    "x": [
+     "4 Oct",
+     "5 Oct",
+     "6 Oct",
+     "7 Oct",
+     "8 Oct",
+     "9 Oct",
+     "10 Oct",
+     "11 Oct",
+     "12 Oct",
+     "13 Oct",
+     "14 Oct",
+     "15 Oct",
+     "16 Oct",
+     "17 Oct"
+    ],
+    "x_show": [
+     0,
+     6,
+     13
+    ],
+    "y": {
+     "min": 41,
+     "max": 53,
+     "marks": [
+      41,
+      47,
+      53
+     ]
+    },
+    "annotate": [
+     {
+      "type": "band",
+      "from": 44.983333333333334,
+      "to": 48.983333333333334,
+      "text": "your normal range"
+     }
+    ]
+   },
+   {
+    "weight": 2,
+    "rows": [
+     {
+      "element": "number",
+      "title": "Sleep, 7 nights",
+      "value": "7:45",
+      "unit": "h"
+     },
+     {
+      "element": "number",
+      "title": "Run km (usually 47)",
+      "value": "21.1"
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "Resting HR 49 as always, sleep steady, volume reduced. Start the first 5 km deliberately easy."
+}

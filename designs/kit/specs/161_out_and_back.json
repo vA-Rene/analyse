@@ -1,0 +1,35 @@
+{
+ "question": "Was the way back slower?",
+ "frame": {
+  "time": "18:50",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 40"
+ },
+ "header": {
+  "label": "OUT AND BACK ALONG THE CANAL, 10 KM",
+  "title": "The way back was 1:35 slower"
+ },
+ "content": {
+  "element": "out_and_back",
+  "title": "pace per kilometre: out on top, back below, between them the difference",
+  "out": [
+   318,
+   315,
+   312,
+   314,
+   311
+  ],
+  "back": [
+   322,
+   328,
+   333,
+   338,
+   344
+  ]
+ },
+ "sentence": "You lost the most on the final kilometre home: 26 s."
+}

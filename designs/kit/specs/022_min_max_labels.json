@@ -1,0 +1,95 @@
+{
+ "question": "What were the extremes?",
+ "frame": {
+  "time": "18:45",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "RUNNING KILOMETRES PER WEEK, 26 WEEKS",
+  "title": "From 20 km in July to 62 km in September"
+ },
+ "content": {
+  "element": "min_max_labels",
+  "unit": "km",
+  "x": [
+   "25 May",
+   "1 Jun",
+   "8 Jun",
+   "15 Jun",
+   "22 Jun",
+   "29 Jun",
+   "6 Jul",
+   "13 Jul",
+   "20 Jul",
+   "27 Jul",
+   "3 Aug",
+   "10 Aug",
+   "17 Aug",
+   "24 Aug",
+   "31 Aug",
+   "7 Sep",
+   "14 Sep",
+   "21 Sep",
+   "28 Sep",
+   "5 Oct",
+   "12 Oct",
+   "19 Oct",
+   "26 Oct",
+   "2 Nov",
+   "9 Nov",
+   "16 Nov"
+  ],
+  "x_show": [
+   0,
+   5,
+   10,
+   15,
+   20,
+   25
+  ],
+  "values": [
+   34,
+   36,
+   38,
+   40,
+   37,
+   41,
+   32,
+   24,
+   20,
+   28,
+   34,
+   40,
+   44,
+   48,
+   52,
+   56,
+   62,
+   50,
+   30,
+   36,
+   40,
+   42,
+   38,
+   41,
+   44,
+   42
+  ],
+  "y": {
+   "min": 0,
+   "max": 70,
+   "marks": [
+    0,
+    35,
+    70
+   ],
+   "unit": "km"
+  }
+ },
+ "sentence": "Low: your holiday week. Peak: three weeks before the race."
+}

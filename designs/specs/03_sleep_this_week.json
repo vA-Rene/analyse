@@ -1,0 +1,83 @@
+{
+ "question": "How was my sleep this week?",
+ "shows": "Bars with values and a threshold, two key figures",
+ "athlete": "schwimmer",
+ "date": "2026-09-27",
+ "time": "20:15",
+ "frame": {
+  "time": "20:15",
+  "date": "Sunday, 27 September",
+  "weather": "14°, light rain until 22:00",
+  "today": "Rest day",
+  "next": "Tomorrow 06:15: swim 3.2 km",
+  "week": "Week 12.7 km",
+  "energy": "Energy 16"
+ },
+ "header": {
+  "label": "SLEEP, 7 NIGHTS",
+  "title": "58 minutes short, every night"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "bars",
+    "values": [
+     4.38,
+     6.6,
+     5.38,
+     6.02,
+     4.58,
+     7.4,
+     7.33
+    ],
+    "x": [
+     "Mon",
+     "Tue",
+     "Wed",
+     "Thu",
+     "Fri",
+     "Sat",
+     "Sun"
+    ],
+    "show_values": true,
+    "y": {
+     "min": 4,
+     "max": 9,
+     "marks": [
+      4,
+      9
+     ],
+     "format": "h:mm",
+     "unit": "h"
+    },
+    "annotate": [
+     {
+      "type": "threshold",
+      "value": 6.92,
+      "legend": true,
+      "text": "your summer average: 6:55 h"
+     }
+    ]
+   },
+   {
+    "weight": 2,
+    "rows": [
+     {
+      "element": "number",
+      "title": "Average this week",
+      "value": "5:57",
+      "unit": "h"
+     },
+     {
+      "element": "number",
+      "title": "Missing since 7 September",
+      "value": "19",
+      "unit": "hours"
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "For three weeks you have gone to bed at 23:42 instead of 22:44, but still get up just as early."
+}

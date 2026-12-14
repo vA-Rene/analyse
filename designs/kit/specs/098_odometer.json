@@ -1,0 +1,36 @@
+{
+ "question": "How many kilometres this year?",
+ "frame": {
+  "time": "19:40",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "RUNNING THIS YEAR",
+  "title": "1,847 km so far, 153 short of 2,000"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "odometer",
+    "digits": "018473",
+    "decimals": 1,
+    "unit": "km",
+    "sub": "since 1 January"
+   },
+   {
+    "weight": 2,
+    "element": "ring",
+    "value": 0.92,
+    "center": "92 %",
+    "sub": "of 2,000 km"
+   }
+  ]
+ },
+ "sentence": "Six weeks left: 26 km a week gets you to 2,000."
+}

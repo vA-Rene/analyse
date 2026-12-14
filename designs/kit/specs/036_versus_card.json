@@ -1,0 +1,48 @@
+{
+ "question": "Was the race better than last year's?",
+ "frame": {
+  "time": "16:20",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 22"
+ },
+ "header": {
+  "label": "HALF MARATHON, THIS YEAR AGAINST LAST YEAR",
+  "title": "Five and a half minutes faster than 2025"
+ },
+ "content": {
+  "element": "versus_card",
+  "left_name": "2026",
+  "right_name": "2025",
+  "rows": [
+   {
+    "name": "Finish time",
+    "left": "1:47:12",
+    "right": "1:52:40",
+    "winner": "left"
+   },
+   {
+    "name": "Pace per km",
+    "left": "5:05",
+    "right": "5:20",
+    "winner": "left"
+   },
+   {
+    "name": "Second half slower by",
+    "left": "0:48",
+    "right": "3:10",
+    "winner": "left"
+   },
+   {
+    "name": "Average heart rate",
+    "left": "168",
+    "right": "164",
+    "winner": "right"
+   }
+  ]
+ },
+ "sentence": "It cost four more beats, but you kept the pace to the end."
+}

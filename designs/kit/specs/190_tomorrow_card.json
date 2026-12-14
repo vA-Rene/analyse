@@ -1,0 +1,61 @@
+{
+ "question": "What is on tomorrow?",
+ "frame": {
+  "time": "19:40",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "TOMORROW",
+  "title": "Long run, best started at 9:30"
+ },
+ "content": {
+  "element": "tomorrow_card",
+  "day": "SATURDAY, 21 NOVEMBER",
+  "weather": "4° to 8°, rain from 13:00",
+  "session": "Long run 18 km",
+  "detail": "easy, about 1:50 h",
+  "axis": {
+   "from": 7,
+   "to": 19,
+   "marks": [
+    8,
+    10,
+    12,
+    14,
+    16,
+    18
+   ]
+  },
+  "window": {
+   "from": 9.5,
+   "to": 11.5,
+   "text": "best 9:30 to 11:30"
+  },
+  "spans": [
+   {
+    "from": 7,
+    "to": 7.75,
+    "pattern": "black",
+    "text": "dark"
+   },
+   {
+    "from": 13,
+    "to": 16,
+    "pattern": "hatched",
+    "text": "rain"
+   },
+   {
+    "from": 16.5,
+    "to": 19,
+    "pattern": "black",
+    "text": "dark"
+   }
+  ]
+ },
+ "sentence": "Start by 11:00 at the latest and you finish before the rain."
+}

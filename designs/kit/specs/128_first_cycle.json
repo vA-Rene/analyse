@@ -1,0 +1,65 @@
+{
+ "question": "Did I fall asleep quickly?",
+ "frame": {
+  "time": "07:10",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 78"
+ },
+ "header": {
+  "label": "FIRST 90 MINUTES OF THE NIGHT",
+  "title": "Asleep after 9 minutes, deep after 24"
+ },
+ "content": {
+  "element": "first_cycle",
+  "stages": [
+   "Awake",
+   "REM",
+   "Light",
+   "Deep"
+  ],
+  "minutes": 90,
+  "marks": [
+   {
+    "at": 9,
+    "text": "asleep after 9 min"
+   }
+  ],
+  "spans": [
+   {
+    "stage": 0,
+    "from": 0,
+    "to": 9
+   },
+   {
+    "stage": 2,
+    "from": 9,
+    "to": 24
+   },
+   {
+    "stage": 3,
+    "from": 24,
+    "to": 58
+   },
+   {
+    "stage": 2,
+    "from": 58,
+    "to": 71
+   },
+   {
+    "stage": 1,
+    "from": 71,
+    "to": 84
+   },
+   {
+    "stage": 2,
+    "from": 84,
+    "to": 90
+   }
+  ]
+ },
+ "sentence": "Yes. 34 minutes of deep sleep in the first cycle is a strong start."
+}

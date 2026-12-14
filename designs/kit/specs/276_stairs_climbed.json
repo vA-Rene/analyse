@@ -1,0 +1,37 @@
+{
+ "question": "How high have I climbed?",
+ "frame": {
+  "time": "19:40",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "CLIMBED IN NOVEMBER",
+  "title": "1,240 m: one and a half Burj Khalifas"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "stairs_climbed",
+    "value": 1240,
+    "tower": {
+     "name": "Burj Khalifa",
+     "height": 828
+    }
+   },
+   {
+    "weight": 2,
+    "element": "number",
+    "title": "As floors",
+    "value": "413",
+    "sub": "at 3 m per floor"
+   }
+  ]
+ },
+ "sentence": "Most of it came from the two hill runs, 380 m each."
+}

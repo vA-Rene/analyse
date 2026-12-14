@@ -1,0 +1,48 @@
+{
+ "question": "A one-line status of everything?",
+ "frame": {
+  "time": "07:10",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "STATUS",
+  "title": "All normal except a short night"
+ },
+ "content": {
+  "element": "mini_meter_row",
+  "meters": [
+   {
+    "name": "Sleep",
+    "value": 0.4,
+    "text": "5:50 h",
+    "warn": true
+   },
+   {
+    "name": "Energy",
+    "value": 0.6,
+    "text": "62"
+   },
+   {
+    "name": "Stress",
+    "value": 0.2,
+    "text": "24"
+   },
+   {
+    "name": "Load",
+    "value": 0.6,
+    "text": "normal"
+   },
+   {
+    "name": "Resting HR",
+    "value": 0.6,
+    "text": "48 bpm"
+   }
+  ]
+ },
+ "sentence": "Nothing in the way of your easy 8 km. Earlier to bed tonight."
+}

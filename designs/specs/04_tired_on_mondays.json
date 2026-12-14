@@ -1,0 +1,86 @@
+{
+ "question": "Why am I always so tired on Mondays?",
+ "shows": "Time bars: each night as a window, two nights highlighted",
+ "athlete": "triathlet",
+ "date": "2026-08-03",
+ "time": "07:10",
+ "frame": {
+  "time": "07:10",
+  "date": "Monday, 3 August",
+  "weather": "17°, sunny, dry",
+  "today": "Today: swim 2 km easy",
+  "next": "19:00 at the pool",
+  "week": "Week 0 h",
+  "energy": "Energy 29"
+ },
+ "header": {
+  "label": "YOUR NIGHTS, LAST WEEK",
+  "title": "At the weekend 2.9 hours later to bed"
+ },
+ "content": {
+  "element": "timebars",
+  "rows": [
+   {
+    "name": "Mon",
+    "from": 23.45,
+    "to": 30.63,
+    "highlight": false
+   },
+   {
+    "name": "Tue",
+    "from": 22.42,
+    "to": 30.32,
+    "highlight": false
+   },
+   {
+    "name": "Wed",
+    "from": 23.6,
+    "to": 30.02,
+    "highlight": false
+   },
+   {
+    "name": "Thu",
+    "from": 22.77,
+    "to": 30.6,
+    "highlight": false
+   },
+   {
+    "name": "Fri",
+    "from": 25.62,
+    "to": 33.37,
+    "highlight": true
+   },
+   {
+    "name": "Sat",
+    "from": 26.3,
+    "to": 33.27,
+    "highlight": true
+   },
+   {
+    "name": "Sun",
+    "from": 22.95,
+    "to": 30.88,
+    "highlight": false
+   }
+  ],
+  "axis": {
+   "from": 21,
+   "to": 34,
+   "marks": [
+    22,
+    24,
+    26,
+    28,
+    30,
+    32
+   ]
+  },
+  "lines": [
+   {
+    "value": 23.04,
+    "text": "on weekdays: 23:02"
+   }
+  ]
+ },
+ "sentence": "Your body experiences that as a small jet lag every week."
+}

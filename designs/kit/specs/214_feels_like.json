@@ -1,0 +1,50 @@
+{
+ "question": "How cold does it feel?",
+ "frame": {
+  "time": "06:40",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 68"
+ },
+ "header": {
+  "label": "FELT TEMPERATURE",
+  "title": "6° on the thermometer, feels like 1°"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "feels_like",
+    "min": -5,
+    "max": 15,
+    "air": 6,
+    "feels": 1
+   },
+   {
+    "weight": 2,
+    "element": "list",
+    "size": "small",
+    "points": [
+     {
+      "sign": "dot",
+      "lead": "Wind:",
+      "text": "26 km/h from the east"
+     },
+     {
+      "sign": "dot",
+      "lead": "Humidity:",
+      "text": "85 %"
+     },
+     {
+      "sign": "open",
+      "text": "Dress for 1°, not for 6°"
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "The wind takes 5° away. Out of the wind it feels like 6° again."
+}

@@ -1,0 +1,55 @@
+{
+ "question": "What do I pack for the ride?",
+ "frame": {
+  "time": "08:10",
+  "date": "Saturday, 10 October",
+  "weather": "9°, overcast, rain from 14:00",
+  "today": "Today: 3 h endurance",
+  "next": "Start 10:00",
+  "week": "Week 5.5 / 9 h",
+  "energy": "Energy 55"
+ },
+ "header": {
+  "label": "PACKING LIST FOR THE RIDE",
+  "title": "Today with rain jacket and arm warmers"
+ },
+ "content": {
+  "element": "packing_list",
+  "forecast": [
+   {
+    "value": "9°",
+    "text": "at the start, 13° later"
+   },
+   {
+    "value": "Rain",
+    "text": "from 14:00"
+   },
+   {
+    "value": "Overcast",
+    "text": "all day"
+   }
+  ],
+  "items": [
+   {
+    "text": "Rain jacket",
+    "why": "rain from 14:00"
+   },
+   {
+    "text": "Arm warmers",
+    "why": "9° at the start"
+   },
+   {
+    "text": "Two bottles, two bars"
+   },
+   {
+    "text": "Spare tube and pump"
+   },
+   {
+    "text": "Sunglasses",
+    "why": "overcast",
+    "skip": true
+   }
+  ]
+ },
+ "sentence": "Start at 10:00 and you are home an hour before the rain."
+}

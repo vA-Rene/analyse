@@ -1,0 +1,49 @@
+{
+ "question": "How much is left this week?",
+ "frame": {
+  "time": "08:30",
+  "date": "Saturday, 6 June",
+  "weather": "19°, sunny, wind from the west",
+  "today": "Today: 3 h endurance",
+  "next": "Start 10:00",
+  "week": "Week 5.5 / 9 h",
+  "energy": "Energy 55"
+ },
+ "header": {
+  "label": "WEEKLY BUDGET",
+  "title": "5.5 of 9 hours done, 3.5 hours left"
+ },
+ "content": {
+  "element": "week_budget",
+  "budget": 9,
+  "unit": "h",
+  "spent": [
+   {
+    "name": "Bike",
+    "value": 3.5,
+    "pattern": "gray"
+   },
+   {
+    "name": "Run",
+    "value": 1.5,
+    "pattern": "hatched"
+   },
+   {
+    "name": "Swim",
+    "value": 0.5,
+    "pattern": "dots"
+   }
+  ],
+  "left": [
+   {
+    "name": "Today: long ride",
+    "value": 3
+   },
+   {
+    "name": "Run",
+    "value": 0.5
+   }
+  ]
+ },
+ "sentence": "Today's 3 h ride and an easy 30 min run on Sunday fill the week."
+}

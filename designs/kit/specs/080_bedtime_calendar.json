@@ -1,0 +1,78 @@
+{
+ "question": "How regular are my bedtimes?",
+ "frame": {
+  "time": "19:40",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "BEDTIME EVERY NIGHT IN OCTOBER",
+  "title": "Weekends push bedtime past midnight"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "bedtime_calendar",
+    "start_weekday": 3,
+    "days": 31,
+    "times": {
+     "1": 23.1,
+     "2": 1.0,
+     "3": 0.4,
+     "4": 22.5,
+     "5": 23.1,
+     "6": 22.9,
+     "7": 22.7,
+     "8": 22.5,
+     "9": 0.8,
+     "10": 0.2,
+     "11": 22.7,
+     "12": 22.5,
+     "13": 23.1,
+     "14": 22.9,
+     "15": 22.7,
+     "16": 0.6000000000000001,
+     "17": 1.0,
+     "18": 22.9,
+     "19": 22.7,
+     "20": 22.5,
+     "21": 23.1,
+     "22": 22.9,
+     "23": 0.4,
+     "24": 0.8,
+     "25": 23.1,
+     "26": 22.9,
+     "27": 22.7,
+     "28": 22.5,
+     "29": 23.1,
+     "30": 0.2,
+     "31": 0.6000000000000001
+    },
+    "late_after": 23.75
+   },
+   {
+    "weight": 2,
+    "rows": [
+     {
+      "weight": 2,
+      "element": "number",
+      "title": "Nights after 23:45",
+      "value": "10"
+     },
+     {
+      "weight": 3,
+      "element": "text",
+      "size": "small",
+      "content": "Black dials are the late nights, all Fr and Sa. The hand points to the hour as on a wall clock."
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "The weekend shifts your night by about 90 minutes."
+}

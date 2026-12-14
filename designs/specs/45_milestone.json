@@ -1,0 +1,51 @@
+{
+ "question": "(the device speaks up on its own)",
+ "shows": "Full screen: a milestone celebrated big",
+ "numbers": "made up",
+ "fullscreen": true,
+ "header": {
+  "label": "MILESTONE",
+  "right": "14 November 2026"
+ },
+ "content": {
+  "rows": [
+   {
+    "weight": 3,
+    "element": "text",
+    "inverted": true,
+    "size": "huge",
+    "bold": true,
+    "centered": true,
+    "content": "1,000 km"
+   },
+   {
+    "weight": 3,
+    "columns": [
+     {
+      "element": "number",
+      "title": "Runs",
+      "value": "112"
+     },
+     {
+      "element": "number",
+      "title": "Hours",
+      "value": "89"
+     },
+     {
+      "element": "number",
+      "title": "longest run",
+      "value": "24.1",
+      "unit": "km"
+     }
+    ]
+   },
+   {
+    "weight": 1,
+    "element": "text",
+    "centered": true,
+    "content": "Last year you were at 640 km on the same day."
+   }
+  ],
+  "divider": false
+ }
+}

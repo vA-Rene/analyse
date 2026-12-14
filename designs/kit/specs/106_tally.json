@@ -1,0 +1,52 @@
+{
+ "question": "How many swims this month?",
+ "frame": {
+  "time": "20:15",
+  "date": "Monday, 31 August",
+  "weather": "22°, light cloud, dry",
+  "today": "Today: swim 2.5 km, done",
+  "next": "Tomorrow: bike 90 min",
+  "week": "Week 1.0 / 11 h",
+  "energy": "Energy 52"
+ },
+ "header": {
+  "label": "SWIMMING IN AUGUST",
+  "title": "13 swims in August, a new record"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "tally",
+    "count": 13,
+    "text": "13",
+    "sub": "one stroke per swim"
+   },
+   {
+    "weight": 2,
+    "element": "hbars",
+    "title": "Swims per month",
+    "max": 14,
+    "rows": [
+     {
+      "name": "June",
+      "value": 9,
+      "text": "9"
+     },
+     {
+      "name": "July",
+      "value": 11,
+      "text": "11"
+     },
+     {
+      "name": "August",
+      "value": 13,
+      "text": "13",
+      "highlight": true
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "Three swims a week all month: 31.5 km in total."
+}

@@ -1,0 +1,69 @@
+{
+ "question": "Is this month bigger than last?",
+ "frame": {
+  "time": "20:10",
+  "date": "Monday, 30 November",
+  "weather": "3°, clear, light frost",
+  "today": "Today: rest day",
+  "next": "Tomorrow: 8 km easy",
+  "week": "Week 0 / 28 km",
+  "energy": "Energy 71"
+ },
+ "header": {
+  "label": "KM BY DAYS OF THE MONTH",
+  "title": "November is 20 % bigger than October"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 4,
+    "element": "ghost_bars",
+    "x": [
+     "1 to 7",
+     "8 to 14",
+     "15 to 21",
+     "22 to 28",
+     "from 29"
+    ],
+    "y": {
+     "marks": [
+      0,
+      10,
+      20,
+      30
+     ],
+     "max": 36
+    },
+    "now": {
+     "name": "November",
+     "values": [
+      26,
+      30,
+      33,
+      29,
+      6
+     ]
+    },
+    "before": {
+     "name": "October",
+     "values": [
+      22,
+      24,
+      27,
+      21,
+      9
+     ]
+    }
+   },
+   {
+    "weight": 1,
+    "element": "number",
+    "title": "November",
+    "value": "124",
+    "unit": "km",
+    "sub": "October: 103 km"
+   }
+  ]
+ },
+ "sentence": "Every full week was bigger. That is steep: hold it in December."
+}

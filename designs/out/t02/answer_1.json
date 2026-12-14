@@ -1,0 +1,51 @@
+{
+ "question": "How has my weekly running distance developed over the last three months?",
+ "header": {
+  "label": "RUNNING DISTANCE",
+  "title": "Last 12 weeks: 18.3 km this week"
+ },
+ "content": {
+  "element": "bars",
+  "values": [
+   36.9,
+   48.0,
+   48.4,
+   49.8,
+   40.6,
+   35.2,
+   42.2,
+   22.9,
+   25.7,
+   41.4,
+   41.4,
+   18.3
+  ],
+  "x": [
+   "31.8.",
+   "7.9.",
+   "14.9.",
+   "21.9.",
+   "28.9.",
+   "5.10.",
+   "12.10.",
+   "19.10.",
+   "26.10.",
+   "2.11.",
+   "9.11.",
+   "16.11."
+  ],
+  "show_values": true,
+  "value_format": "{:.1f}",
+  "title": "Run distance per week"
+ },
+ "sentence": "Weekly running distance peaked at 49.8 km earlier in the period.",
+ "frame": {
+  "time": "19:40",
+  "date": "Thursday, 19 November",
+  "weather": "",
+  "today": "1 session today",
+  "next": "",
+  "week": "Week 2.1 h",
+  "energy": "Energy 47"
+ }
+}

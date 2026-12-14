@@ -1,0 +1,52 @@
+{
+ "question": "What is going up and what down?",
+ "frame": {
+  "time": "19:15",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "LAST FOUR WEEKS",
+  "title": "Volume up, sleep down, the rest steady"
+ },
+ "content": {
+  "element": "trend_arrow_row",
+  "items": [
+   {
+    "name": "Weekly km",
+    "slope": 0.8,
+    "value": "42",
+    "sub": "+9 km"
+   },
+   {
+    "name": "VO2max",
+    "slope": 0.25,
+    "value": "52",
+    "sub": "+1"
+   },
+   {
+    "name": "Weight",
+    "slope": 0,
+    "value": "73.0 kg",
+    "sub": "unchanged"
+   },
+   {
+    "name": "Resting HR",
+    "slope": -0.2,
+    "value": "48",
+    "sub": "−1 bpm"
+   },
+   {
+    "name": "Sleep",
+    "slope": -0.7,
+    "value": "6:39 h",
+    "sub": "−39 min"
+   }
+  ]
+ },
+ "sentence": "More kilometres on less sleep rarely goes well for long."
+}

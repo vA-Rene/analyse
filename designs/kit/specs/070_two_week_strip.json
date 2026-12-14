@@ -1,0 +1,90 @@
+{
+ "question": "What is behind me and what is ahead?",
+ "frame": {
+  "time": "20:10",
+  "date": "Sunday, 22 November",
+  "weather": "4°, clear, light frost overnight",
+  "today": "Today: rest day",
+  "next": "Next: Monday 6 km easy",
+  "week": "Week 32 / 30 km",
+  "energy": "Energy 58"
+ },
+ "header": {
+  "label": "LAST WEEK AND NEXT WEEK",
+  "title": "32 km done, 38 km planned"
+ },
+ "content": {
+  "element": "two_week_strip",
+  "captions": [
+   "Done: 32 km in 4 runs",
+   "Planned: 38 km in 4 runs"
+  ],
+  "days": [
+   {
+    "day": "Mo",
+    "kind": "run",
+    "text": "6"
+   },
+   {
+    "day": "Tu",
+    "kind": "strength"
+   },
+   {
+    "day": "We",
+    "kind": "run",
+    "text": "8"
+   },
+   {
+    "day": "Th",
+    "kind": "rest"
+   },
+   {
+    "day": "Fr",
+    "kind": "run",
+    "text": "8"
+   },
+   {
+    "day": "Sa",
+    "kind": "rest"
+   },
+   {
+    "day": "Su",
+    "kind": "run",
+    "text": "10"
+   },
+   {
+    "day": "Mo",
+    "kind": "run",
+    "text": "6"
+   },
+   {
+    "day": "Tu",
+    "kind": "strength"
+   },
+   {
+    "day": "We",
+    "kind": "run",
+    "text": "9"
+   },
+   {
+    "day": "Th",
+    "kind": "rest"
+   },
+   {
+    "day": "Fr",
+    "kind": "run",
+    "text": "8"
+   },
+   {
+    "day": "Sa",
+    "kind": "rest"
+   },
+   {
+    "day": "Su",
+    "kind": "run",
+    "text": "15"
+   }
+  ]
+ },
+ "sentence": "Numbers are kilometres. The long run grows from 10 to 15 km."
+}

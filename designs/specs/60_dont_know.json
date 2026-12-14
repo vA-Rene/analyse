@@ -1,0 +1,50 @@
+{
+ "question": "How much did I drink today?",
+ "shows": "Honest answer when the data is missing",
+ "numbers": "made up",
+ "frame": {
+  "time": "18:10",
+  "date": "Saturday, 6 June",
+  "weather": "19°, sunny, wind from the west",
+  "today": "Today: 3 h endurance",
+  "next": "Start 10:00",
+  "week": "Week 5.5 / 9 h",
+  "energy": "Energy 30"
+ },
+ "header": {
+  "label": "I DON'T KNOW",
+  "title": "Your watch does not track what you drink"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 1,
+    "element": "text",
+    "inverted": true,
+    "size": "huge",
+    "bold": true,
+    "centered": true,
+    "content": "?"
+   },
+   {
+    "weight": 4,
+    "element": "list",
+    "points": [
+     {
+      "sign": "check",
+      "text": "What I can see: 3 h on the bike at 19°"
+     },
+     {
+      "sign": "open",
+      "text": "Tell me and I will remember it"
+     },
+     {
+      "sign": "open",
+      "text": "After a day like this: more than usual"
+     }
+    ]
+   }
+  ],
+  "divider": false
+ }
+}

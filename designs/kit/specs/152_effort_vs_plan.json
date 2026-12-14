@@ -1,0 +1,127 @@
+{
+ "question": "Did I do what was planned?",
+ "frame": {
+  "time": "19:40",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 34"
+ },
+ "header": {
+  "label": "INTERVALS: PLAN AGAINST DONE",
+  "title": "Four of five reps done, the fifth cut short"
+ },
+ "content": {
+  "element": "effort_vs_plan",
+  "step": 10,
+  "rows": [
+   {
+    "name": "Plan",
+    "sub": "5 × 4 min",
+    "parts": [
+     {
+      "min": 15,
+      "height": 0.35
+     },
+     {
+      "min": 4,
+      "height": 0.9
+     },
+     {
+      "min": 2,
+      "height": 0.25
+     },
+     {
+      "min": 4,
+      "height": 0.9
+     },
+     {
+      "min": 2,
+      "height": 0.25
+     },
+     {
+      "min": 4,
+      "height": 0.9
+     },
+     {
+      "min": 2,
+      "height": 0.25
+     },
+     {
+      "min": 4,
+      "height": 0.9
+     },
+     {
+      "min": 2,
+      "height": 0.25
+     },
+     {
+      "min": 4,
+      "height": 0.9
+     },
+     {
+      "min": 2,
+      "height": 0.25
+     },
+     {
+      "min": 10,
+      "height": 0.35
+     }
+    ]
+   },
+   {
+    "name": "Done",
+    "sub": "4 × 4 min",
+    "parts": [
+     {
+      "min": 15,
+      "height": 0.35
+     },
+     {
+      "min": 4,
+      "height": 0.9
+     },
+     {
+      "min": 2,
+      "height": 0.25
+     },
+     {
+      "min": 4,
+      "height": 0.9
+     },
+     {
+      "min": 2,
+      "height": 0.25
+     },
+     {
+      "min": 4,
+      "height": 0.9
+     },
+     {
+      "min": 2,
+      "height": 0.25
+     },
+     {
+      "min": 4,
+      "height": 0.9
+     },
+     {
+      "min": 2,
+      "height": 0.25
+     },
+     {
+      "min": 2,
+      "height": 0.9
+     },
+     {
+      "min": 14,
+      "height": 0.3
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "Rep five ended after 2 minutes, the cool-down was longer."
+}

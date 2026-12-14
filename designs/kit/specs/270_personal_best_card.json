@@ -1,0 +1,30 @@
+{
+ "question": "Was that a best time?",
+ "frame": {
+  "time": "11:05",
+  "date": "Sunday, 8 November",
+  "weather": "9°, cloudy, dry",
+  "today": "Today: 10 km race",
+  "next": "Done at 10:20",
+  "week": "Week 24 / 25 km",
+  "energy": "Energy 34"
+ },
+ "header": {
+  "label": "BEST TIME",
+  "title": "Yes: your fastest 10 km so far"
+ },
+ "content": {
+  "element": "personal_best_card",
+  "old": {
+   "value": "50:42",
+   "sub": "12 April"
+  },
+  "new": {
+   "value": "50:00",
+   "sub": "today, 8 November"
+  },
+  "diff": "−0:42",
+  "diff_sub": "4 s per km faster"
+ },
+ "sentence": "You ran the second half 30 seconds faster than the first."
+}

@@ -1,0 +1,78 @@
+{
+ "question": "What is on this week?",
+ "shows": "Weekly plan from memory (plan made up)",
+ "athlete": "halbprofi",
+ "date": "2026-09-14",
+ "time": "06:45",
+ "frame": {
+  "time": "06:45",
+  "date": "Monday, 14 September",
+  "weather": "12°, fog, sunny from 10:00",
+  "today": "Today: swim 2 km easy",
+  "next": "07:30 at the pool",
+  "week": "Week 0 / 6 h",
+  "energy": "Energy 55"
+ },
+ "header": {
+  "label": "RACE WEEK",
+  "title": "Do little, stay fresh: Sunday counts"
+ },
+ "content": {
+  "element": "week",
+  "days": [
+   {
+    "day": "Mon",
+    "today": true,
+    "rows": [
+     "Swim",
+     "2 km easy"
+    ]
+   },
+   {
+    "day": "Tue",
+    "rows": [
+     "Bike 60 min",
+     "3 × 3 min",
+     "race pace"
+    ]
+   },
+   {
+    "day": "Wed",
+    "rows": [
+     "Run 40 min",
+     "easy"
+    ]
+   },
+   {
+    "day": "Thu",
+    "rows": [
+     "Swim",
+     "1.5 km"
+    ]
+   },
+   {
+    "day": "Fri",
+    "rows": [
+     "off",
+     "check bike"
+    ]
+   },
+   {
+    "day": "Sat",
+    "rows": [
+     "Bike 20 min",
+     "Run 10 min"
+    ]
+   },
+   {
+    "day": "Sun",
+    "important": true,
+    "rows": [
+     "RACE",
+     "Start 9:10"
+    ]
+   }
+  ]
+ },
+ "sentence": "Six hours instead of your usual fifteen. The form is there, now it is only about freshness."
+}

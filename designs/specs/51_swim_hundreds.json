@@ -1,0 +1,82 @@
+{
+ "question": "How evenly did I swim today?",
+ "shows": "16 bars with an average line and a bracket over the fade",
+ "numbers": "made up",
+ "frame": {
+  "time": "20:40",
+  "date": "Tuesday, 18 August",
+  "weather": "24°, sunny, dry",
+  "today": "Today: swim 2.5 km",
+  "next": "18:30 at the pool",
+  "week": "Week 3.2 / 11 h",
+  "energy": "Energy 33"
+ },
+ "header": {
+  "label": "16 × 100 METRES",
+  "title": "Even until the twelfth, then it gets tough"
+ },
+ "content": {
+  "element": "bars",
+  "values": [
+   98,
+   97,
+   98,
+   99,
+   98,
+   99,
+   100,
+   99,
+   100,
+   101,
+   100,
+   101,
+   104,
+   106,
+   107,
+   109
+  ],
+  "x": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16"
+  ],
+  "y": {
+   "min": 90,
+   "max": 112,
+   "marks": [
+    90,
+    100,
+    110
+   ],
+   "format": "m:ss"
+  },
+  "annotate": [
+   {
+    "type": "threshold",
+    "value": 101.0,
+    "legend": true,
+    "text": "average 1:41"
+   },
+   {
+    "type": "range",
+    "from": 12,
+    "to": 15,
+    "text": "up to 9 seconds slower"
+   }
+  ]
+ },
+ "sentence": "Next time, rest one minute longer after the eighth."
+}

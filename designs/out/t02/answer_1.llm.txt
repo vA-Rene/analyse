@@ -1,0 +1,15 @@
+{
+  "question": "How has my weekly running distance developed over the last three months?",
+  "header": {
+    "label": "RUNNING DISTANCE",
+    "title": "Last 12 weeks: {last_12_weeks.run_km.11:.1f} km this week"
+  },
+  "content": {
+    "element": "bars",
+    "values": "@last_12_weeks.run_km",
+    "x": "@last_12_weeks.labels",
+    "show_values": true,
+    "value_format": "{:.1f}"
+  },
+  "sentence": "Weekly running distance peaked at {last_12_weeks.run_km.3:.1f} km earlier in the period."
+}

@@ -1,0 +1,75 @@
+{
+ "question": "Which sport took most of my time each month?",
+ "frame": {
+  "time": "20:40",
+  "date": "Tuesday, 18 August",
+  "weather": "24°, sunny, dry",
+  "today": "Today: swim 2.5 km",
+  "next": "18:30 at the pool",
+  "week": "Week 3.2 / 11 h",
+  "energy": "Energy 48"
+ },
+ "header": {
+  "label": "RANK BY HOURS, MARCH TO AUGUST",
+  "title": "Running took over from cycling in May"
+ },
+ "content": {
+  "element": "bump_chart",
+  "x": [
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug"
+  ],
+  "series": [
+   {
+    "name": "Run",
+    "ranks": [
+     2,
+     2,
+     1,
+     1,
+     1,
+     1
+    ],
+    "highlight": true
+   },
+   {
+    "name": "Bike",
+    "ranks": [
+     1,
+     1,
+     2,
+     2,
+     3,
+     3
+    ]
+   },
+   {
+    "name": "Swim",
+    "ranks": [
+     3,
+     3,
+     3,
+     4,
+     4,
+     4
+    ]
+   },
+   {
+    "name": "Strength",
+    "ranks": [
+     4,
+     4,
+     4,
+     3,
+     2,
+     2
+    ]
+   }
+  ]
+ },
+ "sentence": "Strength climbed from last to second place, swimming is now last."
+}

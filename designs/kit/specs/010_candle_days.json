@@ -1,0 +1,84 @@
+{
+ "question": "What did my heart do this week?",
+ "frame": {
+  "time": "21:20",
+  "date": "Sunday, 22 November",
+  "weather": "4°, clear, light frost tonight",
+  "today": "Today: rest day",
+  "next": "Next: 8 km easy on Tuesday",
+  "week": "Week 27 / 25 km",
+  "energy": "Energy 58"
+ },
+ "header": {
+  "label": "HEART RATE THIS WEEK",
+  "title": "Two hard days: Tuesday and Saturday"
+ },
+ "content": {
+  "element": "candle_days",
+  "y": {
+   "min": 40,
+   "max": 190,
+   "marks": [
+    40,
+    90,
+    140,
+    190
+   ],
+   "unit": "bpm"
+  },
+  "days": [
+   {
+    "name": "Mon",
+    "low": 44,
+    "rest": 48,
+    "avg": 62,
+    "high": 151
+   },
+   {
+    "name": "Tue",
+    "low": 45,
+    "rest": 49,
+    "avg": 66,
+    "high": 172,
+    "highlight": true
+   },
+   {
+    "name": "Wed",
+    "low": 44,
+    "rest": 48,
+    "avg": 60,
+    "high": 118
+   },
+   {
+    "name": "Thu",
+    "low": 46,
+    "rest": 50,
+    "avg": 64,
+    "high": 158
+   },
+   {
+    "name": "Fri",
+    "low": 44,
+    "rest": 47,
+    "avg": 59,
+    "high": 112
+   },
+   {
+    "name": "Sat",
+    "low": 45,
+    "rest": 49,
+    "avg": 70,
+    "high": 176,
+    "highlight": true
+   },
+   {
+    "name": "Sun",
+    "low": 43,
+    "rest": 47,
+    "avg": 61,
+    "high": 124
+   }
+  ]
+ },
+ "sentence": "Resting heart rate stayed between 47 and 50 all week."
+}

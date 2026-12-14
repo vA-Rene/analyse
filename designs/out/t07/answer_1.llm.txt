@@ -1,0 +1,51 @@
+{
+  "question": "How do my swim, bike and run hours compare this week?",
+  "header": {
+    "label": "THIS WEEK BY SPORT",
+    "title": "Swim {this_week.training.by_sport.swim.hours} h, bike {this_week.training.by_sport.bike.hours} h, run {this_week.training.by_sport.run.hours} h"
+  },
+  "content": {
+    "columns": [
+      {
+        "weight": 3,
+        "element": "hbars",
+        "title": "Hours by sport",
+        "max": 2.0,
+        "rows": [
+          {
+            "name": "Swim",
+            "value": "@this_week.training.by_sport.swim.hours",
+            "text": "{this_week.training.by_sport.swim.km} km"
+          },
+          {
+            "name": "Bike",
+            "value": "@this_week.training.by_sport.bike.hours",
+            "text": "{this_week.training.by_sport.bike.km} km"
+          },
+          {
+            "name": "Run",
+            "value": "@this_week.training.by_sport.run.hours",
+            "text": "{this_week.training.by_sport.run.km} km"
+          }
+        ]
+      },
+      {
+        "weight": 2,
+        "rows": [
+          {
+            "element": "number",
+            "title": "Total training",
+            "value": "@this_week.training.duration",
+            "unit": "hours"
+          },
+          {
+            "element": "number",
+            "title": "Total sessions",
+            "value": "@this_week.training.sessions"
+          }
+        ]
+      }
+    ]
+  },
+  "sentence": "Total training time this week is {this_week.training.hours} h across {this_week.training.sessions} sessions."
+}

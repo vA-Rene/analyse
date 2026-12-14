@@ -1,0 +1,130 @@
+{
+ "question": "Sum up my week.",
+ "shows": "Full-screen collage of five different elements",
+ "numbers": "made up",
+ "fullscreen": true,
+ "header": {
+  "label": "WEEK 47",
+  "right": "16 to 22 November",
+  "title": "A well-rounded week"
+ },
+ "content": {
+  "rows": [
+   {
+    "weight": 5,
+    "columns": [
+     {
+      "weight": 2,
+      "element": "ring",
+      "value": 0.96,
+      "center": "96 %",
+      "sub": "24 of 25 km"
+     },
+     {
+      "weight": 3,
+      "element": "hbars",
+      "title": "Kilometres per day",
+      "max": 12,
+      "rows": [
+       {
+        "name": "Mon",
+        "value": 6,
+        "text": "6"
+       },
+       {
+        "name": "Wed",
+        "value": 8,
+        "text": "8"
+       },
+       {
+        "name": "Thu",
+        "value": 3,
+        "text": "3"
+       },
+       {
+        "name": "Sat",
+        "value": 7,
+        "text": "7"
+       }
+      ]
+     },
+     {
+      "weight": 2,
+      "rows": [
+       {
+        "element": "number",
+        "title": "Sleep",
+        "value": "7:25"
+       },
+       {
+        "element": "number",
+        "title": "Resting HR",
+        "value": "49"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "weight": 4,
+    "columns": [
+     {
+      "weight": 3,
+      "element": "trends",
+      "rows": [
+       {
+        "name": "Energy",
+        "value": "71",
+        "trend": "up",
+        "values": [
+         62,
+         64,
+         63,
+         66,
+         68,
+         70,
+         71
+        ]
+       },
+       {
+        "name": "Stress",
+        "value": "22",
+        "trend": "down",
+        "values": [
+         30,
+         28,
+         29,
+         26,
+         25,
+         23,
+         22
+        ]
+       },
+       {
+        "name": "Easy pace",
+        "value": "5:35",
+        "trend": "flat",
+        "values": [
+         336,
+         334,
+         337,
+         335,
+         336,
+         334,
+         335
+        ]
+       }
+      ]
+     },
+     {
+      "weight": 2,
+      "element": "text",
+      "border": true,
+      "title": "NEXT WEEK",
+      "content": "Same volume, plus a tempo run on Tuesday."
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "question": "Should I swap Thursday and Friday?",
+ "frame": {
+  "time": "19:40",
+  "date": "Wednesday, 18 November",
+  "weather": "7°, rain tomorrow, dry on Friday",
+  "today": "Today: rest day",
+  "next": "Tomorrow: see below",
+  "week": "Week 10 / 34 km",
+  "energy": "Energy 66"
+ },
+ "header": {
+  "label": "SWAP",
+  "title": "Yes: easy run on Thursday, intervals on Friday"
+ },
+ "content": {
+  "element": "swap_suggestion",
+  "text": "swap",
+  "left": {
+   "day": "THURSDAY",
+   "weather": "rain all day",
+   "session": "Intervals 6 × 800 m",
+   "detail": "planned, need a dry track"
+  },
+  "right": {
+   "day": "FRIDAY",
+   "weather": "dry, 8°",
+   "session": "Easy run 8 km",
+   "detail": "planned, works in any weather"
+  }
+ },
+ "sentence": "Same load for the week, and the intervals get a dry track."
+}

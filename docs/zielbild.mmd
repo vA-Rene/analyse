@@ -1,0 +1,39 @@
+%%{init: {"theme": "neutral", "flowchart": {"wrappingWidth": 320}}}%%
+flowchart LR
+    nutzer(["Nutzer<br/>täglich, zu Hause"])
+
+    subgraph geraet["Gerät: der Code gibt vor"]
+        direction TB
+        taste["Taste + Mikrofon<br/>drücken und sprechen<br/>(Mikrofon fehlt im Kit)"]
+        display["E-Paper-Display 800×480<br/>(Sprachausgabe: offen)"]
+        baukasten["v6-Baukasten<br/>Diagramm | Rahmen | Text"]
+        kennzahlen["Kennzahlen (metrics.h)<br/>rechnet der Code, nicht das LLM"]
+    end
+
+    coach["LLM-Coach<br/>analysiert, wählt aus, formuliert<br/>legt sich anhand der Daten fest<br/>(Modell und Backend: offen)"]
+    gedaechtnis["Gedächtnis<br/>Plan und Befinden (offen)"]
+    app["Handy-App<br/>höchstens: unterwegs den Plan ansehen"]
+
+    garmin[("Garmin Connect")]
+    meteo[("Open-Meteo")]
+
+    nutzer -- "1 drückt Taste, spricht" --> taste
+    taste -- "2 Frage" --> coach
+    kennzahlen -- "3 Kennzahlen" --> coach
+    coach -- "4 wählt und füllt Elemente" --> baukasten
+    baukasten -- "zeichnet" --> display
+    display -- "5 liest Antwort" --> nutzer
+
+    garmin -- "Schlaf, Puls, Aktivitäten" --> kennzahlen
+    meteo -- "Wetter" --> kennzahlen
+
+    coach <-. "merkt sich, liest" .-> gedaechtnis
+    gedaechtnis -. "Trainingsplan" .-> app
+
+    classDef llm fill:#d9efe9,stroke:#0b6e5b,stroke-width:2px,color:#16201d
+    classDef offen fill:#ffffff,stroke:#9aa8a4,stroke-dasharray:6 4,color:#16201d
+    classDef fest fill:#f2f5f4,stroke:#16201d,color:#16201d
+    style geraet fill:#ffffff,stroke:#9aa8a4,color:#16201d
+    class coach llm
+    class gedaechtnis offen
+    class nutzer,taste,display,baukasten,kennzahlen,garmin,meteo,app fest

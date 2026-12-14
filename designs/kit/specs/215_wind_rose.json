@@ -1,0 +1,61 @@
+{
+ "question": "Where does the wind come from this week?",
+ "frame": {
+  "time": "08:15",
+  "date": "Saturday, 6 June",
+  "weather": "19°, sunny, wind from the west",
+  "today": "Today: 3 h endurance",
+  "next": "Start 10:00",
+  "week": "Week 5.5 / 9 h",
+  "energy": "Energy 55"
+ },
+ "header": {
+  "label": "WIND, LAST 7 DAYS",
+  "title": "West wind on most days this week"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 2,
+    "element": "wind_rose",
+    "max": 60,
+    "values": [
+     6,
+     3,
+     2,
+     4,
+     9,
+     31,
+     58,
+     22
+    ]
+   },
+   {
+    "weight": 3,
+    "element": "list",
+    "title": "Hours per direction, outer ring 60 h",
+    "points": [
+     {
+      "sign": "dot",
+      "lead": "West:",
+      "text": "58 h, 19 km/h on average"
+     },
+     {
+      "sign": "dot",
+      "lead": "Southwest:",
+      "text": "31 h"
+     },
+     {
+      "sign": "dot",
+      "lead": "Calm:",
+      "text": "33 of 168 h"
+     },
+     {
+      "sign": "open",
+      "text": "Ride out west, come home with the wind"
+     }
+    ]
+   }
+  ]
+ }
+}

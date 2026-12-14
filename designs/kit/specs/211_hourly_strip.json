@@ -1,0 +1,63 @@
+{
+ "question": "What will the weather do today?",
+ "frame": {
+  "time": "07:30",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 71"
+ },
+ "header": {
+  "label": "TODAY, HOUR BY HOUR",
+  "title": "Rain until 15:00, then dry at 7°"
+ },
+ "content": {
+  "element": "hourly_strip",
+  "title": "Temperature, below it rain in mm per hour",
+  "hours": [
+   "8:00",
+   "9:00",
+   "10:00",
+   "11:00",
+   "12:00",
+   "13:00",
+   "14:00",
+   "15:00",
+   "16:00",
+   "17:00",
+   "18:00",
+   "19:00"
+  ],
+  "temp": [
+   4,
+   4,
+   5,
+   5,
+   6,
+   6,
+   7,
+   7,
+   6,
+   5,
+   4,
+   4
+  ],
+  "rain": [
+   0.2,
+   0.6,
+   1.2,
+   1.4,
+   0.9,
+   0.8,
+   0.3,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "sentence": "The dry window from 15:00 to 17:00 fits your 8 km."
+}

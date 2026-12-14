@@ -1,0 +1,84 @@
+{
+ "question": "At what times do I train?",
+ "frame": {
+  "time": "20:10",
+  "date": "Sunday, 22 November",
+  "weather": "4°, clear, light frost overnight",
+  "today": "Today: rest day",
+  "next": "Next: Monday 6 km easy",
+  "week": "Week 32 / 30 km",
+  "energy": "Energy 58"
+ },
+ "header": {
+  "label": "LAST WEEK, EVERY SESSION BY TIME OF DAY",
+  "title": "Weekdays after 17:30, weekends in the morning"
+ },
+ "content": {
+  "element": "hour_grid",
+  "days": [
+   {
+    "name": "Mo",
+    "spans": [
+     [
+      18.0,
+      18.7
+     ]
+    ]
+   },
+   {
+    "name": "Tu",
+    "spans": [
+     [
+      6.5,
+      7.0
+     ],
+     [
+      18.2,
+      19.0
+     ]
+    ]
+   },
+   {
+    "name": "We",
+    "spans": [
+     [
+      17.8,
+      18.8
+     ]
+    ]
+   },
+   {
+    "name": "Th",
+    "spans": []
+   },
+   {
+    "name": "Fr",
+    "spans": [
+     [
+      17.5,
+      18.4
+     ]
+    ]
+   },
+   {
+    "name": "Sa",
+    "spans": [
+     [
+      9.0,
+      10.5
+     ]
+    ]
+   },
+   {
+    "name": "Su",
+    "spans": [
+     [
+      8.5,
+      10.6
+     ]
+    ]
+   }
+  ]
+ },
+ "sentence": "Only Tuesday had a second session before work."
+}

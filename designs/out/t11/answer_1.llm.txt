@@ -1,0 +1,1 @@
+{"question": "How many calories did I burn today?", "header": {"label": "TODAY CALORIES", "title": "Calories are not available in athlete data"}, "content": {"element": "text", "inverted": true, "size": "huge", "bold": true, "centered": true, "content": "?"}, "sentence": "Energy levels are at {today.energy.avg}, but calorie metrics are not tracked."}

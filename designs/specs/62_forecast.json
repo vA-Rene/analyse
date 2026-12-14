@@ -1,0 +1,60 @@
+{
+ "question": "What could I run over 10 km right now?",
+ "shows": "Forecast as a number with a range on a scale",
+ "numbers": "made up",
+ "frame": {
+  "time": "19:55",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "FORECAST 10 KM",
+  "title": "About 43:30 would be possible today"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 1,
+    "element": "number",
+    "title": "likely",
+    "value": "43:30"
+   },
+   {
+    "weight": 3,
+    "element": "scale",
+    "format": "m:ss",
+    "segments": [
+     {
+      "name": "best case",
+      "from": 2550,
+      "to": 2590,
+      "pattern": "light"
+     },
+     {
+      "name": "likely",
+      "from": 2590,
+      "to": 2640,
+      "pattern": "black"
+     },
+     {
+      "name": "bad day",
+      "from": 2640,
+      "to": 2700,
+      "pattern": "light"
+     }
+    ],
+    "pointer": [
+     {
+      "value": 2652,
+      "text": "personal best 44:12"
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "Based on your half marathon and the tempo runs of the last six weeks."
+}

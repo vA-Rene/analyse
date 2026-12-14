@@ -1,0 +1,36 @@
+{
+ "question": "What do the buttons do?",
+ "frame": {
+  "time": "19:40",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "BUTTONS",
+  "title": "What the three buttons do right now"
+ },
+ "content": {
+  "element": "button_hints",
+  "buttons": [
+   {
+    "button": 1,
+    "text": "Hold and speak",
+    "sub": "Short press: fetch new data"
+   },
+   {
+    "button": 2,
+    "text": "Next page",
+    "sub": "Page 2 of 4: your runs"
+   },
+   {
+    "button": 3,
+    "text": "Back",
+    "sub": "Press 5 times: setup portal"
+   }
+  ]
+ }
+}

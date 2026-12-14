@@ -1,0 +1,100 @@
+{
+ "question": "Where will the wind hit me?",
+ "frame": {
+  "time": "09:20",
+  "date": "Saturday, 6 June",
+  "weather": "19°, sunny, wind from the west",
+  "today": "Today: 3 h endurance",
+  "next": "Start 10:00",
+  "week": "Week 5.5 / 9 h",
+  "energy": "Energy 55"
+ },
+ "header": {
+  "label": "TODAY'S 82 KM LOOP",
+  "title": "Headwind on the way out, tailwind home"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 3,
+    "element": "headwind_route",
+    "wind_from": 270,
+    "wind_text": "West 22 km/h",
+    "km": 82,
+    "points": [
+     [
+      10,
+      5
+     ],
+     [
+      8,
+      4.2
+     ],
+     [
+      6,
+      4.5
+     ],
+     [
+      4,
+      3.5
+     ],
+     [
+      2,
+      3.8
+     ],
+     [
+      0.5,
+      5
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      5,
+      7.4
+     ],
+     [
+      7,
+      8.2
+     ],
+     [
+      9,
+      7.5
+     ],
+     [
+      10,
+      5
+     ]
+    ]
+   },
+   {
+    "weight": 2,
+    "element": "list",
+    "size": "small",
+    "points": [
+     {
+      "sign": "dot",
+      "lead": "Thick:",
+      "text": "into the wind"
+     },
+     {
+      "sign": "dot",
+      "lead": "Out:",
+      "text": "stay low, ride by feel"
+     },
+     {
+      "sign": "dot",
+      "lead": "Home:",
+      "text": "wind from behind"
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "The first half costs about 4 km/h. You get it back after the turn."
+}

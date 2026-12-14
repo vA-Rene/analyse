@@ -1,0 +1,91 @@
+{
+ "question": "How balanced is my training?",
+ "frame": {
+  "time": "20:30",
+  "date": "Tuesday, 18 August",
+  "weather": "24°, sunny, dry",
+  "today": "Today: swim 2.5 km",
+  "next": "18:30 at the pool",
+  "week": "Week 3.2 / 11 h",
+  "energy": "Energy 48"
+ },
+ "header": {
+  "label": "LAST WEEK, 11 HOURS",
+  "title": "Bike takes half, swim and run a quarter each"
+ },
+ "content": {
+  "element": "sport_triptych",
+  "panels": [
+   {
+    "name": "Swim",
+    "main": "2:30 h",
+    "share": 150,
+    "rows": [
+     {
+      "name": "Sessions",
+      "value": "3"
+     },
+     {
+      "name": "Distance",
+      "value": "7.5 km"
+     },
+     {
+      "name": "Average heart rate",
+      "value": "128"
+     },
+     {
+      "name": "Share of time",
+      "value": "23 %"
+     }
+    ]
+   },
+   {
+    "name": "Bike",
+    "main": "5:45 h",
+    "share": 345,
+    "rows": [
+     {
+      "name": "Sessions",
+      "value": "3"
+     },
+     {
+      "name": "Distance",
+      "value": "148 km"
+     },
+     {
+      "name": "Average heart rate",
+      "value": "134"
+     },
+     {
+      "name": "Share of time",
+      "value": "52 %"
+     }
+    ]
+   },
+   {
+    "name": "Run",
+    "main": "2:45 h",
+    "share": 165,
+    "rows": [
+     {
+      "name": "Sessions",
+      "value": "3"
+     },
+     {
+      "name": "Distance",
+      "value": "27 km"
+     },
+     {
+      "name": "Average heart rate",
+      "value": "146"
+     },
+     {
+      "name": "Share of time",
+      "value": "25 %"
+     }
+    ]
+   }
+  ]
+ },
+ "sentence": "Three sessions each. That is balanced for an Olympic distance."
+}

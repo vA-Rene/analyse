@@ -1,0 +1,91 @@
+{
+ "question": "How did my sport mix shift over the year?",
+ "frame": {
+  "time": "21:05",
+  "date": "Tuesday, 18 August",
+  "weather": "24°, sunny, dry",
+  "today": "Today: swim 2.5 km",
+  "next": "18:30 at the pool",
+  "week": "Week 3.2 / 11 h",
+  "energy": "Energy 48"
+ },
+ "header": {
+  "label": "HOURS PER MONTH, LAST 12 MONTHS",
+  "title": "Bike in summer, swim in winter, run always"
+ },
+ "content": {
+  "element": "stream",
+  "unit": "h",
+  "x": [
+   "Sep",
+   "Oct",
+   "Nov",
+   "Dec",
+   "Jan",
+   "Feb",
+   "Mar",
+   "Apr",
+   "May",
+   "Jun",
+   "Jul",
+   "Aug"
+  ],
+  "layers": [
+   {
+    "name": "Swim",
+    "pattern": "hatched",
+    "values": [
+     5,
+     7,
+     8,
+     9,
+     8,
+     8,
+     6,
+     4,
+     3,
+     2,
+     2,
+     3
+    ]
+   },
+   {
+    "name": "Run",
+    "pattern": "white",
+    "values": [
+     15,
+     17,
+     16,
+     14,
+     10,
+     11,
+     12,
+     12,
+     11,
+     10,
+     10,
+     12
+    ]
+   },
+   {
+    "name": "Bike",
+    "pattern": "black",
+    "values": [
+     14,
+     8,
+     4,
+     3,
+     3,
+     4,
+     8,
+     14,
+     20,
+     24,
+     26,
+     22
+    ]
+   }
+  ]
+ },
+ "sentence": "Biggest month: July with 38 hours. Smallest: January with 21."
+}

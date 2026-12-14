@@ -1,0 +1,39 @@
+{
+ "question": "What do these words mean?",
+ "frame": {
+  "time": "19:40",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 62"
+ },
+ "header": {
+  "label": "GLOSSARY",
+  "title": "Three words from your training plan"
+ },
+ "content": {
+  "element": "glossary_row",
+  "terms": [
+   {
+    "term": "Cadence",
+    "text": "Steps per minute while running. Shorter, quicker steps are easier on the legs.",
+    "yours": "168",
+    "yours_sub": "your steps/min"
+   },
+   {
+    "term": "Threshold pace",
+    "text": "The fastest pace you can hold for about one hour.",
+    "yours": "5:05",
+    "yours_sub": "your min/km"
+   },
+   {
+    "term": "Base endurance",
+    "text": "Easy running at which you can still talk in full sentences.",
+    "yours": "6:10",
+    "yours_sub": "your min/km"
+   }
+  ]
+ }
+}

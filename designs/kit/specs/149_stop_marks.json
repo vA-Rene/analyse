@@ -1,0 +1,59 @@
+{
+ "question": "How long did I stand still?",
+ "frame": {
+  "time": "14:10",
+  "date": "Saturday, 6 June",
+  "weather": "19°, sunny, wind from the west",
+  "today": "Today: 3 h endurance",
+  "next": "Start 10:00",
+  "week": "Week 5.5 / 9 h",
+  "energy": "Energy 36"
+ },
+ "header": {
+  "label": "TODAY'S RIDE, 10:00 TO 13:29",
+  "title": "34 minutes standing, 22 of them at the café"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 4,
+    "element": "stop_marks",
+    "start": 10,
+    "segments": [
+     {
+      "min": 48
+     },
+     {
+      "stop": 4,
+      "text": "level crossing"
+     },
+     {
+      "min": 55
+     },
+     {
+      "stop": 22,
+      "text": "café"
+     },
+     {
+      "min": 40
+     },
+     {
+      "stop": 8,
+      "text": "photo stop"
+     },
+     {
+      "min": 32
+     }
+    ]
+   },
+   {
+    "element": "number",
+    "title": "Moving",
+    "value": "2:55",
+    "unit": "h",
+    "sub": "of 3:29 h"
+   }
+  ]
+ },
+ "sentence": "Moving average 25.4 km/h. With the stops it comes to 21.3."
+}

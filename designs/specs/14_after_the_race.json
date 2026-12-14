@@ -1,0 +1,68 @@
+{
+ "question": "Done! What do I do now to recover well?",
+ "shows": "Result on the left, step-by-step list on the right",
+ "athlete": "laeufer",
+ "date": "2026-10-18",
+ "time": "14:10",
+ "frame": {
+  "time": "14:10",
+  "date": "Sunday, 18 October",
+  "weather": "13°, sunny, dry",
+  "today": "Half marathon done",
+  "next": "Next run: Thursday, 30 min easy",
+  "week": "Week 42.2 km",
+  "energy": "Energy 31"
+ },
+ "header": {
+  "label": "AFTER THE RACE",
+  "title": "Strong. Now recovery counts"
+ },
+ "content": {
+  "columns": [
+   {
+    "weight": 2,
+    "rows": [
+     {
+      "element": "number",
+      "title": "Half marathon",
+      "value": "1:37:00"
+     },
+     {
+      "element": "number",
+      "title": "Pace",
+      "value": "4:35",
+      "unit": "/km",
+      "sub": "average HR 172"
+     }
+    ]
+   },
+   {
+    "weight": 3,
+    "element": "list",
+    "size": "small",
+    "points": [
+     {
+      "sign": "number",
+      "lead": "Now:",
+      "text": "eat and drink plenty within the next hour, carbs plus protein."
+     },
+     {
+      "sign": "number",
+      "lead": "Today:",
+      "text": "feet up, early to bed. No forced stretching."
+     },
+     {
+      "sign": "number",
+      "lead": "Mon to Wed:",
+      "text": "no running. Walking or easy cycling is fine."
+     },
+     {
+      "sign": "number",
+      "lead": "Thu:",
+      "text": "30 minutes very easy. If anything hurts, wait two more days."
+     }
+    ]
+   }
+  ]
+ }
+}

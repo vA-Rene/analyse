@@ -1,0 +1,23 @@
+{
+ "question": "What pace should I run my intervals at?",
+ "header": {
+  "label": "INTERVAL PACE",
+  "title": "Pace information is not available"
+ },
+ "content": {
+  "element": "text",
+  "centered": true,
+  "size": "large",
+  "content": "Your data does not contain planned interval paces. Check your training schedule."
+ },
+ "sentence": "Review your planned workouts or sport settings to find target paces.",
+ "frame": {
+  "time": "19:40",
+  "date": "Thursday, 19 November",
+  "weather": "",
+  "today": "1 session today",
+  "next": "",
+  "week": "Week 2.1 h",
+  "energy": "Energy 47"
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "question": "What kind of session am I doing today?",
+ "shows": "Structure of the session: width is duration, height is intensity",
+ "numbers": "made up",
+ "frame": {
+  "time": "16:30",
+  "date": "Friday, 20 November",
+  "weather": "6°, overcast, dry from 15:00",
+  "today": "Today: 8 km easy",
+  "next": "Best between 15:00 and 17:00",
+  "week": "Week 18 / 25 km",
+  "energy": "Energy 70"
+ },
+ "header": {
+  "label": "TODAY: INTERVALS, 47 MINUTES",
+  "title": "5 × 3 minutes hard, 2 minutes jog in between"
+ },
+ "content": {
+  "element": "blocks",
+  "parts": [
+   {
+    "min": 12,
+    "height": 0.35,
+    "text": "warm up",
+    "sub": "12 min"
+   },
+   {
+    "min": 3,
+    "height": 0.95,
+    "text": "1"
+   },
+   {
+    "min": 2,
+    "height": 0.22
+   },
+   {
+    "min": 3,
+    "height": 0.95,
+    "text": "2"
+   },
+   {
+    "min": 2,
+    "height": 0.22
+   },
+   {
+    "min": 3,
+    "height": 0.95,
+    "text": "3"
+   },
+   {
+    "min": 2,
+    "height": 0.22
+   },
+   {
+    "min": 3,
+    "height": 0.95,
+    "text": "4"
+   },
+   {
+    "min": 2,
+    "height": 0.22
+   },
+   {
+    "min": 3,
+    "height": 0.95,
+    "text": "5"
+   },
+   {
+    "min": 2,
+    "height": 0.22
+   },
+   {
+    "min": 10,
+    "height": 0.3,
+    "text": "cool down",
+    "sub": "10 min"
+   }
+  ]
+ },
+ "sentence": "Hard means heart rate 165 to 175. If the third interval is slower than the first, stop after four."
+}
